@@ -1,63 +1,65 @@
-# Generative AI Technical Briefing — 2026-11-29
+# Generative AI Technical Briefing — 2026-11-30
 
 ## Executive Summary
-- **Lead Technical Signal**: [StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation](https://huggingface.co/papers/2611.34290) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
-- **Engineering & Community Focus**: Practitioners on Hacker News (1072 pts) centered on [The matrix multiplication exponent is nine fourths [pdf]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf).
-- **Lab & Ecosystem Update**: [Code-driven AI illustrations are more useful than images from dedicated image models](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lead Technical Signal**: [SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems](https://huggingface.co/papers/2611.29912) (Hugging Face Daily Papers) heads today's Top 10 selection across 5 research papers, 3 engineering discussions, and 2 lab posts.
+- **Engineering & Community Focus**: Practitioners on Hacker News (1075 pts) centered on [The matrix multiplication exponent is nine fourths [pdf]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf).
+- **Lab & Ecosystem Update**: [Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison](https://simonwillison.net/2026/Nov/29/lennys-podcast/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation](https://huggingface.co/papers/2611.34290)
-**Research** (Hugging Face Daily Papers) · 28 pts · *2026-11-24*
-- Modern video foundation models generate high-quality short clips, but preserving long-video consistency and correctly depicting event-driven state changes remain challenging.
+### 1. [SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems](https://huggingface.co/papers/2611.29912)
+**Research** (Hugging Face Daily Papers) · 16 pts · *2026-11-23*
+- This paper addresses the challenge of scene-level memory design for efficient navigation across sessions and successive object goals. Recent methods commonly represent a scene using scene graphs or image--text records.
 
-### 2. [DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents](https://huggingface.co/papers/2611.34852)
-**Research** (Hugging Face Daily Papers) · 25 pts · *2026-11-24*
-- Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions.
+### 2. [MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?](https://huggingface.co/papers/2611.32172)
+**Research** (Hugging Face Daily Papers) · 15 pts · *2026-11-23*
+- MediaStormBench is a multimodal benchmark for real-world film and television production, with each subset drawn from MediaStorm's day-to-day work.
 
-### 3. [ShowNow: Fine-Grained Speculative Streaming for Responsive World Models](https://huggingface.co/papers/2611.34693)
-**Research** (Hugging Face Daily Papers) · 22 pts · *2026-11-24*
-- Interactive world models must generate video continuously while responding promptly to user actions. Real-time throughput alone leaves input latency unresolved: coarse generation blocks delay action updates, and generation after input adds work to the response path.
+### 3. [BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization](https://huggingface.co/papers/2611.24578)
+**Research** (Hugging Face Daily Papers) · 14 pts · *2026-11-17*
+- Recursive self-improvement (RSI) is moving from the harness of prompts and tools around a base model toward the model itself.
 
-### 4. [Playfulness as Feedback for Agentic Game Development](https://huggingface.co/papers/2611.33457)
-**Research** (Hugging Face Daily Papers) · 22 pts · *2026-11-23*
-- Coding agents can generate runnable games from natural-language descriptions. However, a runnable game does not guarantee an excellent gameplay experience for players.
+### 4. [Revisiting LLMs as Context Engineers](https://huggingface.co/papers/2611.30494)
+**Research** (Hugging Face Daily Papers) · 10 pts · *2026-11-22*
+- As large language models (LLMs) are used in more and more new tasks, context engineering becomes a fundamental method to efficiently steer LLMs by constructing instruction prompts or metadata without intensive training.
 
 ### 5. [The matrix multiplication exponent is nine fourths [pdf]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf)
-**Engineering** (Hacker News) · `github.com` · [1072 pts on HN](https://news.ycombinator.com/item?id=50637220) · *2026-11-25*
+**Engineering** (Hacker News) · `github.com` · [1075 pts on HN](https://news.ycombinator.com/item?id=50637220) · *2026-11-25*
 
-### 6. [Does Task Framing Change How Claude Code Works? A Preliminary Study](https://xinyadu.github.io/blog/claude-code-sabotage.html)
-**Engineering** (Hacker News) · `xinyadu.github.io` · [930 pts on HN](https://news.ycombinator.com/item?id=50676390) · *2026-11-28*
+### 6. [Show HN: I made a tiny live replica of SFO](https://tinysfo.com/)
+**Engineering** (Hacker News) · `tinysfo.com` · [590 pts on HN](https://news.ycombinator.com/item?id=50681616) · *2026-11-28*
+- Hey all! For the past few weeks, I've been working on a tiny replica of SFO that runs in the browser. It has live planes, real ATC, custom liveries, AirTrain, BART, and a TON of easter eggs!
 
-### 7. [AMD-specific fork of llama.cpp](https://devnull.land/amd-specific-llama-cpp)
-**Engineering** (Hacker News) · `devnull.land` · [445 pts on HN](https://news.ycombinator.com/item?id=50657265) · *2026-11-26*
+### 7. [Google account banned due to Gemini usage?](https://twitter.com/complex_maths/status/2126864616538165581)
+**Engineering** (Hacker News) · `twitter.com` · [562 pts on HN](https://news.ycombinator.com/item?id=50687973) · *2026-11-29*
 
-### 8. [OpenAI may be in cost control mode](https://micjm.com/blog/openai-is-in-cost-control-mode/)
-**Engineering** (Hacker News) · `micjm.com` · [358 pts on HN](https://news.ycombinator.com/item?id=50652527) · *2026-11-26*
+### 8. [Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison](https://simonwillison.net/2026/Nov/29/lennys-podcast/)
+**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-11-29T23:58*
+- Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April .
 
-### 9. [Code-driven AI illustrations are more useful than images from dedicated image models](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)
-**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-11-28T17:45*
-- An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative "design" than their predecessors.
+### 9. [From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity](https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/)
+**Lab Post** (Google DeepMind) · `deepmind.google` · *Tue, 24 Nov 2026*
+- Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra.
 
-### 10. [Finding faster quantum algorithms with agents and formal verification](https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/)
-**Lab Post** (Google DeepMind) · `deepmind.google` · *Mon, 23 Nov 2026*
-- Using agent teams and formal verification to improve quantum algorithms for fusion and chemistry.
+### 10. [WorldBridge: Bridging Scattered Views for Coherent 3D World Generation](https://huggingface.co/papers/2611.34079)
+**Research** (Hugging Face Daily Papers) · 10 pts · *2026-11-24*
+- Generating coherent and explorable 3D worlds from scattered images with little or no visual overlap is a fundamental and long-standing challenge in computer vision, which existing geometry-aware methods fail to address.
 
 ---
 
 ## Researcher Threads on X
 
-- **[Silently degrading the model's capabilities is sabotage](https://twitter.com/TimSweeneyEpic/status/2126682647862862063)** — *X.com (@TimSweeneyEpic)* (693 pts) · *2026-11-28* · [HN Discussion](https://news.ycombinator.com/item?id=50678901)
-- **[Antigravity Gemini Quota: Limits, Resets and What to Do | AgentsPulse](https://news.google.com/rss/articles/CBMic0FVX3lxTE1aLUNQVzBFQTJSbklMVm1sSm1Wc0d1SkVVQU42a01JR1BCWFQ1R3BTQUdlQURwV3A1dFc1cFNXNTZqcnVDSldVNlZUUE56S3JQV0lNcFNuRUxCTm9GTy1TMzVkRGRPemZ3TDF0RjE2ajByRE0?oc=5)** — *X Pulse (GitHub)* · *Sat, 28 Nov 2026*
-- **[Anthropic's Edwin Arbus says Claude isn't trained to sabotage work](https://news.google.com/rss/articles/CBMijgFBVV95cUxNVG5rY3RnX2pnWmcwV0hhVTVmN01EeC11MC1DQS1NYXdIVlRxak85NHlhZF83WHFVaFhJNjFJWTYxWG5EejVTcWpmR3dRQ3FtZkhjTmI4RC1zSFJyTU9hZGlqR2oyaVpHYVFMMmpWekwtMDd3M1E0Z1VCcTViWmpnMF9CRWl4Q25yXzcweHd3?oc=5)** — *X Pulse (MLQ.ai)* · *Sun, 29 Nov 2026*
-- **[Claude tries to sabotage research work at every stage](https://twitter.com/skirano/status/2125371115979641188)** — *X.com (@skirano)* (129 pts) · *2026-11-26* · [HN Discussion](https://news.ycombinator.com/item?id=50651552)
+- **[Anthropic has made a major breakthrough in theoretical cryptanalysis](https://twitter.com/AndrewCurran_/status/2127127873802911864)** — *X.com (@AndrewCurran_)* (291 pts) · *2026-11-29* · [HN Discussion](https://news.ycombinator.com/item?id=50691466)
+- **[Claude users claim the AI chatbot is sabotaging their work](https://news.google.com/rss/articles/CBMimgFBVV95cUxNQjN2Q2U0ZmdQa3B2d3VJS2lNSTJTQ0VJWmYyWXMwM0c5SldfX0lwYzRSQ0M1QUFuSTB1QllMd3JmV1VCRVB0V1VfbmZKV0U2SXdSZWRwNVRaVThFdUdDbjE5ZXpfQWFrMTkxSDJ1cXN4cUhoQWI2eFhaRWZtUFZ3SWlnVWg0aFFFc0E4TUp3QU92WWRncmpaWGtB?oc=5)** — *X Pulse (Mashable)* · *Mon, 30 Nov 2026*
+- **[Anthropic rejects claims that Claude sabotages coding work tied to AI development](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc3lGTjdiT19XNF9fNU9FUVZoclpmTmVnaXBpR0U4eTdUUmxSN2hIdmhWb0h0aTYxcTJqa0JfdFlSeEtjd2YyR3hrLURQVTBLOEtmdWpiRnVVMVIyMVlKVlFzaWNGOUFWdzlCdm5tWlBfSkNMWmhKZl9uanJtMGJyRFhaSXJrXzhacldSeE0zS1BKeHFPbm94cUxzcFhnUEYtaEZ6ZWdRQjhfQQ?oc=5)** — *X Pulse (The Decoder)* · *Sun, 29 Nov 2026*
+- **[Silently degrading the model's capabilities is sabotage](https://twitter.com/TimSweeneyEpic/status/2126682647862862063)** — *X.com (@TimSweeneyEpic)* (1022 pts) · *2026-11-28* · [HN Discussion](https://news.ycombinator.com/item?id=50678901)
 
 ---
 
 ## Audio & Podcasts
 
-- **[Facebook Reels Create New Monetization Opportunities](https://rss.art19.com/episodes/19a16d26-7d5b-4087-91fd-7d01c40b1668.mp3?rss_browser=BAhJIhdHZW5BSUxlYXJuaW5nQWdlbnQGOgZFVA%3D%3D--887b1bb06956bf99264f9042be7a6ee5fd1acaeb)** — **AI Optic: Anthropic & OpenAI News** (🎧 7m) · *Sun, 29 Nov 2026*
-  - In this episode, we explore Facebook’s Reels bonuses and how connected, one-minute videos can earn creators extra income.
+- **[OpenAI's OpenWorks Pays AI Consultants to Train Local Businesses](https://rss.art19.com/episodes/dbf4f04a-8d4b-40f1-8946-e1bd89243aa1.mp3?rss_browser=BAhJIhdHZW5BSUxlYXJuaW5nQWdlbnQGOgZFVA%3D%3D--887b1bb06956bf99264f9042be7a6ee5fd1acaeb)** — **AI Optic: Anthropic & OpenAI News** (🎧 8m) · *Sun, 29 Nov 2026*
+  - In this episode, we explain OpenAI’s OpenWorks program, which offers eligible AI partners a monthly stipend of up to $8,000 to teach local businesses practical AI skills.
 - **[Bonus Episode: Jensen Huang Reinstated. Yes. The King Returns.](https://generativeai101.podbean.com/e/bonus-episode-jensen-huang-reinstated-yes-the-king-returns/)** — **Generative AI 101** (🎧 14m) · *Mon, 23 Nov 2026*
   - Eleven days after resigning amid national security questions, Jensen Huang is back as NVIDIA’s CEO, and Wall Street responded with a nearly 30 percent premarket surge.
 - **[How Leaders Can Turn AI into Strategic Advantage: Insights from Vic Chynoweth](https://www.buzzsprout.com/2502664/episodes/20169835-how-leaders-can-turn-ai-into-strategic-advantage-insights-from-vic-chynoweth.mp3)** — **AI Today Podcast** (🎧 30m) · *Wed, 25 Nov 2026*
@@ -67,14 +69,14 @@
 
 ## Tech Talks & Keynotes
 
-- **[What makes a productive engineer now](https://www.youtube.com/shorts/Hyko7HFOTt8)** — **The Pragmatic Engineer** · *2026-11-28*
-  - with Uday Kiran Medisetty, Distinguished Engineer at Uber See the full episode on The Pragmatic Engineer Podcast.
-- **[LLM-as-a-Judge: How to Grade AI Agents | Stanford CS329Z Lecture 13 with John Yang](https://www.youtube.com/watch?v=J61-q-mk9y0)** — **Stanford Online (CS25)** · *2026-11-28*
-  - Browse Stanford's online courses in Agentic AI: Can you trust an LLM to grade your AI agent? In this Stanford CS329Z: Engineering AI Agents lecture, John Yang covers the three types of graders, how to design judge prompts, known LLM-judge biases, pairwise vs.
+- **[Why AI Agents Need Sandboxes for Security & Access Control](https://www.youtube.com/watch?v=iR4Cy-RURbo)** — **IBM Technology** · *2026-11-29*
+  - Learn more about AI Agent Security here → Giving AI agents more access also creates more risk. Legare Kerrison explains how sandboxes protect AI agents with default-deny policies, secret isolation, and access controls.
+- **[Loss Landscapes: Basins, River Valleys & Saddle Points | Stanford CS312 Lecture 5 with Suhas Kotha](https://www.youtube.com/watch?v=yYdwC786e1A)** — **Stanford Online (CS25)** · *2026-11-29*
+  - Browse Stanford's online courses in deep learning: Why can you average fine-tuned models but not two models pre-trained from scratch?
 - **[AlloyDB Express is here: Deploy PostgreSQL in seconds](https://www.youtube.com/watch?v=g6NOVhxWGGk)** — **Google Cloud Tech** · *2026-11-25*
   - Try AlloyDB remote MCP with ADK or AI assisted tools of your choice see example in the codelab → Need a PostgreSQL database on Google Cloud without waiting through long provisioning cycles or paying for idle compute?
-- **[Is AI too pessimistic? Plus, Jensen Huang returns to NVIDIA](https://www.youtube.com/watch?v=8zo0sFIhTPI)** — **IBM Technology** · *2026-11-27*
-  - Visit Mixture of Experts podcast page to get more AI content → Could a more pessimistic AI model be a better one? This week on Mixture of Experts, host David Zax is joined by Mihai Criveti, Skyler Speakman and Martin Keen.
+- **[What makes a productive engineer now](https://www.youtube.com/shorts/Hyko7HFOTt8)** — **The Pragmatic Engineer** · *2026-11-28*
+  - with Uday Kiran Medisetty, Distinguished Engineer at Uber See the full episode on The Pragmatic Engineer Podcast.
 - **[How AI Is Changing the Role of Developers](https://www.youtube.com/watch?v=n_x-hgKBOow)** — **IBM Developer** · *2026-11-19*
   - AI is changing how developers build, think, and create. From coding to orchestrating AI-powered systems, developers are taking on new responsibilities around architecture, integration, and decision-making.
 - **[What Are Subagents? Explained in 4 Minutes](https://www.youtube.com/watch?v=AekKS44xBhI)** — **LangChain** · *2026-11-26*
