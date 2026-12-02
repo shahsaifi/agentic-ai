@@ -643,7 +643,9 @@ def test_adsense_prerequisites_crawlability_and_trust_pages(tmp_path: Path, monk
     # contact page defaults to mailto:editor@jabi.io and respects CONTACT_EMAIL override
     contact_default = (docs_dir / "contact.html").read_text(encoding="utf-8")
     assert "mailto:editor@jabi.io" in contact_default
-    assert "github.com" in contact_default and "issues" in contact_default
+    assert "github.com" not in contact_default
+    assert "shahsaifi/agentic-ai" not in contact_default
+    assert "public issue tracker" not in about_text.lower()
     contact_body = contact_default.split("</header>", 1)[1].split("<footer", 1)[0]
     assert 'href="faq.html"' not in contact_body
 

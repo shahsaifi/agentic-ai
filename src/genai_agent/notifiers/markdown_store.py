@@ -1909,7 +1909,6 @@ def _render_weekly_rss_feed_xml(
 
 SITE_URL = "https://jabi.io"
 DEFAULT_CONTACT_EMAIL = "editor@jabi.io"
-GITHUB_ISSUES_URL = "https://github.com/shahsaifi/agentic-ai/issues"
 _EMAIL_RE = re.compile(r"^[^@\s<>\"']+@[^@\s<>\"']+\.[^@\s<>\"']+$")
 
 
@@ -2242,7 +2241,7 @@ def _render_about_page_html(latest_date: str) -> str:
             _p(
                 "Accuracy matters more than speed. If an issue contains a misattributed claim, a broken primary-source "
                 "link, a truncated technical summary, or a factual error, readers can report it directly through our "
-                "<a href=\"contact.html\">Contact page</a> or public issue tracker. We review correction requests "
+                "<a href=\"contact.html\">Contact page</a>. We review correction requests "
                 "promptly and update affected archive pages directly when a substantive error is confirmed."
             ),
             "<h2>Advertising Independence</h2>",
@@ -2401,19 +2400,14 @@ def _render_contact_page_html(latest_date: str) -> str:
     raw_email = os.getenv("CONTACT_EMAIL", "").strip()
     contact_email = raw_email if (raw_email and _EMAIL_RE.match(raw_email)) else DEFAULT_CONTACT_EMAIL
     safe_email = html.escape(contact_email, quote=True)
-    safe_issues_url = _safe_http_url(GITHUB_ISSUES_URL)
     body = "\n".join(
         [
             _p(
                 "To report a factual error, flag a broken link, suggest a primary technical source, or submit a privacy "
-                "request, contact the editorial desk using either channel below. Please include the issue date and the "
+                "request, contact the editorial desk by email below. Please include the issue date and the "
                 "entry URL when reporting a correction."
             ),
             _p(f'<strong>Editorial Email:</strong> <a href="mailto:{safe_email}">{safe_email}</a>'),
-            _p(
-                "<strong>Public Issue Tracker &amp; Source Suggestions:</strong> "
-                f'<a href="{safe_issues_url}" target="_blank" rel="noopener noreferrer">github.com/shahsaifi/agentic-ai/issues ↗</a>'
-            ),
             _p(
                 "Publisher: The GenAI Briefing (jabi.io). Editorial corrections and source suggestions are reviewed "
                 "within a few business days."
