@@ -2,6 +2,7 @@
 slug: guide-llm-inference-quantization
 order: 2
 kicker: INFERENCE SYSTEMS
+track: Inference & Serving
 title: Production LLM Inference & Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency
 subtitle: A systems breakdown of memory-bandwidth bottlenecks, continuous batching, low-bit quantization failure modes, and speculative decoding for production serving.
 reading_time: 7 min read

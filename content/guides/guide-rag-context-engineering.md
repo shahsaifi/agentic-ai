@@ -2,6 +2,7 @@
 slug: guide-rag-context-engineering
 order: 3
 kicker: RETRIEVAL & CONTEXT
+track: Retrieval & Decoding
 title: Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene
 subtitle: How to design retrieval and context assembly pipelines that eliminate silent hallucinations, stale chunks, and lost-in-the-middle degradation.
 reading_time: 7 min read

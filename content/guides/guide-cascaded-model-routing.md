@@ -2,6 +2,7 @@
 slug: guide-cascaded-model-routing
 order: 5
 kicker: ECONOMICS & ROUTING
+track: Inference & Serving
 title: Cascaded Model Routing & Cost Optimization: Frontier Accuracy at Small-Model Latency
 subtitle: Architectural patterns for combining fast small models, calibrated uncertainty triggers, and frontier escalation to cut inference spend by 60–80%.
 reading_time: 7 min read

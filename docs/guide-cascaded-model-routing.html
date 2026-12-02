@@ -418,6 +418,58 @@
     }
     .guide-article {
       max-width: 66ch;
+      min-width: 0;
+    }
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 999;
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+    .guide-toc {
+      margin: 0 0 26px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 3px;
+    }
+    .guide-toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .guide-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-toc li {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+    .guide-toc a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .guide-toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .guide-article h1 {
       font-family: var(--font-display);
@@ -443,6 +495,7 @@
       line-height: 1.3;
       margin: 32px 0 12px;
       color: var(--ink);
+      scroll-margin-top: 18px;
     }
     .guide-article h3 {
       font-family: var(--font-sans);
@@ -461,6 +514,12 @@
     .guide-article p {
       margin: 0 0 16px;
     }
+    .guide-article var {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+    }
     .guide-article ul, .guide-article ol {
       margin: 0 0 18px;
       padding-left: 22px;
@@ -475,12 +534,71 @@
       padding: 1px 5px;
       border-radius: 3px;
     }
+    .code-block-wrap {
+      position: relative;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+    .guide-article pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 34px 16px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .guide-article pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .code-copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .code-copy-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+    }
     .guide-article table {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
       font-family: var(--font-sans);
       font-size: 0.88rem;
+    }
+    .table-scroll table {
+      margin: 0;
     }
     .guide-article th, .guide-article td {
       text-align: left;
@@ -495,6 +613,50 @@
       letter-spacing: 0.05em;
       color: var(--ink-muted);
       border-bottom: 1px solid var(--border-strong);
+    }
+    .related-guides-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 66ch;
+    }
+    .related-guide-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .related-guide-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .related-guide-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 4px;
+    }
+    .related-guide-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .related-guide-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .related-guide-sub {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .briefing-actions {
       display: flex;
@@ -1172,6 +1334,58 @@
       });
     }
 
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
     function handleSubscribe(event) {
       const form = event.target;
       const action = (form.getAttribute('action') || '').trim();
@@ -1216,11 +1430,16 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', updateControls);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
 
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <div class="page-wrap">
     
     <header class="masthead">
@@ -1259,12 +1478,13 @@
     
     <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
       <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
-      <span> · ECONOMICS &amp; ROUTING · 7 min read · 842 WORDS · UPDATED 2026-11-28</span>
+      <span> · Inference &amp; Serving · ECONOMICS &amp; ROUTING · 7 min read · 842 WORDS · UPDATED 2026-11-28</span>
     </div>
     <article class="guide-article">
       <h1>Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</h1>
       <p class="guide-subtitle">Architectural patterns for combining fast small models, calibrated uncertainty triggers, and frontier escalation to cut inference spend by 60–80%.</p>
-      <h2>The Economics of Monolithic Frontier Serving</h2>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#the-economics-of-monolithic-frontier-serving">The Economics of Monolithic Frontier Serving</a></li><li><a href="#two-routing-architectures-pre-routing-vs-escalation-cascades">Two Routing Architectures: Pre-Routing vs. Escalation Cascades</a></li><li><a href="#designing-reliable-escalation-triggers">Designing Reliable Escalation Triggers</a></li><li><a href="#calibrating-the-accuracy-cost-pareto-frontier">Calibrating the Accuracy-Cost Pareto Frontier</a></li><li><a href="#resilience-quotas-and-multi-provider-fallbacks">Resilience, Quotas, and Multi-Provider Fallbacks</a></li><li><a href="#cascaded-routing-checklist">Cascaded Routing Checklist</a></li></ol></nav>
+      <h2 id="the-economics-of-monolithic-frontier-serving">The Economics of Monolithic Frontier Serving</h2>
 <p>Most production Generative AI workloads exhibit a sharply skewed difficulty distribution. Across customer support triage, entity resolution, document extraction, code review, and classification pipelines, 70% to 85% of incoming requests are routine and well within the capability envelope of a fast, compact model (7B–30B open weights or a lightweight hosted tier). Only the remaining 15% to 30%—ambiguous edge cases, multi-hop reasoning, subtle policy conflicts, or complex repository-wide refactors—genuinely require a frontier reasoning model.</p>
 <p>Routing 100% of traffic to the largest frontier checkpoint incurs two compounding penalties:</p>
 <ol>
@@ -1272,7 +1492,7 @@
 <li><strong>Latency Tax</strong>: Users waiting for routine extractions or lookups absorb multi-second reasoning latency that adds zero accuracy on straightforward inputs.</li>
 </ol>
 <p><strong>Cascaded model routing</strong> resolves this trade-off by matching compute dynamically to query difficulty, achieving near-frontier accuracy at a fraction of the blended cost and median latency.</p>
-<h2>Two Routing Architectures: Pre-Routing vs. Escalation Cascades</h2>
+<h2 id="two-routing-architectures-pre-routing-vs-escalation-cascades">Two Routing Architectures: Pre-Routing vs. Escalation Cascades</h2>
 <p>Production systems rely on two primary routing topologies, often combined in layers:</p>
 <h3>1. Pre-Execution Router (Predictive Dispatch)</h3>
 <p>A lightweight classifier—such as a fine-tuned DeBERTa encoder, a logistic regression over query embeddings and structural features, or a fast rule engine—inspects the request <em>before</em> generation and dispatches it directly to Tier 1 (small model) or Tier 2 (frontier model).</p>
@@ -1286,7 +1506,7 @@
 <li><strong>Strengths</strong>: Empirically much higher accuracy-per-dollar because the escalation decision uses actual generation signals.</li>
 <li><strong>Limitations</strong>: Escalated requests pay the small model's latency plus the frontier model's latency, though if the small model runs in under 250ms, the overhead is modest relative to frontier TTFT.</li>
 </ul>
-<h2>Designing Reliable Escalation Triggers</h2>
+<h2 id="designing-reliable-escalation-triggers">Designing Reliable Escalation Triggers</h2>
 <p>The difference between a naive cascade and a high-precision production router lies in how uncertainty is measured. Relying on a model's verbal self-report ("how confident are you from 1 to 10?") is notoriously poorly calibrated. Stronger escalation signals include:</p>
 <ul>
 <li><strong>Deterministic Verifier Failures</strong>: In coding, SQL, or structured extraction, escalate automatically whenever schema validation fails, a unit test returns non-zero, or a citation check flags an ungrounded claim.</li>
@@ -1294,7 +1514,7 @@
 <li><strong>Explicit Abstention / "Ask for Help" Tool</strong>: Fine-tune or prompt the small model to emit a structured <code>ESCALATE_TO_FRONTIER</code> decision with a brief reason when evidence is conflicting or incomplete. On entity-resolution and moderation benchmarks, allowing a small model to defer 15–20% of ambiguous items to a frontier model routinely matches 98–99% of standalone frontier accuracy at roughly 4x lower cost.</li>
 <li><strong>Self-Consistency Disagreement</strong>: For high-value non-streaming jobs, sample two cheap low-temperature completions from the small model; if they disagree on the final answer, escalate to the frontier model.</li>
 </ul>
-<h2>Calibrating the Accuracy-Cost Pareto Frontier</h2>
+<h2 id="calibrating-the-accuracy-cost-pareto-frontier">Calibrating the Accuracy-Cost Pareto Frontier</h2>
 <p>Routing thresholds should never be chosen by intuition. Build an offline calibration curve using a labeled validation set:</p>
 <ol>
 <li>Run both the small model and the frontier model across 500–1,000 representative production examples.</li>
@@ -1303,9 +1523,9 @@
 <li>Select the operating point where marginal accuracy gain per additional dollar flattens—typically between 12% and 25% escalation.</li>
 </ol>
 <p>Re-run this calibration curve whenever you upgrade either tier's model weights, change the system prompt, or observe domain drift in production traffic.</p>
-<h2>Resilience, Quotas, and Multi-Provider Fallbacks</h2>
+<h2 id="resilience-quotas-and-multi-provider-fallbacks">Resilience, Quotas, and Multi-Provider Fallbacks</h2>
 <p>A routing layer also serves as your primary reliability shield. Decouple application code from specific model IDs by routing through logical capability tiers (<code>fast-extract</code>, <code>balanced-code</code>, <code>frontier-reasoner</code>). Configure circuit breakers that fail over gracefully across providers or regions when a frontier endpoint experiences elevated 5xx rates or rate-limit saturation, while logging the exact model version and routing decision on every trace for cost attribution and postmortem debugging.</p>
-<h2>Cascaded Routing Checklist</h2>
+<h2 id="cascaded-routing-checklist">Cascaded Routing Checklist</h2>
 <ul>
 <li>[ ] Application code targets logical capability tiers rather than hardcoded model IDs.</li>
 <li>[ ] Difficulty distribution measured on a labeled sample to quantify potential small-model coverage.</li>
@@ -1317,15 +1537,17 @@
       <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=Cascaded%20Model%20Routing%20%26%20Cost%20Optimization%3A%20Frontier%20Accuracy%20at%20Small-Model%20Latency&amp;url=https%3A%2F%2Fjabi.io%2Fguide-cascaded-model-routing.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-cascaded-model-routing.html&amp;t=Cascaded%20Model%20Routing%20%26%20Cost%20Optimization%3A%20Frontier%20Accuracy%20at%20Small-Model%20Latency" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-cascaded-model-routing.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-cascaded-model-routing.html" onclick="copyShareUrl(this)">Copy Link</button></div>
     </article>
 
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-llm-evaluation-benchmarks.html">← 04. Evaluating Generative AI Systems in Production</a></div><div><a href="guides.html">All 14 Guides</a></div><div><a href="guide-mcp-server-security.html">06. MCP Server Security &amp; Sandboxing →</a></div></nav>
+
     
 
     <section aria-label="Related Engineering Guides">
       <div class="section-head">
         <h2>Related Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 9 GUIDES →</a></span>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
       </div>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;">
-        <li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE)</span></li><li><a href="guide-llm-inference-quantization.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE SYSTEMS)</span></li><li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT)</span></li><li><a href="guide-llm-evaluation-benchmarks.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(EVALUATION &amp; QUALITY)</span></li><li><a href="guide-mcp-server-security.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">MCP Server Security &amp; Sandboxing: Scoped Credentials, Egress Controls, and Tool Allowlists</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(AGENT SECURITY)</span></li><li><a href="guide-prompt-caching-prefix-reuse.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE ECONOMICS)</span></li><li><a href="guide-structured-outputs-decoding.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Structured Outputs &amp; Constrained Decoding: Grammar Enforcement, Schema Design, and Failure Recovery</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(DECODING &amp; RELIABILITY)</span></li><li><a href="guide-vllm-sglang-serving.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SERVING INFRASTRUCTURE)</span></li>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>07 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-prompt-caching-prefix-reuse.html">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a></div><p class="related-guide-sub">How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>02 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-llm-inference-quantization.html">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a></div><p class="related-guide-sub">A systems breakdown of memory-bandwidth bottlenecks, continuous batching, low-bit quantization failure modes, and speculative decoding for production serving.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>09 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-vllm-sglang-serving.html">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a></div><p class="related-guide-sub">Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>04 · Evals &amp; Training</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-llm-evaluation-benchmarks.html">Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses</a></div><p class="related-guide-sub">How engineering teams replace vibe checks and saturated public leaderboards with deterministic CI gates, calibrated LLM judges, and online telemetry.</p></li>
       </ul>
     </section>
 

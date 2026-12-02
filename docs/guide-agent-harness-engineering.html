@@ -418,6 +418,58 @@
     }
     .guide-article {
       max-width: 66ch;
+      min-width: 0;
+    }
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 999;
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+    .guide-toc {
+      margin: 0 0 26px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 3px;
+    }
+    .guide-toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .guide-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-toc li {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+    .guide-toc a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .guide-toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .guide-article h1 {
       font-family: var(--font-display);
@@ -443,6 +495,7 @@
       line-height: 1.3;
       margin: 32px 0 12px;
       color: var(--ink);
+      scroll-margin-top: 18px;
     }
     .guide-article h3 {
       font-family: var(--font-sans);
@@ -461,6 +514,12 @@
     .guide-article p {
       margin: 0 0 16px;
     }
+    .guide-article var {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+    }
     .guide-article ul, .guide-article ol {
       margin: 0 0 18px;
       padding-left: 22px;
@@ -475,12 +534,71 @@
       padding: 1px 5px;
       border-radius: 3px;
     }
+    .code-block-wrap {
+      position: relative;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+    .guide-article pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 34px 16px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .guide-article pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .code-copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .code-copy-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+    }
     .guide-article table {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
       font-family: var(--font-sans);
       font-size: 0.88rem;
+    }
+    .table-scroll table {
+      margin: 0;
     }
     .guide-article th, .guide-article td {
       text-align: left;
@@ -495,6 +613,50 @@
       letter-spacing: 0.05em;
       color: var(--ink-muted);
       border-bottom: 1px solid var(--border-strong);
+    }
+    .related-guides-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 66ch;
+    }
+    .related-guide-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .related-guide-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .related-guide-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 4px;
+    }
+    .related-guide-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .related-guide-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .related-guide-sub {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .briefing-actions {
       display: flex;
@@ -1172,6 +1334,58 @@
       });
     }
 
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
     function handleSubscribe(event) {
       const form = event.target;
       const action = (form.getAttribute('action') || '').trim();
@@ -1216,11 +1430,16 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', updateControls);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
 
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <div class="page-wrap">
     
     <header class="masthead">
@@ -1259,15 +1478,16 @@
     
     <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
       <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
-      <span> · SYSTEMS ARCHITECTURE · 7 min read · 1,016 WORDS · UPDATED 2026-11-28</span>
+      <span> · Agents &amp; Security · SYSTEMS ARCHITECTURE · 7 min read · 1,016 WORDS · UPDATED 2026-11-28</span>
     </div>
     <article class="guide-article">
       <h1>Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</h1>
       <p class="guide-subtitle">Why production reliability in autonomous coding and research agents depends on the runtime harness around the weights rather than prompt phrasing alone.</p>
-      <h2>Why the Harness Dominates Agent Reliability</h2>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#why-the-harness-dominates-agent-reliability">Why the Harness Dominates Agent Reliability</a></li><li><a href="#anatomy-of-a-production-tool-loop">Anatomy of a Production Tool Loop</a></li><li><a href="#context-compaction-and-working-memory-hygiene">Context Compaction and Working-Memory Hygiene</a></li><li><a href="#least-privilege-sandboxing-and-security-boundaries">Least-Privilege Sandboxing and Security Boundaries</a></li><li><a href="#deterministic-verification-before-completion">Deterministic Verification Before Completion</a></li><li><a href="#production-readiness-checklist">Production Readiness Checklist</a></li></ol></nav>
+      <h2 id="why-the-harness-dominates-agent-reliability">Why the Harness Dominates Agent Reliability</h2>
 <p>A frontier language model is a stateless next-token predictor. On its own, it cannot inspect a repository, execute a test suite, recover from a broken build, or verify that a configuration change did not introduce a security regression. Every capability that turns a model into an autonomous engineering system lives in the <strong>agent harness</strong>: the orchestration loop, tool schemas, state management layer, execution sandbox, and verification gates surrounding the model.</p>
 <p>In production evaluations across software engineering benchmarks and internal enterprise repositories, teams routinely observe that changing the harness produces larger accuracy and latency improvements than swapping between comparable frontier checkpoints. Different harnesses fail on different tasks because tool feedback formatting, retry policies, and context compaction directly govern what evidence remains visible inside the model's attention window on turn ten or turn thirty.</p>
-<h2>Anatomy of a Production Tool Loop</h2>
+<h2 id="anatomy-of-a-production-tool-loop">Anatomy of a Production Tool Loop</h2>
 <p>A minimal chat completion loop (<code>while tool_call: execute()</code>) breaks down rapidly on multi-step engineering tasks. A production harness structures the loop into explicit, observable phases:</p>
 <ol>
 <li><strong>Bounded Step Budget and Termination Conditions</strong>: Every run requires a hard ceiling on tool invocations, wall-clock duration, and cumulative token spend. Without explicit termination rules, models enter repetitive edit-test-fail cycles when an environment dependency is missing or a test assertion is flaky.</li>
@@ -1277,7 +1497,7 @@
 </ol>
 <h3>Handling Partial Failures and Retry Policies</h3>
 <p>Not all tool errors are equal. A syntax error in a generated patch is recoverable by the model; an HTTP 429 rate limit or transient DNS failure is an infrastructure fault that should be retried by the harness with exponential backoff before exposing anything to the model. Distinguishing <strong>infrastructure errors</strong> from <strong>semantic task errors</strong> avoids polluting the conversation trace with noise that confuses the model into rewriting valid code.</p>
-<h2>Context Compaction and Working-Memory Hygiene</h2>
+<h2 id="context-compaction-and-working-memory-hygiene">Context Compaction and Working-Memory Hygiene</h2>
 <p>Long-running coding agents accumulate tens of thousands of tokens of file reads, search hits, and build logs. Even when a model advertises a 200K or 1M token window, attention degradation and quadratic prefill latency make unbounded history expensive and brittle.</p>
 <p>Effective harnesses treat context as managed memory rather than an append-only log:</p>
 <ul>
@@ -1285,7 +1505,7 @@
 <li><strong>Deterministic Diff Summaries</strong>: When summarizing completed subtasks, preserve exact file paths, symbol names, command exit codes, and failing assertion messages verbatim. Lossy prose summaries cause agents to re-introduce bugs they already fixed.</li>
 <li><strong>Sub-Agent Isolation</strong>: Delegate noisy exploratory work—such as searching across fifty files or triaging a large log directory—to a scoped sub-agent that returns only a compact, verified list of findings to the parent orchestrator.</li>
 </ul>
-<h2>Least-Privilege Sandboxing and Security Boundaries</h2>
+<h2 id="least-privilege-sandboxing-and-security-boundaries">Least-Privilege Sandboxing and Security Boundaries</h2>
 <p>Giving an LLM shell access or outbound network privileges turns prompt injection into remote code execution. Any external document, web page, dependency README, or issue comment fetched during a run must be treated as untrusted input.</p>
 <h3>Core Isolation Controls</h3>
 <ul>
@@ -1294,7 +1514,7 @@
 <li><strong>Scoped Credential Brokering</strong>: If the agent must open a pull request or query an internal API, broker the request through a host-side proxy that validates the target repository, branch, and payload rather than handing raw API tokens to the sandbox.</li>
 <li><strong>Human-in-the-Loop Approval Gates</strong>: Classify tools by blast radius. Read-only inspection and local test execution can run autonomously; destructive file operations, database migrations, dependency upgrades, and external writes should require explicit human approval or deterministic policy checks.</li>
 </ul>
-<h2>Deterministic Verification Before Completion</h2>
+<h2 id="deterministic-verification-before-completion">Deterministic Verification Before Completion</h2>
 <p>The single highest-leverage improvement in agent harness engineering is separating <strong>generation</strong> from <strong>verification</strong>. Language models are notoriously overconfident when asked whether their own patch is complete.</p>
 <p>Instead of trusting self-assessment, wire deterministic verifiers directly into the harness exit gate:</p>
 <ol>
@@ -1303,7 +1523,7 @@
 <li><strong>Secret and Diff Hygiene Scans</strong>: Inspect <code>git diff</code> and <code>git status</code> programmatically to verify that no credentials, unintended lockfile churn, or debug artifacts were introduced.</li>
 <li><strong>Artifact Contract Checks</strong>: For data or documentation pipelines, validate output schemas, broken links, and word-count or formatting constraints via deterministic scripts.</li>
 </ol>
-<h2>Production Readiness Checklist</h2>
+<h2 id="production-readiness-checklist">Production Readiness Checklist</h2>
 <ul>
 <li>[ ] Hard limits configured for max turns, max wall-clock time, and max token budget per run.</li>
 <li>[ ] Tool outputs truncated deterministically with exit codes and truncation notices preserved.</li>
@@ -1316,15 +1536,17 @@
       <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=Agent%20Harness%20Engineering%3A%20Tool%20Loops%2C%20Sandboxing%2C%20and%20Deterministic%20Verification&amp;url=https%3A%2F%2Fjabi.io%2Fguide-agent-harness-engineering.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-agent-harness-engineering.html&amp;t=Agent%20Harness%20Engineering%3A%20Tool%20Loops%2C%20Sandboxing%2C%20and%20Deterministic%20Verification" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-agent-harness-engineering.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-agent-harness-engineering.html" onclick="copyShareUrl(this)">Copy Link</button></div>
     </article>
 
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><span style="color:var(--ink-muted);">← Start of Series</span></div><div><a href="guides.html">All 14 Guides</a></div><div><a href="guide-llm-inference-quantization.html">02. Production LLM Inference &amp; Quantization →</a></div></nav>
+
     
 
     <section aria-label="Related Engineering Guides">
       <div class="section-head">
         <h2>Related Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 9 GUIDES →</a></span>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
       </div>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;">
-        <li><a href="guide-llm-inference-quantization.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE SYSTEMS)</span></li><li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT)</span></li><li><a href="guide-llm-evaluation-benchmarks.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(EVALUATION &amp; QUALITY)</span></li><li><a href="guide-cascaded-model-routing.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(ECONOMICS &amp; ROUTING)</span></li><li><a href="guide-mcp-server-security.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">MCP Server Security &amp; Sandboxing: Scoped Credentials, Egress Controls, and Tool Allowlists</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(AGENT SECURITY)</span></li><li><a href="guide-prompt-caching-prefix-reuse.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE ECONOMICS)</span></li><li><a href="guide-structured-outputs-decoding.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Structured Outputs &amp; Constrained Decoding: Grammar Enforcement, Schema Design, and Failure Recovery</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(DECODING &amp; RELIABILITY)</span></li><li><a href="guide-vllm-sglang-serving.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SERVING INFRASTRUCTURE)</span></li>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>06 · Agents &amp; Security</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-mcp-server-security.html">MCP Server Security &amp; Sandboxing: Scoped Credentials, Egress Controls, and Tool Allowlists</a></div><p class="related-guide-sub">Hardening Model Context Protocol tool servers against indirect prompt injection, credential exfiltration, and lateral movement in production agent fleets.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>10 · Agents &amp; Security</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-multi-agent-orchestration.html">Multi-Agent Orchestration &amp; Handoff Patterns: Supervisor Graphs, Shared State, and Failure Isolation</a></div><p class="related-guide-sub">How to design bounded multi-agent topologies with explicit state schemas, deterministic handoff contracts, and circuit breakers that prevent cascading tool failures.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>02 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-llm-inference-quantization.html">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a></div><p class="related-guide-sub">A systems breakdown of memory-bandwidth bottlenecks, continuous batching, low-bit quantization failure modes, and speculative decoding for production serving.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>03 · Retrieval &amp; Decoding</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-rag-context-engineering.html">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a></div><p class="related-guide-sub">How to design retrieval and context assembly pipelines that eliminate silent hallucinations, stale chunks, and lost-in-the-middle degradation.</p></li>
       </ul>
     </section>
 

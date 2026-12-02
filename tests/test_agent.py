@@ -597,6 +597,11 @@ def test_adsense_prerequisites_crawlability_and_trust_pages(tmp_path: Path, monk
         "https://jabi.io/guide-prompt-caching-prefix-reuse.html",
         "https://jabi.io/guide-structured-outputs-decoding.html",
         "https://jabi.io/guide-vllm-sglang-serving.html",
+        "https://jabi.io/guide-multi-agent-orchestration.html",
+        "https://jabi.io/guide-llm-observability-tracing.html",
+        "https://jabi.io/guide-post-training-lora-rlvr.html",
+        "https://jabi.io/guide-agent-memory-architectures.html",
+        "https://jabi.io/guide-multimodal-document-pipelines.html",
     ):
         assert expected in locs, f"sitemap.xml missing {expected}"
     for excluded in (
@@ -865,7 +870,19 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
         "guide-prompt-caching-prefix-reuse.html",
         "guide-structured-outputs-decoding.html",
         "guide-vllm-sglang-serving.html",
+        "guide-multi-agent-orchestration.html",
+        "guide-llm-observability-tracing.html",
+        "guide-post-training-lora-rlvr.html",
+        "guide-agent-memory-architectures.html",
+        "guide-multimodal-document-pipelines.html",
     )
+    new_guides = {
+        "guide-multi-agent-orchestration.html",
+        "guide-llm-observability-tracing.html",
+        "guide-post-training-lora-rlvr.html",
+        "guide-agent-memory-architectures.html",
+        "guide-multimodal-document-pipelines.html",
+    }
 
     md = (
         "# Generative AI Technical Briefing — 2026-11-27\n\n"
@@ -886,6 +903,11 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
 
     index_html = (docs_dir / "index.html").read_text(encoding="utf-8")
     assert 'href="guides.html"' in index_html
+    assert 'id="guides"' in index_html
+    sec5 = index_html.split('id="guides"', 1)[1].split("</section>", 1)[0]
+    sec5_guide_links = re.findall(r'href="(guide-[^"]+\.html)"', sec5)
+    assert len(sec5_guide_links) == 6, f"index.html Section V must be capped at 6 guides, found {len(sec5_guide_links)}"
+    assert "ALL 14 GUIDES" in sec5 and 'href="guides.html"' in sec5
 
     sitemap_root = ET.fromstring((docs_dir / "sitemap.xml").read_text(encoding="utf-8"))
     sitemap_locs = {el.text for el in sitemap_root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
@@ -899,7 +921,6 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
         assert not emoji_re.search(html), f"Emoji found in {guide_file}"
         assert 'href="guides.html"' in html
         assert f'href="{guide_file}"' in gi_html
-        assert f'href="{guide_file}"' in index_html
         assert f"https://jabi.io/{guide_file}" in sitemap_locs
 
         h1s = re.findall(r"<h1\b[^>]*>.*?</h1>", html, flags=re.S)
@@ -923,7 +944,8 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
         body = re.sub(r"<script[^>]*>.*?</script>", " ", body, flags=re.S)
         article = body.split("<article", 1)[1].split("</article>", 1)[0]
         word_count = len(re.sub(r"<[^>]+>", " ", article).split())
-        assert word_count >= 840, f"{guide_file} has only {word_count} words (< 840)"
+        min_words = 1150 if guide_file in new_guides else 840
+        assert word_count >= min_words, f"{guide_file} has only {word_count} words (< {min_words})"
 
 
 def test_trust_eeat_seo_hygiene_and_duplicate_issue_canonical(tmp_path: Path, monkeypatch):
@@ -1641,18 +1663,30 @@ def test_load_evergreen_guides_from_content_markdown():
         "guide-prompt-caching-prefix-reuse",
         "guide-structured-outputs-decoding",
         "guide-vllm-sglang-serving",
+        "guide-multi-agent-orchestration",
+        "guide-llm-observability-tracing",
+        "guide-post-training-lora-rlvr",
+        "guide-agent-memory-architectures",
+        "guide-multimodal-document-pipelines",
     ]
+    valid_tracks = {
+        "Agents & Security",
+        "Inference & Serving",
+        "Retrieval & Decoding",
+        "Evals & Training",
+    }
 
     guides = load_evergreen_guides()
-    assert len(guides) == 9
-    assert len(EVERGREEN_GUIDES) == 9
-    assert [g["order"] for g in guides] == list(range(1, 10))
+    assert len(guides) == 14
+    assert len(EVERGREEN_GUIDES) == 14
+    assert [g["order"] for g in guides] == list(range(1, 15))
     assert [g["slug"] for g in guides] == expected_slugs
 
     for guide in guides:
         assert guide["title"]
         assert guide["subtitle"]
         assert guide["kicker"]
+        assert guide["track"] in valid_tracks, f"{guide['slug']}: unexpected track {guide['track']!r}"
         assert guide["reading_time"]
         assert guide["updated_at"]
         assert guide["description"]
@@ -1675,6 +1709,7 @@ def test_load_evergreen_guides_custom_tmp_dir(tmp_path: Path):
         'title: "Second Custom Guide"\n'
         "subtitle: 'Deterministic parsing check'\n"
         "kicker: SYSTEMS NOTE\n"
+        "track: Inference & Serving\n"
         "reading_time: 6 min read\n"
         "updated_at: 2026-11-28\n"
         "description: Second guide meta description.\n"
@@ -1708,6 +1743,8 @@ def test_load_evergreen_guides_custom_tmp_dir(tmp_path: Path):
     assert first["title"] == "First Custom Guide"
     assert first["subtitle"] == "Fallback subtitle from description."
     assert first["kicker"] == "ENGINEERING GUIDE"
+    assert first["track"] == "ENGINEERING GUIDE"
+    assert first["reading_time"] == "4 min read"
     assert first["keywords"] == ["mcp", "sandboxing", "oauth"]
     assert first["sections"] == [
         ("Scope", ["Minimal frontmatter should default slug to file stem and updated_at cleanly."])
@@ -1718,6 +1755,7 @@ def test_load_evergreen_guides_custom_tmp_dir(tmp_path: Path):
     assert second["title"] == "Second Custom Guide"
     assert second["subtitle"] == "Deterministic parsing check"
     assert second["kicker"] == "SYSTEMS NOTE"
+    assert second["track"] == "Inference & Serving"
     assert second["reading_time"] == "6 min read"
     assert second["updated_at"] == "2026-11-28"
     assert second["keywords"] == ["kv-cache", "vllm", "quantization"]
@@ -1756,7 +1794,19 @@ def test_published_docs_evergreen_guides_integrity():
         "guide-prompt-caching-prefix-reuse.html",
         "guide-structured-outputs-decoding.html",
         "guide-vllm-sglang-serving.html",
+        "guide-multi-agent-orchestration.html",
+        "guide-llm-observability-tracing.html",
+        "guide-post-training-lora-rlvr.html",
+        "guide-agent-memory-architectures.html",
+        "guide-multimodal-document-pipelines.html",
     )
+    new_guides = {
+        "guide-multi-agent-orchestration.html",
+        "guide-llm-observability-tracing.html",
+        "guide-post-training-lora-rlvr.html",
+        "guide-agent-memory-architectures.html",
+        "guide-multimodal-document-pipelines.html",
+    }
 
     guides_hub = repo_docs / "guides.html"
     assert guides_hub.exists(), "docs/guides.html missing"
@@ -1795,12 +1845,17 @@ def test_published_docs_evergreen_guides_integrity():
         # Zero emojis
         assert not emoji_re.search(text), f"Emoji found in docs/{guide_file}"
 
-        # >= 840 words in <article>
+        # >= 840 words in <article> (and >= 1,150 words for the 5 new guides)
         body = re.sub(r"<style[^>]*>.*?</style>", " ", text, flags=re.S)
         body = re.sub(r"<script[^>]*>.*?</script>", " ", body, flags=re.S)
         article = body.split("<article", 1)[1].split("</article>", 1)[0]
         word_count = len(re.sub(r"<[^>]+>", " ", article).split())
-        assert word_count >= 840, f"docs/{guide_file} has only {word_count} words (< 840)"
+        min_words = 1150 if guide_file in new_guides else 840
+        assert word_count >= min_words, f"docs/{guide_file} has only {word_count} words (< {min_words})"
+
+        # Zero raw LaTeX leaks ($K$, $V$, $-\infty$)
+        for raw_latex in ("$K$", "$V$", "$-\\infty$", "$\\infty$"):
+            assert raw_latex not in article, f"Raw LaTeX {raw_latex!r} leaked in docs/{guide_file}"
 
         # Linked in docs/guides.html and listed in docs/sitemap.xml
         assert f'href="{guide_file}"' in hub_text, f"docs/guides.html missing link to {guide_file}"
@@ -1816,7 +1871,7 @@ def test_share_and_cite_bar_on_guides_and_weekly_pages():
 
     guide_pages = sorted(p.name for p in repo_docs.glob("guide-*.html"))
     weekly_pages = sorted(p.name for p in repo_docs.glob("weekly-2026-*.html"))
-    assert len(guide_pages) == 9, f"Expected 9 guide pages, found {len(guide_pages)}"
+    assert len(guide_pages) == 14, f"Expected 14 guide pages, found {len(guide_pages)}"
     assert len(weekly_pages) == 3, f"Expected 3 weekly pages, found {len(weekly_pages)}"
 
     share_link_re = re.compile(r'<a\s+class="share-link"\s+([^>]+)>')
@@ -1908,7 +1963,7 @@ def test_format_guide_teaser_all_evergreen_guides():
         "\uFE0F"
         "]"
     )
-    assert len(EVERGREEN_GUIDES) == 9
+    assert len(EVERGREEN_GUIDES) == 14
 
     for guide in EVERGREEN_GUIDES:
         teaser = format_guide_teaser(guide)
@@ -1920,6 +1975,118 @@ def test_format_guide_teaser_all_evergreen_guides():
         bullet_lines = [line for line in teaser.splitlines() if line.startswith("- ")]
         assert len(bullet_lines) == 3, f"{slug}: expected 3 section bullets, found {len(bullet_lines)}"
         assert f"https://jabi.io/{slug}.html" in teaser, f"{slug}: canonical URL missing from teaser"
+
+
+def test_guides_ux_features_and_adsense_safety(tmp_path: Path, monkeypatch):
+    import re
+    from genai_agent.guides import load_evergreen_guides
+
+    monkeypatch.setenv("GOOGLE_ADSENSE_CLIENT_ID", "ca-pub-1234567890123456")
+    monkeypatch.setenv("GOOGLE_ADSENSE_SLOT_ID", "1234567890")
+
+    md = (
+        "# Generative AI Technical Briefing — 2026-12-02\n\n"
+        "## Top 10 Ranked Briefing\n\n"
+        "### 1. [Test Frontier Paper](https://arxiv.org/abs/2612.00001)\n"
+        "**Research** (arXiv) · 120 pts · *2026-12-02*\n"
+        "- Rigorous architectural evaluation of test-time compute scaling.\n"
+    )
+    docs_dir = tmp_path / "docs"
+    save_markdown_digest(md, tmp_path / "digests", timestamp=datetime(2026, 12, 2, 9, 0), docs_dir=docs_dir)
+
+    guides = load_evergreen_guides()
+    assert len(guides) == 14
+
+    # 1. Track filter pills & data-track attributes on guides.html
+    gi_html = (docs_dir / "guides.html").read_text(encoding="utf-8")
+    assert 'data-track-pill="all"' in gi_html
+    assert "All (14)</button>" in gi_html
+    for track_name in (
+        "Agents &amp; Security",
+        "Inference &amp; Serving",
+        "Retrieval &amp; Decoding",
+        "Evals &amp; Training",
+    ):
+        assert f'data-track-pill="{track_name}"' in gi_html, f"guides.html missing pill for {track_name}"
+    data_tracks = re.findall(r'class="guide-card"\s+data-track="([^"]+)"', gi_html)
+    assert len(data_tracks) == 14, f"Expected 14 guide cards with data-track, found {len(data_tracks)}"
+
+    # 2. Front Page Section V capped at 6 guides + ALL 14 GUIDES link
+    index_html = (docs_dir / "index.html").read_text(encoding="utf-8")
+    sec5 = index_html.split('id="guides"', 1)[1].split("</section>", 1)[0]
+    sec5_links = re.findall(r'href="(guide-[^"]+\.html)"', sec5)
+    assert len(sec5_links) == 6, f"Expected 6 curated guides in Section V, found {len(sec5_links)}"
+    assert "ALL 14 GUIDES" in sec5 and 'href="guides.html"' in sec5
+
+    # 3. Per-guide UX features: TOC + anchors, Related Guides (<= 4), Prev/Next nav,
+    #    code-block-wrap + Copy, table-scroll, zero raw LaTeX, reading-progress bar, and 1 AdSense slot
+    guides_with_code = {
+        "guide-multi-agent-orchestration.html",
+        "guide-llm-observability-tracing.html",
+        "guide-post-training-lora-rlvr.html",
+        "guide-agent-memory-architectures.html",
+        "guide-multimodal-document-pipelines.html",
+    }
+    for g in guides:
+        fname = f"{g['slug']}.html"
+        html = (docs_dir / fname).read_text(encoding="utf-8")
+        body = html.split("</style>")[-1]
+        article = body.split("<article", 1)[1].split("</article>", 1)[0]
+
+        # Reading progress bar
+        assert 'id="reading-progress"' in body, f"{fname} missing #reading-progress"
+
+        # On-page TOC + matching <h2 id="..."> anchors
+        m_toc = re.search(r'<nav class="guide-toc"[^>]*>(.*?)</nav>', body, flags=re.S)
+        assert m_toc, f"{fname} missing .guide-toc"
+        toc_hrefs = re.findall(r'href="#([^"]+)"', m_toc.group(1))
+        h2_ids = re.findall(r'<h2\s+id="([^"]+)"', article)
+        assert len(toc_hrefs) >= 3, f"{fname}: TOC has fewer than 3 entries"
+        assert toc_hrefs == h2_ids, f"{fname}: TOC hrefs {toc_hrefs} != h2 ids {h2_ids}"
+
+        # Smart Related Guides capped at 4 (not dumping all 13)
+        assert "Related Engineering Guides" in body, f"{fname} missing Related Engineering Guides"
+        rel_sec = body.split("Related Engineering Guides", 1)[1].split("</section>", 1)[0]
+        rel_links = re.findall(r'href="(guide-[^"]+\.html)"', rel_sec)
+        assert 1 <= len(rel_links) <= 4, f"{fname}: expected 1..4 related guides, got {len(rel_links)}"
+        assert fname not in rel_links, f"{fname}: related guides must not link to self"
+
+        # Prev/Next .weekly-nav bar
+        m_nav = re.search(r'<nav class="weekly-nav"[^>]*>(.*?)</nav>', body, flags=re.S)
+        assert m_nav, f"{fname} missing .weekly-nav"
+        assert "All 14 Guides" in m_nav.group(1)
+        if g["order"] == 1:
+            assert "Start of Series" in m_nav.group(1)
+        elif g["order"] == 14:
+            assert "End of Series" in m_nav.group(1)
+        else:
+            nav_guide_links = re.findall(r'href="(guide-[^"]+\.html)"', m_nav.group(1))
+            assert len(nav_guide_links) == 2, f"{fname}: middle guide should have both prev and next links"
+
+        # Code block wrapper + Copy button on guides with fenced code blocks
+        if fname in guides_with_code:
+            assert '<div class="code-block-wrap">' in article, f"{fname} missing .code-block-wrap"
+            assert 'onclick="copyCodeBlock(this)"' in article, f"{fname} missing Copy button"
+            assert "<pre><code" in article, f"{fname} missing <pre><code>"
+
+        # Table scroll wrapper around every <table>
+        table_count = len(re.findall(r"<table\b", article))
+        scroll_count = len(re.findall(r'<div class="table-scroll">\s*<table\b', article))
+        assert table_count == scroll_count, f"{fname}: {table_count} tables vs {scroll_count} .table-scroll wrappers"
+
+        # Zero raw LaTeX leaks ($K$, $V$, $-\infty$)
+        for raw_latex in ("$K$", "$V$", "$-\\infty$", "$\\infty$"):
+            assert raw_latex not in article, f"{fname}: raw LaTeX {raw_latex!r} leaked"
+
+        # AdSense safety: exactly 1 editorial-ad-slot per guide page
+        ad_slots = re.findall(r'class="editorial-ad-slot"', body)
+        assert len(ad_slots) == 1, f"{fname}: expected exactly 1 editorial-ad-slot, found {len(ad_slots)}"
+
+    # Legal/utility pages must have zero ad slots
+    for legal_page in ("contact.html", "terms.html", "privacy.html"):
+        legal_html = (docs_dir / legal_page).read_text(encoding="utf-8")
+        assert "editorial-ad-slot" not in legal_html.split("</style>")[-1], f"{legal_page} must have 0 ad slots"
+        assert '<ins class="adsbygoogle"' not in legal_html, f"{legal_page} must have 0 adsbygoogle <ins>"
 
 
 

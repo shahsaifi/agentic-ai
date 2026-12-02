@@ -417,6 +417,58 @@ EDITORIAL_CSS_AND_JS = """
     }
     .guide-article {
       max-width: 66ch;
+      min-width: 0;
+    }
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 999;
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+    .guide-toc {
+      margin: 0 0 26px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 3px;
+    }
+    .guide-toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .guide-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-toc li {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+    .guide-toc a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .guide-toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .guide-article h1 {
       font-family: var(--font-display);
@@ -442,6 +494,7 @@ EDITORIAL_CSS_AND_JS = """
       line-height: 1.3;
       margin: 32px 0 12px;
       color: var(--ink);
+      scroll-margin-top: 18px;
     }
     .guide-article h3 {
       font-family: var(--font-sans);
@@ -460,6 +513,12 @@ EDITORIAL_CSS_AND_JS = """
     .guide-article p {
       margin: 0 0 16px;
     }
+    .guide-article var {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+    }
     .guide-article ul, .guide-article ol {
       margin: 0 0 18px;
       padding-left: 22px;
@@ -474,12 +533,71 @@ EDITORIAL_CSS_AND_JS = """
       padding: 1px 5px;
       border-radius: 3px;
     }
+    .code-block-wrap {
+      position: relative;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+    .guide-article pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 34px 16px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .guide-article pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .code-copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .code-copy-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+    }
     .guide-article table {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
       font-family: var(--font-sans);
       font-size: 0.88rem;
+    }
+    .table-scroll table {
+      margin: 0;
     }
     .guide-article th, .guide-article td {
       text-align: left;
@@ -494,6 +612,50 @@ EDITORIAL_CSS_AND_JS = """
       letter-spacing: 0.05em;
       color: var(--ink-muted);
       border-bottom: 1px solid var(--border-strong);
+    }
+    .related-guides-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 66ch;
+    }
+    .related-guide-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .related-guide-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .related-guide-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 4px;
+    }
+    .related-guide-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .related-guide-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .related-guide-sub {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .briefing-actions {
       display: flex;
@@ -1171,6 +1333,58 @@ EDITORIAL_CSS_AND_JS = """
       });
     }
 
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
     function handleSubscribe(event) {
       const form = event.target;
       const action = (form.getAttribute('action') || '').trim();
@@ -1215,7 +1429,11 @@ EDITORIAL_CSS_AND_JS = """
       }
     }
 
-    window.addEventListener('DOMContentLoaded', updateControls);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
 """
 
@@ -2516,16 +2734,148 @@ def _render_privacy_page_html(latest_date: str, include_adsense: bool = False) -
 </html>"""
 
 
+_GUIDE_TRACK_ORDER: Tuple[str, ...] = (
+    "Agents & Security",
+    "Inference & Serving",
+    "Retrieval & Decoding",
+    "Evals & Training",
+)
+
+_MATH_ALLOWED_WORDS = frozenset({"lt", "gt", "amp", "log", "exp", "min", "max", "sin", "cos", "lim", "mod"})
+_LATEX_SYMBOL_MAP: Tuple[Tuple[str, str], ...] = (
+    (r"\\times", "×"),
+    (r"\\dots", "…"),
+    (r"\\ldots", "…"),
+    (r"\\cdots", "⋯"),
+    (r"\\infty", "∞"),
+    (r"\\le\b", "≤"),
+    (r"\\ge\b", "≥"),
+    (r"\\approx", "≈"),
+    (r"\\pm", "±"),
+    (r"\\cdot", "·"),
+)
+
+
+def _slugify_heading(text: str) -> str:
+    plain = html.unescape(re.sub(r"<[^>]+>", "", text or "")).strip().lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+    return slug or "section"
+
+
+def _format_guide_inline_math(html_text: str) -> str:
+    """Convert inline LaTeX math like `$K$`, `$O(1)$`, `$-\\infty$` into `<var>` outside `<pre>`/`<code>`."""
+    if not html_text or "$" not in html_text:
+        return html_text
+
+    def _replace_math(match: re.Match) -> str:
+        expr = match.group(1)
+        # Reject currency spans containing prose words (e.g. "$0.05 request into a $4.00")
+        for word_m in re.finditer(r"(?<!\\)\b([a-z]{3,})\b", expr):
+            if word_m.group(1) not in _MATH_ALLOWED_WORDS:
+                return match.group(0)
+        rendered = expr
+        for pat, sym in _LATEX_SYMBOL_MAP:
+            rendered = re.sub(pat, sym, rendered)
+        rendered = re.sub(r"(^|[\s(])-(?=[∞0-9A-Za-z])", r"\1−", rendered)
+        return f"<var>{rendered}</var>"
+
+    parts = re.split(r"(?is)(<pre\b[^>]*>.*?</pre>|<code\b[^>]*>.*?</code>)", html_text)
+    for idx in range(0, len(parts), 2):
+        if "$" in parts[idx]:
+            parts[idx] = re.sub(r"\$([^\s$][^$]{0,44}[^\s$]|[^\s$])\$", _replace_math, parts[idx])
+    return "".join(parts)
+
+
+def _enhance_guide_html(rendered_html: str) -> Tuple[str, List[Tuple[str, str]]]:
+    """Add unique `#id` anchors to `<h2>` tags (returning TOC items), wrap tables & code blocks, and format math."""
+    toc_items: List[Tuple[str, str]] = []
+    used_ids: Dict[str, int] = {}
+
+    def _inject_h2_id(match: re.Match) -> str:
+        attrs = match.group(1) or ""
+        inner = match.group(2)
+        base_slug = _slugify_heading(inner)
+        count = used_ids.get(base_slug, 0) + 1
+        used_ids[base_slug] = count
+        final_id = base_slug if count == 1 else f"{base_slug}-{count}"
+        label = html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+        toc_items.append((final_id, label))
+        if re.search(r'\bid="', attrs):
+            return match.group(0)
+        return f'<h2{attrs} id="{html.escape(final_id)}">{inner}</h2>'
+
+    enhanced = re.sub(r"(?is)<h2([^>]*)>(.*?)</h2>", _inject_h2_id, rendered_html)
+    enhanced = _format_guide_inline_math(enhanced)
+    enhanced = re.sub(
+        r"(?is)(<table\b[^>]*>.*?</table>)",
+        r'<div class="table-scroll">\1</div>',
+        enhanced,
+    )
+    enhanced = re.sub(
+        r"(?is)(<pre\b[^>]*>.*?</pre>)",
+        r'<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button>\1</div>',
+        enhanced,
+    )
+    return enhanced, toc_items
+
+
+def _select_related_guides(
+    guide: Dict[str, Any], all_guides: List[Dict[str, Any]], limit: int = 4
+) -> List[Dict[str, Any]]:
+    """Rank related guides by shared track (+3) and keyword overlap (+1 each)."""
+    slug = guide.get("slug")
+    track = str(guide.get("track") or "").strip().lower()
+    kws = {str(k).strip().lower() for k in (guide.get("keywords") or []) if str(k).strip()}
+    order = int(guide.get("order", 999))
+
+    scored: List[Tuple[int, int, int, Dict[str, Any]]] = []
+    for other in all_guides:
+        if other.get("slug") == slug:
+            continue
+        other_track = str(other.get("track") or "").strip().lower()
+        other_kws = {str(k).strip().lower() for k in (other.get("keywords") or []) if str(k).strip()}
+        score = (3 if track and other_track == track else 0) + len(kws & other_kws)
+        other_order = int(other.get("order", 999))
+        scored.append((-score, abs(other_order - order), other_order, other))
+
+    scored.sort(key=lambda row: (row[0], row[1], row[2]))
+    return [row[3] for row in scored[:limit]]
+
+
 def _render_guides_index_html(latest_date: str) -> str:
-    """Render `docs/guides.html` listing all original Evergreen Engineering Guides."""
+    """Render `docs/guides.html` listing all original Evergreen Engineering Guides with track filters."""
+    track_counts: Dict[str, int] = {}
+    for g in EVERGREEN_GUIDES:
+        trk = str(g.get("track") or g.get("kicker") or "Engineering").strip()
+        track_counts[trk] = track_counts.get(trk, 0) + 1
+
+    ordered_tracks: List[str] = [t for t in _GUIDE_TRACK_ORDER if track_counts.get(t)]
+    for t in track_counts:
+        if t not in ordered_tracks:
+            ordered_tracks.append(t)
+
+    track_pills: List[str] = [
+        f'<button type="button" class="filter-pill active" data-track-pill="all" onclick="filterGuides(\'all\')">All ({len(EVERGREEN_GUIDES)})</button>'
+    ]
+    for trk in ordered_tracks:
+        safe_trk = html.escape(trk, quote=True)
+        track_pills.append(
+            f'<button type="button" class="filter-pill" data-track-pill="{safe_trk}" onclick="filterGuides(this.getAttribute(\'data-track-pill\'))">{html.escape(trk)} ({track_counts[trk]})</button>'
+        )
+    filter_bar_html = (
+        f'<div class="filter-bar" role="group" aria-label="Filter guides by engineering track">{"".join(track_pills)}</div>'
+    )
+
     cards: List[str] = []
     for idx, g in enumerate(EVERGREEN_GUIDES, start=1):
         word_count = len(g["body_markdown"].split())
+        trk = str(g.get("track") or g.get("kicker") or "Engineering").strip()
         cards.append(
             f"""
-            <article class="guide-card">
+            <article class="guide-card" data-track="{html.escape(trk, quote=True)}">
               <div class="guide-kicker">
-                <span>{idx:02d} · {html.escape(g['kicker'])}</span>
+                <span>{idx:02d} · {html.escape(trk)}</span>
+                <span class="muted">· {html.escape(g['kicker'])}</span>
                 <span class="muted">· {html.escape(g['reading_time'])} ({word_count:,} words)</span>
                 <span class="muted">· Updated {html.escape(g['updated_at'])}</span>
               </div>
@@ -2544,12 +2894,13 @@ def _render_guides_index_html(latest_date: str) -> str:
         '<p>Long-form engineering references written for practitioners building production LLM systems: '
         'architectural trade-offs, failure modes, and operational checklists that stay relevant beyond any single news cycle.</p>'
         '</div>'
+        f'{filter_bar_html}'
         f'<div class="guide-list">{"".join(cards)}</div>'
     )
     guides_title = "Evergreen Engineering Guides — The GenAI Briefing (jabi.io)"
     guides_desc = (
-        "Original Generative AI engineering guides on agent harnesses, MCP security, prompt caching, "
-        "structured decoding, vLLM/SGLang serving, quantization, RAG, evaluations, and model routing."
+        "Original Generative AI engineering guides on agent harnesses, multi-agent orchestration, MCP security, "
+        "vLLM/SGLang serving, prompt caching, quantization, RAG, memory, observability, and post-training."
     )
     guides_jsonld = {
         "@context": "https://schema.org",
@@ -2581,27 +2932,66 @@ def _render_guides_index_html(latest_date: str) -> str:
     )
 
 
-def _render_guide_article_html(guide: Dict[str, str], latest_date: str) -> str:
+def _render_guide_article_html(guide: Dict[str, Any], latest_date: str) -> str:
     """Render an individual evergreen guide article page (`docs/{slug}.html`)."""
     slug = guide["slug"]
     filename = f"{slug}.html"
     seo_title = _build_guide_seo_title(guide["title"])
-    rendered_body = _harden_rendered_markdown_html(
+    raw_rendered_body = _harden_rendered_markdown_html(
         markdown.markdown(
             guide["body_markdown"],
             extensions=["extra", "tables", "sane_lists"],
         )
     )
+    rendered_body, toc_items = _enhance_guide_html(raw_rendered_body)
     word_count = len(guide["body_markdown"].split())
+    track = str(guide.get("track") or guide.get("kicker") or "Engineering").strip()
 
+    toc_html = ""
+    if toc_items:
+        toc_links = "".join(
+            f'<li><a href="#{html.escape(sec_id)}">{html.escape(sec_label)}</a></li>'
+            for sec_id, sec_label in toc_items
+        )
+        toc_html = (
+            '<nav class="guide-toc" aria-label="Table of contents">'
+            '<div class="guide-toc-title">In This Guide</div>'
+            f'<ol>{toc_links}</ol>'
+            '</nav>'
+        )
+
+    # Prev / Next series navigation ordered by guide `order`
+    prev_link = '<span style="color:var(--ink-muted);">← Start of Series</span>'
+    next_link = '<span style="color:var(--ink-muted);">End of Series →</span>'
+    curr_idx = next((i for i, g in enumerate(EVERGREEN_GUIDES) if g["slug"] == slug), -1)
+    if curr_idx > 0:
+        prev_g = EVERGREEN_GUIDES[curr_idx - 1]
+        prev_short = prev_g["title"].split(":", 1)[0].strip()
+        prev_link = f'<a href="{html.escape(prev_g["slug"])}.html">← {prev_g["order"]:02d}. {html.escape(prev_short)}</a>'
+    if 0 <= curr_idx < len(EVERGREEN_GUIDES) - 1:
+        next_g = EVERGREEN_GUIDES[curr_idx + 1]
+        next_short = next_g["title"].split(":", 1)[0].strip()
+        next_link = f'<a href="{html.escape(next_g["slug"])}.html">{next_g["order"]:02d}. {html.escape(next_short)} →</a>'
+
+    series_nav_html = (
+        '<nav class="weekly-nav" aria-label="Guide series navigation">'
+        f'<div>{prev_link}</div>'
+        f'<div><a href="guides.html">All {len(EVERGREEN_GUIDES)} Guides</a></div>'
+        f'<div>{next_link}</div>'
+        '</nav>'
+    )
+
+    related_guides = _select_related_guides(guide, EVERGREEN_GUIDES, limit=4)
     related_items: List[str] = []
-    for other in EVERGREEN_GUIDES:
-        if other["slug"] == slug:
-            continue
+    for other in related_guides:
+        other_track = str(other.get("track") or other.get("kicker") or "").strip()
         related_items.append(
-            f'<li><a href="{html.escape(other["slug"])}.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">'
-            f'{html.escape(other["title"])}</a> '
-            f'<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">({html.escape(other["kicker"])})</span></li>'
+            '<li class="related-guide-item">'
+            f'<div class="guide-kicker"><span>{other["order"]:02d} · {html.escape(other_track)}</span>'
+            f'<span class="muted">· {html.escape(other["reading_time"])}</span></div>'
+            f'<div class="related-guide-title"><a href="{html.escape(other["slug"])}.html">{html.escape(other["title"])}</a></div>'
+            f'<p class="related-guide-sub">{html.escape(other["subtitle"])}</p>'
+            '</li>'
         )
 
     guide_url = f"{SITE_URL}/{filename}"
@@ -2641,18 +3031,22 @@ def _render_guide_article_html(guide: Dict[str, str], latest_date: str) -> str:
   {EDITORIAL_CSS_AND_JS}
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <div class="page-wrap">
     {_render_masthead(active_page="guides", latest_date=latest_date)}
     <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
       <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
-      <span> · {html.escape(guide['kicker'])} · {html.escape(guide['reading_time'])} · {word_count:,} WORDS · UPDATED {html.escape(guide['updated_at'])}</span>
+      <span> · {html.escape(track)} · {html.escape(guide['kicker'])} · {html.escape(guide['reading_time'])} · {word_count:,} WORDS · UPDATED {html.escape(guide['updated_at'])}</span>
     </div>
     <article class="guide-article">
       <h1>{html.escape(guide['title'])}</h1>
       <p class="guide-subtitle">{html.escape(guide['subtitle'])}</p>
+      {toc_html}
       {rendered_body}
       {_render_share_bar_html(guide_url, guide['title'])}
     </article>
+
+    {series_nav_html}
 
     {_render_editorial_ad_slot()}
 
@@ -2661,7 +3055,7 @@ def _render_guide_article_html(guide: Dict[str, str], latest_date: str) -> str:
         <h2>Related Engineering Guides</h2>
         <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL {len(EVERGREEN_GUIDES)} GUIDES →</a></span>
       </div>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;">
+      <ul class="related-guides-list">
         {"".join(related_items)}
       </ul>
     </section>
@@ -3516,6 +3910,11 @@ _GUIDE_TOPIC_KEYWORDS: Dict[str, Tuple[str, ...]] = {
     "guide-prompt-caching-prefix-reuse": ("cache", "caching", "prefix", "kv-cache", "kv cache", "ttft", "radix", "long-context"),
     "guide-structured-outputs-decoding": ("structured", "json", "schema", "grammar", "decoding", "constrained", "tool call", "function call"),
     "guide-vllm-sglang-serving": ("vllm", "sglang", "serving", "batching", "prefill", "disaggregat", "tensor parallel", "inference", "latency"),
+    "guide-multi-agent-orchestration": ("multi-agent", "orchestration", "handoff", "supervisor", "workflow", "state graph", "agentic"),
+    "guide-llm-observability-tracing": ("observability", "tracing", "opentelemetry", "telemetry", "monitoring", "eval flywheel", "cost attribution"),
+    "guide-post-training-lora-rlvr": ("post-training", "fine-tuning", "lora", "qlora", "dpo", "grpo", "rlvr", "distillation", "reinforcement learning"),
+    "guide-agent-memory-architectures": ("memory", "episodic", "semantic memory", "procedural", "long-term memory", "session state"),
+    "guide-multimodal-document-pipelines": ("multimodal", "document", "pdf", "ocr", "vision-language", "vlm", "colpali", "table extraction"),
 }
 
 
@@ -3742,13 +4141,19 @@ def _render_index_portal_html(
     pod_html = _render_notes_column_html(pod_notes, "Listen Episode")
     talks_html = _render_bullet_notes_html(talks_md, kind="tech_talk")
 
+    featured_guides = sorted(
+        EVERGREEN_GUIDES,
+        key=lambda g: int(g.get("order", 0)),
+        reverse=True,
+    )[:6]
     guide_cards: List[str] = []
-    for idx, g in enumerate(EVERGREEN_GUIDES, start=1):
+    for g in featured_guides:
+        trk = str(g.get("track") or g.get("kicker") or "Engineering").strip()
         guide_cards.append(
             f"""
             <article class="guide-card">
               <div class="guide-kicker">
-                <span>{idx:02d} · {html.escape(g['kicker'])}</span>
+                <span>{int(g.get('order', 0)):02d} · {html.escape(trk)}</span>
                 <span class="muted">· {html.escape(g['reading_time'])}</span>
               </div>
               <h3><a href="{html.escape(g['slug'])}.html">{html.escape(g['title'])}</a></h3>
@@ -3866,7 +4271,7 @@ def _render_index_portal_html(
     <section id="guides">
       <div class="section-head">
         <h2>V. Evergreen Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL {len(EVERGREEN_GUIDES)} DEEP DIVES →</a></span>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL {len(EVERGREEN_GUIDES)} GUIDES →</a></span>
       </div>
       <div class="guide-list">
         {"".join(guide_cards)}

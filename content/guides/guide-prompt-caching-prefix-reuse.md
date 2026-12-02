@@ -2,6 +2,7 @@
 slug: guide-prompt-caching-prefix-reuse
 order: 7
 kicker: INFERENCE ECONOMICS
+track: Inference & Serving
 title: Prompt Caching & KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost
 subtitle: How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.
 reading_time: 8 min read

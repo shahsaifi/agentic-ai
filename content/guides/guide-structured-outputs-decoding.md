@@ -2,6 +2,7 @@
 slug: guide-structured-outputs-decoding
 order: 8
 kicker: DECODING & RELIABILITY
+track: Retrieval & Decoding
 title: Structured Outputs & Constrained Decoding: Grammar Enforcement, Schema Design, and Failure Recovery
 subtitle: How FSM and CFG token masking guarantee valid JSON at decode time, why rigid schemas degrade reasoning accuracy, and how to design resilient extraction pipelines.
 reading_time: 8 min read

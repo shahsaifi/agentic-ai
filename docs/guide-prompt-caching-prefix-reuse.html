@@ -418,6 +418,58 @@
     }
     .guide-article {
       max-width: 66ch;
+      min-width: 0;
+    }
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 999;
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+    .guide-toc {
+      margin: 0 0 26px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 3px;
+    }
+    .guide-toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .guide-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-toc li {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+    .guide-toc a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .guide-toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .guide-article h1 {
       font-family: var(--font-display);
@@ -443,6 +495,7 @@
       line-height: 1.3;
       margin: 32px 0 12px;
       color: var(--ink);
+      scroll-margin-top: 18px;
     }
     .guide-article h3 {
       font-family: var(--font-sans);
@@ -461,6 +514,12 @@
     .guide-article p {
       margin: 0 0 16px;
     }
+    .guide-article var {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+    }
     .guide-article ul, .guide-article ol {
       margin: 0 0 18px;
       padding-left: 22px;
@@ -475,12 +534,71 @@
       padding: 1px 5px;
       border-radius: 3px;
     }
+    .code-block-wrap {
+      position: relative;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+    .guide-article pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 34px 16px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .guide-article pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .code-copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .code-copy-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+    }
     .guide-article table {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
       font-family: var(--font-sans);
       font-size: 0.88rem;
+    }
+    .table-scroll table {
+      margin: 0;
     }
     .guide-article th, .guide-article td {
       text-align: left;
@@ -495,6 +613,50 @@
       letter-spacing: 0.05em;
       color: var(--ink-muted);
       border-bottom: 1px solid var(--border-strong);
+    }
+    .related-guides-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 66ch;
+    }
+    .related-guide-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .related-guide-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .related-guide-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 4px;
+    }
+    .related-guide-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .related-guide-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .related-guide-sub {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .briefing-actions {
       display: flex;
@@ -1172,6 +1334,58 @@
       });
     }
 
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
     function handleSubscribe(event) {
       const form = event.target;
       const action = (form.getAttribute('action') || '').trim();
@@ -1216,11 +1430,16 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', updateControls);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
 
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <div class="page-wrap">
     
     <header class="masthead">
@@ -1259,13 +1478,14 @@
     
     <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
       <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
-      <span> · INFERENCE ECONOMICS · 8 min read · 1,249 WORDS · UPDATED 2026-11-28</span>
+      <span> · Inference &amp; Serving · INFERENCE ECONOMICS · 8 min read · 1,249 WORDS · UPDATED 2026-11-28</span>
     </div>
     <article class="guide-article">
       <h1>Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</h1>
       <p class="guide-subtitle">How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.</p>
-      <h2>How Prefix KV Caching Works Under the Hood</h2>
-<p>Every transformer inference call begins with the <strong>prefill phase</strong>: computing the Key ($K$) and Value ($V$) projection tensors for every token in the input prompt across all attention layers. Because causal self-attention is strictly left-to-right, the KV state of token $t$ depends only on tokens $1 \dots t$—never on anything that follows it.</p>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#how-prefix-kv-caching-works-under-the-hood">How Prefix KV Caching Works Under the Hood</a></li><li><a href="#why-real-world-agent-harnesses-accidentally-bust-the-cache">Why Real-World Agent Harnesses Accidentally Bust the Cache</a></li><li><a href="#the-static-prefix-first-prompt-architecture">The Static-Prefix-First Prompt Architecture</a></li><li><a href="#cache-ttl-economics-and-break-even-math">Cache TTL Economics and Break-Even Math</a></li><li><a href="#multi-agent-shared-prefix-design">Multi-Agent Shared Prefix Design</a></li><li><a href="#prompt-caching-production-checklist">Prompt Caching Production Checklist</a></li></ol></nav>
+      <h2 id="how-prefix-kv-caching-works-under-the-hood">How Prefix KV Caching Works Under the Hood</h2>
+<p>Every transformer inference call begins with the <strong>prefill phase</strong>: computing the Key (<var>K</var>) and Value (<var>V</var>) projection tensors for every token in the input prompt across all attention layers. Because causal self-attention is strictly left-to-right, the KV state of token <var>t</var> depends only on tokens <var>1 … t</var>—never on anything that follows it.</p>
 <p><strong>Prompt caching</strong> (also called Automatic Prefix Caching in vLLM and RadixAttention in SGLang) exploits this mathematical invariant. Instead of recomputing prefill from scratch on every turn, the inference engine hashes fixed-size blocks of leading tokens (typically 16 to 64 tokens per block) and stores their computed KV tensors in GPU HBM, host DRAM, or a distributed KV tier. When a subsequent request arrives with the exact same leading token sequence, the engine skips prefill for the matched prefix and computes attention only over the uncached suffix.</p>
 <p>For multi-turn coding agents, RAG assistants, and batch document extractors that resend 15,000 to 100,000 tokens of system instructions, tool schemas, and repository context on every turn, high cache hit rates routinely deliver:</p>
 <ul>
@@ -1273,7 +1493,7 @@
 <li><strong>3x to 8x lower Time to First Token (TTFT)</strong>, because prefill FLOPs drop from quadratic over the entire conversation to linear over just the newest tool observation.</li>
 <li><strong>Higher serving throughput</strong> on self-hosted clusters, freeing tensor-core capacity for concurrent decode batches.</li>
 </ul>
-<h2>Why Real-World Agent Harnesses Accidentally Bust the Cache</h2>
+<h2 id="why-real-world-agent-harnesses-accidentally-bust-the-cache">Why Real-World Agent Harnesses Accidentally Bust the Cache</h2>
 <p>Because KV prefix matching operates on <strong>exact token-ID identity from token index zero</strong>, a single mutated character near the top of the prompt invalidates the entire downstream cache. Production engineering teams routinely enable prompt caching yet observe hit rates below 15% due to subtle serialization bugs:</p>
 <ol>
 <li><strong>Dynamic Timestamps in the System Prompt</strong>: Injecting <code>Current time: 2026-11-28T14:22:09Z</code> or a per-request trace UUID in line two of the system prompt guarantees a 0% cache hit rate across requests. If the model needs the current date, inject only the calendar date (<code>2026-11-28</code>) or pass exact timestamps inside the latest user/tool turn at the tail of the prompt.</li>
@@ -1282,9 +1502,9 @@
 <li><strong>In-Place Context Mutation</strong>: Editing an earlier message in the conversation array (for example, summarizing turn 3 in place while keeping turns 4–12) breaks prefix continuity from turn 3 onward.</li>
 <li><strong>Tokenizer Boundary Drift</strong>: Changing trailing whitespace or punctuation at the boundary of a cached breakpoint can merge with the next token in BPE tokenizers, changing the token ID of the boundary block and causing a cache miss.</li>
 </ol>
-<h2>The Static-Prefix-First Prompt Architecture</h2>
+<h2 id="the-static-prefix-first-prompt-architecture">The Static-Prefix-First Prompt Architecture</h2>
 <p>Designing for 85%+ cache hit rates requires ordering every prompt section strictly from <strong>most static</strong> to <strong>most volatile</strong>, and treating conversation history as an <strong>append-only log</strong> between explicit compaction checkpoints.</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Prompt Layer</th>
@@ -1319,24 +1539,24 @@
 <td style="text-align: left;">Current wall-clock timestamp, turn budget remaining, or user-specific runtime hints placed at the very end</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Handling Dynamic Tool Availability Without Cache Busting</h3>
 <p>If an agent workflow restricts which tools are permitted during a specific phase (for example, disabling write tools during a read-only planning phase), do <strong>not</strong> delete those tool definitions from the prompt header. Instead, keep the full canonical tool schema list frozen in the cached prefix and enforce phase restrictions either via a lightweight reminder in the latest user turn or via constrained decoding / host-side tool gating. This preserves 100% prefix stability across phase transitions.</p>
 <h3>Cache-Aware Context Compaction</h3>
 <p>When a long-running agent approaches its context budget, compacting on every turn destroys caching. Use <strong>epoch-based compaction</strong>: allow the append-only transcript to grow cleanly across 10–15 turns (enjoying near-100% prefix reuse on every turn), then perform a single clean compaction into a new pinned summary checkpoint that immediately becomes the stable prefix for the next epoch.</p>
-<h2>Cache TTL Economics and Break-Even Math</h2>
+<h2 id="cache-ttl-economics-and-break-even-math">Cache TTL Economics and Break-Even Math</h2>
 <p>Hosted API providers apply two distinct pricing models: <strong>implicit prefix caching</strong> (automatic discount with zero write surcharge, best-effort eviction) and <strong>explicit cache breakpoints</strong> (guaranteed reservation for a fixed TTL—commonly 5 minutes or 1 hour—with a 1.25x to 2.0x cache-write surcharge and a 0.1x cache-read rate).</p>
-<p>Before adding explicit cache breakpoints everywhere, compute the break-even reuse count $N$:</p>
+<p>Before adding explicit cache breakpoints everywhere, compute the break-even reuse count <var>N</var>:</p>
 <ul>
-<li>Suppose a cache write costs $1.25\times$ the base input rate and a cache read costs $0.10\times$.</li>
-<li>Break-even occurs when $1.25 + 0.10(N - 1) &lt; N$, which solves to $N &gt; 1.28$—meaning <strong>just two hits within the TTL window</strong> already save money.</li>
-<li>Conversely, if a 1-hour TTL costs $2.0\times$ on write, break-even requires at least three reads within the hour. For one-shot batch extraction jobs with unique documents per call, explicit caching on the document payload loses money; cache only the shared system prompt and extraction schema across the batch.</li>
+<li>Suppose a cache write costs <var>1.25×</var> the base input rate and a cache read costs <var>0.10×</var>.</li>
+<li>Break-even occurs when <var>1.25 + 0.10(N - 1) &lt; N</var>, which solves to <var>N &gt; 1.28</var>—meaning <strong>just two hits within the TTL window</strong> already save money.</li>
+<li>Conversely, if a 1-hour TTL costs <var>2.0×</var> on write, break-even requires at least three reads within the hour. For one-shot batch extraction jobs with unique documents per call, explicit caching on the document payload loses money; cache only the shared system prompt and extraction schema across the batch.</li>
 </ul>
 <p>On self-hosted engines (vLLM, SGLang), KV prefix caching has zero write surcharge, but HBM capacity is finite. If your cache working set exceeds free KV-cache VRAM, thrashing evicts prefixes before turn 2 arrives. Enable <strong>prefix-aware load balancing</strong> (consistent hashing on the first 256–512 tokens or session ID) at the router layer so consecutive turns of the same agent session land on the same replica rather than round-robinning across cold GPUs.</p>
-<h2>Multi-Agent Shared Prefix Design</h2>
+<h2 id="multi-agent-shared-prefix-design">Multi-Agent Shared Prefix Design</h2>
 <p>When a parent orchestrator spawns parallel sub-agents to inspect files, run searches, or critique drafts, naive implementations write completely different system prompts for each worker—forfeiting shared KV state.</p>
 <p>Instead, factor the <strong>shared project context</strong> (repository index, architectural invariants, coding conventions, and shared tool schemas) into a common leading prefix, and place the sub-agent's specialized role instructions and task prompt <em>after</em> the shared prefix. On both hosted APIs and RadixAttention-backed clusters, all parallel sub-agents then share a single prefilled KV tree for the heavy repository context, cutting aggregate TTFT and prefill GPU load dramatically.</p>
-<h2>Prompt Caching Production Checklist</h2>
+<h2 id="prompt-caching-production-checklist">Prompt Caching Production Checklist</h2>
 <ul>
 <li>[ ] Zero timestamps, request IDs, or random seeds appear inside the system prompt or tool schema block.</li>
 <li>[ ] Tool definitions are sorted deterministically and serialized with canonical JSON key ordering.</li>
@@ -1344,20 +1564,22 @@
 <li>[ ] Minimum prefix block length requirements (typically &gt;= 1,024 tokens on hosted APIs) are verified for every cache breakpoint.</li>
 <li>[ ] Self-hosted deployments use session- or prefix-aware routing so multi-turn requests hit warm GPU replicas.</li>
 <li>[ ] Live dashboards track <code>cache_read_tokens / total_input_tokens</code>, p95 TTFT, and effective blended cost per 1M input tokens.</li>
-<li>[ ] CI tests assert byte-for-byte prefix stability between turn $N$ and turn $N+1$ on synthetic agent traces.</li>
+<li>[ ] CI tests assert byte-for-byte prefix stability between turn <var>N</var> and turn <var>N+1</var> on synthetic agent traces.</li>
 </ul>
       <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=Prompt%20Caching%20%26%20KV%20Prefix%20Reuse%3A%20Cache-Stable%20Agent%20Prompts%20for%20Lower%20Latency%20and%20Cost&amp;url=https%3A%2F%2Fjabi.io%2Fguide-prompt-caching-prefix-reuse.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-prompt-caching-prefix-reuse.html&amp;t=Prompt%20Caching%20%26%20KV%20Prefix%20Reuse%3A%20Cache-Stable%20Agent%20Prompts%20for%20Lower%20Latency%20and%20Cost" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-prompt-caching-prefix-reuse.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-prompt-caching-prefix-reuse.html" onclick="copyShareUrl(this)">Copy Link</button></div>
     </article>
+
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-mcp-server-security.html">← 06. MCP Server Security &amp; Sandboxing</a></div><div><a href="guides.html">All 14 Guides</a></div><div><a href="guide-structured-outputs-decoding.html">08. Structured Outputs &amp; Constrained Decoding →</a></div></nav>
 
     
 
     <section aria-label="Related Engineering Guides">
       <div class="section-head">
         <h2>Related Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 9 GUIDES →</a></span>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
       </div>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;">
-        <li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE)</span></li><li><a href="guide-llm-inference-quantization.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE SYSTEMS)</span></li><li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT)</span></li><li><a href="guide-llm-evaluation-benchmarks.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(EVALUATION &amp; QUALITY)</span></li><li><a href="guide-cascaded-model-routing.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(ECONOMICS &amp; ROUTING)</span></li><li><a href="guide-mcp-server-security.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">MCP Server Security &amp; Sandboxing: Scoped Credentials, Egress Controls, and Tool Allowlists</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(AGENT SECURITY)</span></li><li><a href="guide-structured-outputs-decoding.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Structured Outputs &amp; Constrained Decoding: Grammar Enforcement, Schema Design, and Failure Recovery</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(DECODING &amp; RELIABILITY)</span></li><li><a href="guide-vllm-sglang-serving.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SERVING INFRASTRUCTURE)</span></li>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>05 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-cascaded-model-routing.html">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a></div><p class="related-guide-sub">Architectural patterns for combining fast small models, calibrated uncertainty triggers, and frontier escalation to cut inference spend by 60–80%.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>09 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-vllm-sglang-serving.html">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a></div><p class="related-guide-sub">Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>02 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-llm-inference-quantization.html">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a></div><p class="related-guide-sub">A systems breakdown of memory-bandwidth bottlenecks, continuous batching, low-bit quantization failure modes, and speculative decoding for production serving.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>11 · Evals &amp; Training</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-llm-observability-tracing.html">LLM Observability, Tracing &amp; Production Telemetry: OpenTelemetry GenAI, Cost Attribution, and Eval Flywheels</a></div><p class="related-guide-sub">How to instrument multi-step LLM and agent workloads with vendor-neutral OpenTelemetry spans, accurate token economics, PII redaction, and closed-loop online evaluations.</p></li>
       </ul>
     </section>
 

@@ -418,6 +418,58 @@
     }
     .guide-article {
       max-width: 66ch;
+      min-width: 0;
+    }
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 999;
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+    .guide-toc {
+      margin: 0 0 26px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 3px;
+    }
+    .guide-toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .guide-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-toc li {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+    .guide-toc a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .guide-toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .guide-article h1 {
       font-family: var(--font-display);
@@ -443,6 +495,7 @@
       line-height: 1.3;
       margin: 32px 0 12px;
       color: var(--ink);
+      scroll-margin-top: 18px;
     }
     .guide-article h3 {
       font-family: var(--font-sans);
@@ -461,6 +514,12 @@
     .guide-article p {
       margin: 0 0 16px;
     }
+    .guide-article var {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+    }
     .guide-article ul, .guide-article ol {
       margin: 0 0 18px;
       padding-left: 22px;
@@ -475,12 +534,71 @@
       padding: 1px 5px;
       border-radius: 3px;
     }
+    .code-block-wrap {
+      position: relative;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+    .guide-article pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 34px 16px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .guide-article pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .code-copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .code-copy-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+    }
     .guide-article table {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
       font-family: var(--font-sans);
       font-size: 0.88rem;
+    }
+    .table-scroll table {
+      margin: 0;
     }
     .guide-article th, .guide-article td {
       text-align: left;
@@ -495,6 +613,50 @@
       letter-spacing: 0.05em;
       color: var(--ink-muted);
       border-bottom: 1px solid var(--border-strong);
+    }
+    .related-guides-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 66ch;
+    }
+    .related-guide-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .related-guide-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .related-guide-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 4px;
+    }
+    .related-guide-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .related-guide-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .related-guide-sub {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .briefing-actions {
       display: flex;
@@ -1172,6 +1334,58 @@
       });
     }
 
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
     function handleSubscribe(event) {
       const form = event.target;
       const action = (form.getAttribute('action') || '').trim();
@@ -1216,11 +1430,16 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', updateControls);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
 
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <div class="page-wrap">
     
     <header class="masthead">
@@ -1259,12 +1478,13 @@
     
     <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
       <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
-      <span> · EVALUATION &amp; QUALITY · 7 min read · 938 WORDS · UPDATED 2026-11-28</span>
+      <span> · Evals &amp; Training · EVALUATION &amp; QUALITY · 7 min read · 938 WORDS · UPDATED 2026-11-28</span>
     </div>
     <article class="guide-article">
       <h1>Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses</h1>
       <p class="guide-subtitle">How engineering teams replace vibe checks and saturated public leaderboards with deterministic CI gates, calibrated LLM judges, and online telemetry.</p>
-      <h2>Why Public Benchmarks Mislead Production Teams</h2>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#why-public-benchmarks-mislead-production-teams">Why Public Benchmarks Mislead Production Teams</a></li><li><a href="#designing-a-three-tier-grading-architecture">Designing a Three-Tier Grading Architecture</a></li><li><a href="#online-shadow-testing-and-canary-rollouts">Online Shadow Testing and Canary Rollouts</a></li><li><a href="#managing-nondeterminism-and-regression-gates">Managing Nondeterminism and Regression Gates</a></li><li><a href="#evaluation-harness-checklist">Evaluation Harness Checklist</a></li></ol></nav>
+      <h2 id="why-public-benchmarks-mislead-production-teams">Why Public Benchmarks Mislead Production Teams</h2>
 <p>Public leaderboards such as MMLU-Pro, SWE-bench, or GPQA are useful for tracking broad frontier capabilities, but they are poor predictors of whether a specific model or prompt change will improve your production system. Three structural gaps separate public benchmarks from real deployments:</p>
 <ol>
 <li><strong>Distribution Mismatch</strong>: Production traffic contains messy inputs, domain jargon, proprietary schemas, partial context, and adversarial edge cases that never appear in academic benchmarks.</li>
@@ -1272,7 +1492,7 @@
 <li><strong>System vs. Model Scope</strong>: Users experience the entire system—retriever, prompt template, tool harness, post-processor, and model together. A model that scores higher in isolation can still regress end-to-end performance if its tool-calling formatting or verbosity breaks downstream parsers.</li>
 </ol>
 <p>Reliable AI engineering requires owning a private, continuously evolving evaluation harness wired directly into CI/CD.</p>
-<h2>Designing a Three-Tier Grading Architecture</h2>
+<h2 id="designing-a-three-tier-grading-architecture">Designing a Three-Tier Grading Architecture</h2>
 <p>Not every property of an LLM output requires an expensive model judge. Structure your evaluators from fastest and most deterministic to most nuanced:</p>
 <h3>Tier 1: Programmatic and Reference-Based Graders</h3>
 <p>Always prefer deterministic code checks wherever a specification is verifiable:</p>
@@ -1293,21 +1513,21 @@
 </ol>
 <h3>Tier 3: Human Error Analysis and Production Telemetry</h3>
 <p>Automated evals only catch failure modes you already know to test. Schedule weekly error-analysis sessions where engineers inspect 30–50 real production traces—especially user retries, thumbs-down events, escalated tickets, and tool-loop timeouts. Classify each failure into an explicit taxonomy (retrieval miss, prompt ambiguity, schema drift, hallucinated citation, tool timeout, or model reasoning error) so engineering time goes toward the highest-frequency root cause rather than speculative prompt tweaks. Every recurring failure mode discovered during trace review should be converted into a new test case and added to the golden suite.</p>
-<h2>Online Shadow Testing and Canary Rollouts</h2>
+<h2 id="online-shadow-testing-and-canary-rollouts">Online Shadow Testing and Canary Rollouts</h2>
 <p>Offline golden sets catch known regressions, but live user traffic always surfaces novel edge cases. Before promoting a new model checkpoint, system prompt, or retrieval index to 100% of production traffic, run a staged rollout:</p>
 <ol>
 <li><strong>Shadow Replay</strong>: Mirror a 5–10% sample of live requests asynchronously to the candidate pipeline and run both Tier-1 programmatic graders and calibrated judges on the paired outputs without affecting user-facing latency.</li>
 <li><strong>Canary Traffic with Automated Rollback</strong>: Route 5% of live traffic to the candidate while monitoring business and system guardrails—p95 latency, JSON parse failure rate, escalation rate, and user retry rate. Roll back automatically if any guardrail breaches its control limit.</li>
 <li><strong>Versioned Trace Archival</strong>: Tag every production trace with the exact model ID, prompt commit hash, retriever index version, and tool schema version so regressions can be bisected deterministically weeks later.</li>
 </ol>
-<h2>Managing Nondeterminism and Regression Gates</h2>
+<h2 id="managing-nondeterminism-and-regression-gates">Managing Nondeterminism and Regression Gates</h2>
 <p>Even at <code>temperature=0</code>, floating-point non-associativity in batched GPU kernels and Mixture-of-Experts routing can introduce subtle output variance. Treat evaluation scores as statistical estimates rather than noiseless constants:</p>
 <ul>
 <li><strong>Stratified Golden Sets</strong>: Maintain a fast smoke suite (50–100 high-signal cases) that runs on every pull request in under two minutes, and a comprehensive nightly suite (500–2,000 cases) covering long-tail regressions and adversarial inputs.</li>
 <li><strong>Multi-Trial Pass Rates</strong>: For stochastic agentic tasks, report both <code>pass@k</code> (capability ceiling) and <code>pass^k</code> (consistency across <em>k</em> independent trials). Production reliability depends on <code>pass^k</code>, not lucky single-run wins.</li>
 <li><strong>Slice-Level Reporting</strong>: Never gate solely on an aggregate average. A +3% overall improvement can hide a -15% regression on a critical customer segment, language, or tool category. Track metrics by task slice and fail builds when any critical slice drops below its floor.</li>
 </ul>
-<h2>Evaluation Harness Checklist</h2>
+<h2 id="evaluation-harness-checklist">Evaluation Harness Checklist</h2>
 <ul>
 <li>[ ] Private golden dataset version-controlled alongside code and refreshed monthly from real failure traces.</li>
 <li>[ ] Tier-1 deterministic graders verify schemas, citations, execution results, and latency bounds.</li>
@@ -1319,15 +1539,17 @@
       <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=Evaluating%20Generative%20AI%20Systems%20in%20Production%3A%20Programmatic%20Graders%2C%20Judge%20Calibration%2C%20and%20Regression%20Harnesses&amp;url=https%3A%2F%2Fjabi.io%2Fguide-llm-evaluation-benchmarks.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-llm-evaluation-benchmarks.html&amp;t=Evaluating%20Generative%20AI%20Systems%20in%20Production%3A%20Programmatic%20Graders%2C%20Judge%20Calibration%2C%20and%20Regression%20Harnesses" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-llm-evaluation-benchmarks.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-llm-evaluation-benchmarks.html" onclick="copyShareUrl(this)">Copy Link</button></div>
     </article>
 
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-rag-context-engineering.html">← 03. Context Engineering Beyond Naive RAG</a></div><div><a href="guides.html">All 14 Guides</a></div><div><a href="guide-cascaded-model-routing.html">05. Cascaded Model Routing &amp; Cost Optimization →</a></div></nav>
+
     
 
     <section aria-label="Related Engineering Guides">
       <div class="section-head">
         <h2>Related Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 9 GUIDES →</a></span>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
       </div>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;">
-        <li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE)</span></li><li><a href="guide-llm-inference-quantization.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE SYSTEMS)</span></li><li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT)</span></li><li><a href="guide-cascaded-model-routing.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(ECONOMICS &amp; ROUTING)</span></li><li><a href="guide-mcp-server-security.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">MCP Server Security &amp; Sandboxing: Scoped Credentials, Egress Controls, and Tool Allowlists</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(AGENT SECURITY)</span></li><li><a href="guide-prompt-caching-prefix-reuse.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE ECONOMICS)</span></li><li><a href="guide-structured-outputs-decoding.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Structured Outputs &amp; Constrained Decoding: Grammar Enforcement, Schema Design, and Failure Recovery</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(DECODING &amp; RELIABILITY)</span></li><li><a href="guide-vllm-sglang-serving.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SERVING INFRASTRUCTURE)</span></li>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>11 · Evals &amp; Training</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-llm-observability-tracing.html">LLM Observability, Tracing &amp; Production Telemetry: OpenTelemetry GenAI, Cost Attribution, and Eval Flywheels</a></div><p class="related-guide-sub">How to instrument multi-step LLM and agent workloads with vendor-neutral OpenTelemetry spans, accurate token economics, PII redaction, and closed-loop online evaluations.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>12 · Evals &amp; Training</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-post-training-lora-rlvr.html">Post-Training &amp; Fine-Tuning in Practice: SFT, LoRA, DPO, and Verifiable-Reward RL (GRPO/RLVR)</a></div><p class="related-guide-sub">A practitioner&#x27;s decision framework for choosing between prompting, LoRA/QLoRA SFT, preference alignment, and verifiable-reward RL—and avoiding dataset collapse.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>03 · Retrieval &amp; Decoding</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-rag-context-engineering.html">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a></div><p class="related-guide-sub">How to design retrieval and context assembly pipelines that eliminate silent hallucinations, stale chunks, and lost-in-the-middle degradation.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>05 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-cascaded-model-routing.html">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a></div><p class="related-guide-sub">Architectural patterns for combining fast small models, calibrated uncertainty triggers, and frontier escalation to cut inference spend by 60–80%.</p></li>
       </ul>
     </section>
 

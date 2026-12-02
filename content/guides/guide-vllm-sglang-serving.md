@@ -2,6 +2,7 @@
 slug: guide-vllm-sglang-serving
 order: 9
 kicker: SERVING INFRASTRUCTURE
+track: Inference & Serving
 title: Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill
 subtitle: Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.
 reading_time: 8 min read

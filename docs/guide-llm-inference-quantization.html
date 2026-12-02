@@ -418,6 +418,58 @@
     }
     .guide-article {
       max-width: 66ch;
+      min-width: 0;
+    }
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 999;
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+    .guide-toc {
+      margin: 0 0 26px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 3px;
+    }
+    .guide-toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .guide-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-toc li {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+    .guide-toc a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .guide-toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .guide-article h1 {
       font-family: var(--font-display);
@@ -443,6 +495,7 @@
       line-height: 1.3;
       margin: 32px 0 12px;
       color: var(--ink);
+      scroll-margin-top: 18px;
     }
     .guide-article h3 {
       font-family: var(--font-sans);
@@ -461,6 +514,12 @@
     .guide-article p {
       margin: 0 0 16px;
     }
+    .guide-article var {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+    }
     .guide-article ul, .guide-article ol {
       margin: 0 0 18px;
       padding-left: 22px;
@@ -475,12 +534,71 @@
       padding: 1px 5px;
       border-radius: 3px;
     }
+    .code-block-wrap {
+      position: relative;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+    .guide-article pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 34px 16px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .guide-article pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .code-copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .code-copy-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+    }
     .guide-article table {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
       font-family: var(--font-sans);
       font-size: 0.88rem;
+    }
+    .table-scroll table {
+      margin: 0;
     }
     .guide-article th, .guide-article td {
       text-align: left;
@@ -495,6 +613,50 @@
       letter-spacing: 0.05em;
       color: var(--ink-muted);
       border-bottom: 1px solid var(--border-strong);
+    }
+    .related-guides-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 66ch;
+    }
+    .related-guide-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .related-guide-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .related-guide-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 4px;
+    }
+    .related-guide-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .related-guide-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .related-guide-sub {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .briefing-actions {
       display: flex;
@@ -1172,6 +1334,58 @@
       });
     }
 
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
     function handleSubscribe(event) {
       const form = event.target;
       const action = (form.getAttribute('action') || '').trim();
@@ -1216,11 +1430,16 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', updateControls);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
 
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <div class="page-wrap">
     
     <header class="masthead">
@@ -1259,19 +1478,20 @@
     
     <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
       <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
-      <span> · INFERENCE SYSTEMS · 7 min read · 866 WORDS · UPDATED 2026-11-28</span>
+      <span> · Inference &amp; Serving · INFERENCE SYSTEMS · 7 min read · 866 WORDS · UPDATED 2026-11-28</span>
     </div>
     <article class="guide-article">
       <h1>Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</h1>
       <p class="guide-subtitle">A systems breakdown of memory-bandwidth bottlenecks, continuous batching, low-bit quantization failure modes, and speculative decoding for production serving.</p>
-      <h2>The Two Regimes of LLM Serving: Prefill vs. Decode</h2>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#the-two-regimes-of-llm-serving-prefill-vs-decode">The Two Regimes of LLM Serving: Prefill vs. Decode</a></li><li><a href="#kv-cache-economics-and-memory-management">KV-Cache Economics and Memory Management</a></li><li><a href="#low-bit-quantization-where-accuracy-actually-breaks">Low-Bit Quantization: Where Accuracy Actually Breaks</a></li><li><a href="#speculative-decoding-and-continuous-batching">Speculative Decoding and Continuous Batching</a></li><li><a href="#inference-optimization-checklist">Inference Optimization Checklist</a></li></ol></nav>
+      <h2 id="the-two-regimes-of-llm-serving-prefill-vs-decode">The Two Regimes of LLM Serving: Prefill vs. Decode</h2>
 <p>Optimizing Large Language Model inference begins with recognizing that a single request passes through two fundamentally different hardware regimes:</p>
 <ol>
 <li><strong>Prefill (Compute-Bound)</strong>: The entire input prompt is processed in parallel through dense matrix-matrix multiplications (GEMMs). Throughput scales with tensor-core FLOPs, and latency is governed by Time to First Token (TTFT).</li>
 <li><strong>Decode (Memory-Bandwidth-Bound)</strong>: Output tokens are generated autoregressively one step at a time. At low batch sizes, each step loads the entire model's weights and the growing Key-Value (KV) cache from HBM into on-chip SRAM just to compute a matrix-vector product. Latency is governed by Time Per Output Token (TPOT) and hardware memory bandwidth rather than peak FLOPs.</li>
 </ol>
 <p>Conflating these two phases leads to poor cluster provisioning. Adding more compute without addressing memory bandwidth or KV-cache fragmentation barely moves decode latency, while large unchunked prefills stall co-located decode batches and cause severe p99 tail latency spikes.</p>
-<h2>KV-Cache Economics and Memory Management</h2>
+<h2 id="kv-cache-economics-and-memory-management">KV-Cache Economics and Memory Management</h2>
 <p>For long-context workloads and multi-turn agents, the KV cache—not model weights—often becomes the primary memory bottleneck. For a standard transformer using Grouped-Query Attention (GQA), the memory footprint per token scales linearly with layer count, KV head count, head dimension, and precision:</p>
 <ul>
 <li>At FP16/BF16, a 70B-class model with 8 KV heads can consume hundreds of megabytes per active 32K-token conversation.</li>
@@ -1284,9 +1504,9 @@
 <li><strong>Chunked Prefill and Disaggregated Serving</strong>: Splitting long prefills into bounded chunks prevents a single 64K-token prompt from blocking decode tokens for other users. At high scale, separating prefill workers from decode workers allows each pool to optimize independently for TTFT and TPOT.</li>
 <li><strong>FP8 and INT8 KV-Cache Quantization</strong>: Compressing cached keys and values from BF16 to FP8 roughly doubles effective batch capacity with negligible perplexity degradation when per-head or per-tensor scaling factors are calibrated properly.</li>
 </ul>
-<h2>Low-Bit Quantization: Where Accuracy Actually Breaks</h2>
+<h2 id="low-bit-quantization-where-accuracy-actually-breaks">Low-Bit Quantization: Where Accuracy Actually Breaks</h2>
 <p>Quantizing model weights reduces memory footprint and directly accelerates bandwidth-bound decode. However, not all quantization schemes behave equally across tasks:</p>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Scheme</th>
@@ -1311,7 +1531,7 @@
 <td style="text-align: left;">Significant risk on structured tool calls, math, and multi-step reasoning without closed-loop distillation</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Failure Modes in Quantized Agents</h3>
 <p>Standard perplexity benchmarks (such as WikiText-2) routinely mask catastrophic failures in production agents. In multi-turn tool calling, small logit perturbations caused by aggressive 4-bit activation quantization can flip a single JSON delimiter, hallucinate a parameter name, or prematurely emit an end-of-turn token.</p>
 <p>To mitigate quantization drift:</p>
@@ -1320,10 +1540,10 @@
 <li><strong>Protect Sensitive Layers</strong>: Keep embeddings, <code>lm_head</code>, and attention output projections in higher precision (BF16 or FP8) when quantizing MLP blocks to 4 bits.</li>
 <li><strong>Evaluate End-to-End Task Success</strong>: Always benchmark quantized checkpoints on your exact JSON schema compliance rate, coding pass@1, and refusal calibration—not just perplexity.</li>
 </ol>
-<h2>Speculative Decoding and Continuous Batching</h2>
+<h2 id="speculative-decoding-and-continuous-batching">Speculative Decoding and Continuous Batching</h2>
 <p>Once memory bandwidth is saturated, <strong>speculative decoding</strong> breaks the one-token-per-weight-load barrier. A lightweight draft model (or multi-token prediction head such as Eagle/Medusa) proposes <em>k</em> candidate tokens cheaply, and the target model verifies all <em>k</em> tokens in a single parallel forward pass. Because verification uses the exact target distribution via rejection sampling, speculative decoding is mathematically lossless.</p>
 <p>Speculative decoding delivers its largest speedups (1.8x to 3.0x lower TPOT) on structured outputs—code edits, JSON payloads, and boilerplate refactoring—where draft acceptance rates exceed 75%. At very high batch sizes, however, verification compute competes with continuous batching throughput, so engines should dynamically disable or shorten draft length as batch utilization climbs.</p>
-<h2>Inference Optimization Checklist</h2>
+<h2 id="inference-optimization-checklist">Inference Optimization Checklist</h2>
 <ul>
 <li>[ ] Separate SLO targets defined for TTFT (p50/p95) and TPOT (p50/p95) under peak concurrency.</li>
 <li>[ ] Continuous batching and chunked prefill enabled to eliminate head-of-line blocking.</li>
@@ -1335,15 +1555,17 @@
       <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=Production%20LLM%20Inference%20%26%20Quantization%3A%20KV-Cache%20Economics%2C%20Low-Bit%20Calibration%2C%20and%20Decoding%20Latency&amp;url=https%3A%2F%2Fjabi.io%2Fguide-llm-inference-quantization.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-llm-inference-quantization.html&amp;t=Production%20LLM%20Inference%20%26%20Quantization%3A%20KV-Cache%20Economics%2C%20Low-Bit%20Calibration%2C%20and%20Decoding%20Latency" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-llm-inference-quantization.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-llm-inference-quantization.html" onclick="copyShareUrl(this)">Copy Link</button></div>
     </article>
 
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-agent-harness-engineering.html">← 01. Agent Harness Engineering</a></div><div><a href="guides.html">All 14 Guides</a></div><div><a href="guide-rag-context-engineering.html">03. Context Engineering Beyond Naive RAG →</a></div></nav>
+
     
 
     <section aria-label="Related Engineering Guides">
       <div class="section-head">
         <h2>Related Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 9 GUIDES →</a></span>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
       </div>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;">
-        <li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE)</span></li><li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT)</span></li><li><a href="guide-llm-evaluation-benchmarks.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(EVALUATION &amp; QUALITY)</span></li><li><a href="guide-cascaded-model-routing.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(ECONOMICS &amp; ROUTING)</span></li><li><a href="guide-mcp-server-security.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">MCP Server Security &amp; Sandboxing: Scoped Credentials, Egress Controls, and Tool Allowlists</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(AGENT SECURITY)</span></li><li><a href="guide-prompt-caching-prefix-reuse.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE ECONOMICS)</span></li><li><a href="guide-structured-outputs-decoding.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Structured Outputs &amp; Constrained Decoding: Grammar Enforcement, Schema Design, and Failure Recovery</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(DECODING &amp; RELIABILITY)</span></li><li><a href="guide-vllm-sglang-serving.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SERVING INFRASTRUCTURE)</span></li>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>05 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-cascaded-model-routing.html">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a></div><p class="related-guide-sub">Architectural patterns for combining fast small models, calibrated uncertainty triggers, and frontier escalation to cut inference spend by 60–80%.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>07 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-prompt-caching-prefix-reuse.html">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a></div><p class="related-guide-sub">How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>09 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-vllm-sglang-serving.html">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a></div><p class="related-guide-sub">Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>11 · Evals &amp; Training</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-llm-observability-tracing.html">LLM Observability, Tracing &amp; Production Telemetry: OpenTelemetry GenAI, Cost Attribution, and Eval Flywheels</a></div><p class="related-guide-sub">How to instrument multi-step LLM and agent workloads with vendor-neutral OpenTelemetry spans, accurate token economics, PII redaction, and closed-loop online evaluations.</p></li>
       </ul>
     </section>
 

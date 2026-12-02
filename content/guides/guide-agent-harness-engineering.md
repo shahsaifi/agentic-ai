@@ -2,6 +2,7 @@
 slug: guide-agent-harness-engineering
 order: 1
 kicker: SYSTEMS ARCHITECTURE
+track: Agents & Security
 title: Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification
 subtitle: Why production reliability in autonomous coding and research agents depends on the runtime harness around the weights rather than prompt phrasing alone.
 reading_time: 7 min read

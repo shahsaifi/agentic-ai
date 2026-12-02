@@ -418,6 +418,58 @@
     }
     .guide-article {
       max-width: 66ch;
+      min-width: 0;
+    }
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 999;
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+    .guide-toc {
+      margin: 0 0 26px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      border-radius: 3px;
+    }
+    .guide-toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .guide-toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .guide-toc li {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+    .guide-toc a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+    .guide-toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .guide-article h1 {
       font-family: var(--font-display);
@@ -443,6 +495,7 @@
       line-height: 1.3;
       margin: 32px 0 12px;
       color: var(--ink);
+      scroll-margin-top: 18px;
     }
     .guide-article h3 {
       font-family: var(--font-sans);
@@ -461,6 +514,12 @@
     .guide-article p {
       margin: 0 0 16px;
     }
+    .guide-article var {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+    }
     .guide-article ul, .guide-article ol {
       margin: 0 0 18px;
       padding-left: 22px;
@@ -475,12 +534,71 @@
       padding: 1px 5px;
       border-radius: 3px;
     }
+    .code-block-wrap {
+      position: relative;
+      margin: 18px 0;
+      max-width: 100%;
+    }
+    .guide-article pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 34px 16px 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .guide-article pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+    .code-copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .code-copy-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .code-copy-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 20px 0;
+    }
     .guide-article table {
       width: 100%;
       border-collapse: collapse;
       margin: 20px 0;
       font-family: var(--font-sans);
       font-size: 0.88rem;
+    }
+    .table-scroll table {
+      margin: 0;
     }
     .guide-article th, .guide-article td {
       text-align: left;
@@ -495,6 +613,50 @@
       letter-spacing: 0.05em;
       color: var(--ink-muted);
       border-bottom: 1px solid var(--border-strong);
+    }
+    .related-guides-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 66ch;
+    }
+    .related-guide-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .related-guide-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .related-guide-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0 0 4px;
+    }
+    .related-guide-title a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .related-guide-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .related-guide-sub {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .briefing-actions {
       display: flex;
@@ -1172,6 +1334,58 @@
       });
     }
 
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
     function handleSubscribe(event) {
       const form = event.target;
       const action = (form.getAttribute('action') || '').trim();
@@ -1216,11 +1430,16 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', updateControls);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
 
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <div class="page-wrap">
     
     <header class="masthead">
@@ -1259,22 +1478,23 @@
     
     <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
       <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
-      <span> · DECODING &amp; RELIABILITY · 8 min read · 1,193 WORDS · UPDATED 2026-11-28</span>
+      <span> · Retrieval &amp; Decoding · DECODING &amp; RELIABILITY · 8 min read · 1,193 WORDS · UPDATED 2026-11-28</span>
     </div>
     <article class="guide-article">
       <h1>Structured Outputs &amp; Constrained Decoding: Grammar Enforcement, Schema Design, and Failure Recovery</h1>
       <p class="guide-subtitle">How FSM and CFG token masking guarantee valid JSON at decode time, why rigid schemas degrade reasoning accuracy, and how to design resilient extraction pipelines.</p>
-      <h2>How Constrained Decoding Guarantees Syntactic Validity</h2>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#how-constrained-decoding-guarantees-syntactic-validity">How Constrained Decoding Guarantees Syntactic Validity</a></li><li><a href="#the-hidden-accuracy-tax-of-rigid-schemas">The Hidden Accuracy Tax of Rigid Schemas</a></li><li><a href="#designing-production-grade-schemas">Designing Production-Grade Schemas</a></li><li><a href="#latency-overhead-of-grammar-compilation-and-caching">Latency Overhead of Grammar Compilation and Caching</a></li><li><a href="#handling-truncation-and-semantic-validation-beyond-syntax">Handling Truncation and Semantic Validation Beyond Syntax</a></li><li><a href="#structured-outputs-production-checklist">Structured Outputs Production Checklist</a></li></ol></nav>
+      <h2 id="how-constrained-decoding-guarantees-syntactic-validity">How Constrained Decoding Guarantees Syntactic Validity</h2>
 <p>When production software parses LLM responses into database records, API calls, or workflow state machines, prompt-only instructions ("Respond strictly in valid JSON without markdown fences") fail on 1% to 5% of edge cases—trailing commas, unescaped quotes inside code snippets, hallucinated enum values, or conversational preambles.</p>
-<p><strong>Constrained decoding</strong> eliminates syntactic parse errors at the sampling layer. Before the inference engine samples the next token from the model's output logit vector, a grammar engine inspects the current parser state and applies a bitmask that sets the logit of every grammatically illegal vocabulary token to $-\infty$.</p>
+<p><strong>Constrained decoding</strong> eliminates syntactic parse errors at the sampling layer. Before the inference engine samples the next token from the model's output logit vector, a grammar engine inspects the current parser state and applies a bitmask that sets the logit of every grammatically illegal vocabulary token to <var>−∞</var>.</p>
 <h3>FSM vs. CFG Grammar Backends</h3>
 <p>Modern serving engines (vLLM, SGLang, llama.cpp, and hosted structured-output APIs) compile JSON Schemas or regex patterns into one of two formal automata:</p>
 <ol>
-<li><strong>Finite-State Machines (FSM / Regex Automata)</strong>: Ideal for flat JSON objects, enums, numbers, ISO dates, and regular expressions. Each FSM state maps to a precomputed vocabulary bitmask, allowing $O(1)$ mask lookup per decode step (pioneered by Outlines).</li>
+<li><strong>Finite-State Machines (FSM / Regex Automata)</strong>: Ideal for flat JSON objects, enums, numbers, ISO dates, and regular expressions. Each FSM state maps to a precomputed vocabulary bitmask, allowing <var>O(1)</var> mask lookup per decode step (pioneered by Outlines).</li>
 <li><strong>Context-Free Grammars (CFG / Pushdown Automata)</strong>: Required for recursive or arbitrarily nested JSON schemas, balanced brackets, and programming-language grammars. High-performance runtimes such as <strong>XGrammar</strong> and <strong>LLGuidance</strong> split vocabulary tokens into context-independent tokens (precomputed offline) and context-dependent tokens (evaluated dynamically via stack transitions), keeping CPU masking overhead under 50 microseconds per token.</li>
 </ol>
 <p>Additionally, <strong>jump-forward (compressed) decoding</strong> recognizes deterministic structural tokens—such as <code>{"status":"</code>, field names, and closing braces—and appends them in a single step without running unnecessary transformer forward passes.</p>
-<h2>The Hidden Accuracy Tax of Rigid Schemas</h2>
+<h2 id="the-hidden-accuracy-tax-of-rigid-schemas">The Hidden Accuracy Tax of Rigid Schemas</h2>
 <p>A widespread mistake in LLM application engineering is assuming that because constrained decoding guarantees 100% valid JSON, it also improves task accuracy. Empirical evaluations consistently show the opposite when schemas are poorly designed: <strong>forcing a model directly into a deeply nested JSON structure before it can reason degrades math, classification, and multi-hop extraction accuracy by 5% to 20%</strong>.</p>
 <p>Two mechanisms cause this degradation:</p>
 <ul>
@@ -1282,7 +1502,7 @@
 <li><strong>Tokenization Misalignment</strong>: Masking out natural whitespace or forcing terse rigid field formats pushes the model off its post-training distribution. When a model wants to hedge or explain an ambiguity but the grammar only allows an integer, the mask forces it to pick a high-probability but semantically arbitrary number.</li>
 </ul>
 <h3>Reasoning-First vs. JSON-First Patterns</h3>
-<table>
+<div class="table-scroll"><table>
 <thead>
 <tr>
 <th style="text-align: left;">Pattern</th>
@@ -1307,8 +1527,8 @@
 <td style="text-align: left;">High-stakes analytical tasks where top reasoning accuracy justifies an extra ~150ms extraction call</td>
 </tr>
 </tbody>
-</table>
-<h2>Designing Production-Grade Schemas</h2>
+</table></div>
+<h2 id="designing-production-grade-schemas">Designing Production-Grade Schemas</h2>
 <p>Schema architecture directly governs both model accuracy and grammar compilation latency. Follow five concrete design rules:</p>
 <ol>
 <li><strong>Prefer Flat Objects Over Deep Nesting</strong>: Keep object depth to two or three levels. Deeply nested wrapper objects waste output tokens on structural punctuation and increase the probability of schema confusion in smaller models.</li>
@@ -1317,7 +1537,7 @@
 <li><strong>Avoid Unbounded Complex Regexes</strong>: Expressive lookaheads, huge numeric ranges, or complex email/URL regexes inside JSON Schema <code>pattern</code> fields can explode FSM state counts and trigger multi-second grammar compilation stalls on first request. Validate complex string formats in application code after decoding.</li>
 <li><strong>Keep Field Descriptions Concise and Exact</strong>: Use self-documenting snake_case keys (<code>invoice_total_cents</code> rather than <code>amount</code>) and specify units directly in the key name to eliminate unit-conversion hallucinations.</li>
 </ol>
-<h2>Latency Overhead of Grammar Compilation and Caching</h2>
+<h2 id="latency-overhead-of-grammar-compilation-and-caching">Latency Overhead of Grammar Compilation and Caching</h2>
 <p>While per-token bitmasking is fast on modern runtimes, <strong>initial grammar compilation</strong> for a large JSON Schema with 50+ properties or nested <code>$ref</code> definitions can take 200ms to several seconds—directly inflating Time to First Token (TTFT) on cold requests.</p>
 <p>To keep tail latency predictable:</p>
 <ul>
@@ -1325,14 +1545,14 @@
 <li><strong>Pre-Warm Grammar Caches</strong>: Both hosted APIs and self-hosted engines cache compiled FSM/CFG artifacts keyed by schema hash. Send a warm-up request for each production schema during container startup before adding a replica to the load balancer.</li>
 <li><strong>Watch Batch Interaction</strong>: On self-hosted engines, CPU-side bitmask generation can bottleneck high-concurrency GPU decode loops if run synchronously on the Python event loop. Ensure asynchronous/C++ grammar backends (XGrammar or LLGuidance) are enabled and pinned to dedicated CPU threads.</li>
 </ul>
-<h2>Handling Truncation and Semantic Validation Beyond Syntax</h2>
+<h2 id="handling-truncation-and-semantic-validation-beyond-syntax">Handling Truncation and Semantic Validation Beyond Syntax</h2>
 <p>Syntactically valid JSON is necessary, not sufficient. Constrained decoding <strong>cannot</strong> prevent:</p>
 <ul>
 <li><strong>Max-Token Truncation</strong>: If generation hits <code>max_tokens</code> mid-object, the output is truncated and unparseable despite grammar enforcement. Always inspect <code>finish_reason == "length"</code> before parsing, enforce bounded array/string lengths in the prompt, and implement an automatic retry with a higher token cap or a concise fallback schema.</li>
 <li><strong>Semantic Invariants and Cross-Field Constraints</strong>: A grammar cannot verify that <code>line_items</code> sum to <code>invoice_total</code>, that <code>end_date &gt;= start_date</code>, or that every <code>citation_id</code> actually exists in the retrieved context.</li>
 <li><strong>Self-Healing Validation Loop</strong>: Run a deterministic validator (such as Pydantic with custom cross-field validators) immediately after JSON parsing. On semantic failure, feed the exact structured validation error back to the model for a single bounded repair turn—or escalate to a stronger model tier if the repair fails.</li>
 </ul>
-<h2>Structured Outputs Production Checklist</h2>
+<h2 id="structured-outputs-production-checklist">Structured Outputs Production Checklist</h2>
 <ul>
 <li>[ ] Constrained decoding (FSM/CFG) enabled for all machine-consumed JSON and tool-call payloads.</li>
 <li>[ ] Reasoning or evidence fields ordered <em>before</em> final classification or verdict fields in every decision schema.</li>
@@ -1345,15 +1565,17 @@
       <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=Structured%20Outputs%20%26%20Constrained%20Decoding%3A%20Grammar%20Enforcement%2C%20Schema%20Design%2C%20and%20Failure%20Recovery&amp;url=https%3A%2F%2Fjabi.io%2Fguide-structured-outputs-decoding.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-structured-outputs-decoding.html&amp;t=Structured%20Outputs%20%26%20Constrained%20Decoding%3A%20Grammar%20Enforcement%2C%20Schema%20Design%2C%20and%20Failure%20Recovery" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-structured-outputs-decoding.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-structured-outputs-decoding.html" onclick="copyShareUrl(this)">Copy Link</button></div>
     </article>
 
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-prompt-caching-prefix-reuse.html">← 07. Prompt Caching &amp; KV Prefix Reuse</a></div><div><a href="guides.html">All 14 Guides</a></div><div><a href="guide-vllm-sglang-serving.html">09. Production LLM Serving Engines →</a></div></nav>
+
     
 
     <section aria-label="Related Engineering Guides">
       <div class="section-head">
         <h2>Related Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 9 GUIDES →</a></span>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
       </div>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;">
-        <li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE)</span></li><li><a href="guide-llm-inference-quantization.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE SYSTEMS)</span></li><li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT)</span></li><li><a href="guide-llm-evaluation-benchmarks.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(EVALUATION &amp; QUALITY)</span></li><li><a href="guide-cascaded-model-routing.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(ECONOMICS &amp; ROUTING)</span></li><li><a href="guide-mcp-server-security.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">MCP Server Security &amp; Sandboxing: Scoped Credentials, Egress Controls, and Tool Allowlists</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(AGENT SECURITY)</span></li><li><a href="guide-prompt-caching-prefix-reuse.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(INFERENCE ECONOMICS)</span></li><li><a href="guide-vllm-sglang-serving.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SERVING INFRASTRUCTURE)</span></li>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>03 · Retrieval &amp; Decoding</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-rag-context-engineering.html">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a></div><p class="related-guide-sub">How to design retrieval and context assembly pipelines that eliminate silent hallucinations, stale chunks, and lost-in-the-middle degradation.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>13 · Retrieval &amp; Decoding</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-agent-memory-architectures.html">Agent Memory Architectures: Episodic, Semantic, and Procedural State Across Sessions</a></div><p class="related-guide-sub">How to design persistent, tenant-isolated agent memory with temporal decay, contradiction resolution, and bounded retrieval budgets that avoid context pollution.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>14 · Retrieval &amp; Decoding</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-multimodal-document-pipelines.html">Multimodal &amp; Document Intelligence Pipelines: Layout-Aware Parsing, Vision-Language Models, and Visual Retrieval</a></div><p class="related-guide-sub">How to build accurate, cost-bounded ingestion pipelines for complex PDFs, tables, charts, and scanned forms without losing spatial structure or blowing up vision token budgets.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>07 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-prompt-caching-prefix-reuse.html">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a></div><p class="related-guide-sub">How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.</p></li>
       </ul>
     </section>
 

@@ -125,7 +125,9 @@ def load_evergreen_guides(guides_dir: Path | None = None) -> List[Dict[str, Any]
         title = (meta.get("title") or slug).strip()
         subtitle = (meta.get("subtitle") or meta.get("description") or "").strip()
         kicker = (meta.get("kicker") or "ENGINEERING GUIDE").strip()
-        reading_time = (meta.get("reading_time") or "7 min read").strip()
+        track = (meta.get("track") or kicker).strip()
+        word_count = len(body.split())
+        reading_time = (meta.get("reading_time") or f"{max(4, round(word_count / 210))} min read").strip()
         description = (meta.get("description") or subtitle).strip()
         keywords = _parse_keywords(meta.get("keywords") or "")
         sections = _parse_sections(body)
@@ -137,6 +139,7 @@ def load_evergreen_guides(guides_dir: Path | None = None) -> List[Dict[str, Any]
                 "title": title,
                 "subtitle": subtitle,
                 "kicker": kicker,
+                "track": track,
                 "reading_time": reading_time,
                 "updated_at": updated,
                 "updated": updated,

@@ -2,6 +2,7 @@
 slug: guide-llm-evaluation-benchmarks
 order: 4
 kicker: EVALUATION & QUALITY
+track: Evals & Training
 title: Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses
 subtitle: How engineering teams replace vibe checks and saturated public leaderboards with deterministic CI gates, calibrated LLM judges, and online telemetry.
 reading_time: 7 min read

@@ -2,6 +2,7 @@
 slug: guide-mcp-server-security
 order: 6
 kicker: AGENT SECURITY
+track: Agents & Security
 title: MCP Server Security & Sandboxing: Scoped Credentials, Egress Controls, and Tool Allowlists
 subtitle: Hardening Model Context Protocol tool servers against indirect prompt injection, credential exfiltration, and lateral movement in production agent fleets.
 reading_time: 8 min read
