@@ -1,47 +1,48 @@
 # Generative AI Technical Briefing — 2026-12-04
 
 ## Executive Summary
-- **Lead Technical Signal**: [EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments](https://huggingface.co/papers/2612.04362) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
+- **Lead Technical Signal**: [PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act](https://huggingface.co/papers/2612.00725) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
 - **Engineering & Community Focus**: Practitioners on Hacker News (1079 pts) centered on [The matrix multiplication exponent is nine fourths [pdf]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf).
-- **Lab & Ecosystem Update**: [3 Gemini holiday trends — and prompts to try](https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/) (Google AI Blog) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lab & Ecosystem Update**: [How we measure alignment](https://openai.com/index/how-we-measure-alignment) (OpenAI News) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments](https://huggingface.co/papers/2612.04362)
-**Research** (Hugging Face Daily Papers) · 172 pts · *2026-12-01*
-- Existing benchmarks for physical AI remain concentrated on a narrow range of robotic platforms and activities, limiting their ability to assess unfamiliar embodiment use in unexpected conditions.
+### 1. [PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act](https://huggingface.co/papers/2612.00725)
+**Research** (Hugging Face Daily Papers) · 86 pts · *2026-11-30*
+- As multimodal large language models (MLLMs) move from static perception into embodied agents, they must do more than interpret a curated frame: they must actively explore an environment, synthesize scattered clues, and act reliably as their own interventions reshape the world.
 
-### 2. [DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models](https://huggingface.co/papers/2612.03900)
-**Research** (Hugging Face Daily Papers) · 61 pts · *2026-12-01*
-- Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation.
+### 2. [Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky](https://huggingface.co/papers/2612.05086)
+**Research** (Hugging Face Daily Papers) · 71 pts · *2026-12-02*
+- Simulating a hypothetical scenario in a real city requires more than rendering it: one must determine what the scenario implies at that location, and where and from what height to observe it. A flood spreading across a district is best seen from above; a tree falling onto a street, from the ground.
 
-### 3. [Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding](https://huggingface.co/papers/2612.04349)
-**Research** (Hugging Face Daily Papers) · 59 pts · *2026-12-01*
-- Understanding motion and evolving spatial relationships in 3D remains challenging for multimodal large language models (MLLMs). 3D trajectories provide explicit motion evidence for such 4D understanding, but from whose motion and which perspective should MLLMs see?
+### 3. [Agentic Geometric Perception](https://huggingface.co/papers/2612.06322)
+**Research** (Hugging Face Daily Papers) · 48 pts · *2026-12-02*
+- AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.
 
-### 4. [WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation](https://huggingface.co/papers/2612.01618)
-**Research** (Hugging Face Daily Papers) · 47 pts · *2026-11-30*
-- We present WeGen2, a native unified foundation model for multimodal creation with text, images, and their involving context. To address complex creation scenarios in practice, we systematically design WeGen2 with flexible model structure and concise training paradigm.
+### 4. [From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training](https://huggingface.co/papers/2612.05163)
+**Research** (Hugging Face Daily Papers) · 35 pts · *2026-12-02*
+- Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to respond to execution feedback.
 
 ### 5. [The matrix multiplication exponent is nine fourths [pdf]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf)
 **Engineering** (Hacker News) · `github.com` · [1079 pts on HN](https://news.ycombinator.com/item?id=50637220) · *2026-11-25*
 
-### 6. [Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html)
-**Engineering** (Hacker News) · `lists.zx2c4.com` · [978 pts on HN](https://news.ycombinator.com/item?id=50736464) · *2026-12-02*
+### 6. [Anthropic and OpenAI should release their secret internal models](https://www.dwarkesh.com/p/no-internal-external-gap)
+**Engineering** (Hacker News) · `dwarkesh.com` · [869 pts on HN](https://news.ycombinator.com/item?id=50735572) · *2026-12-02*
 
-### 7. [Anthropic and OpenAI should release their secret internal models](https://www.dwarkesh.com/p/no-internal-external-gap)
-**Engineering** (Hacker News) · `dwarkesh.com` · [844 pts on HN](https://news.ycombinator.com/item?id=50735572) · *2026-12-02*
+### 7. [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+**Engineering** (Hacker News) · [747 pts on HN](https://news.ycombinator.com/item?id=50755448) · *2026-12-04*
 
-### 8. [The end of freelance web development](https://marcarea.com/weblog/2026/11/04/ai-and-me)
-**Engineering** (Hacker News) · `marcarea.com` · [610 pts on HN](https://news.ycombinator.com/item?id=50732864) · *2026-12-02*
+### 8. [I quit big tech to build with AI](https://drawsolve.com/blog/building-with-ai)
+**Engineering** (Hacker News) · `drawsolve.com` · [624 pts on HN](https://news.ycombinator.com/item?id=50754860) · *2026-12-04*
+- Author here. I’m a career mechanical/product-design engineer (23 years in hardware, first real software build) who left Big Tech in April to build a first-principles engineering physics engine solo with coding agents (LLMs formulate symbolic residual equations R(x) = 0), and an independent.
 
-### 9. [3 Gemini holiday trends — and prompts to try](https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/)
-**Lab Post** (Google AI Blog) · `blog.google` · *Thu, 03 Dec 2026*
-- Three angled card overlays side-by-side: wrapped holiday presents under a tree on the left, a person taking a photo of cooking ingredients with a smartphone in the center, and a view of a city from an airplane window with a text prompt on the right.
-
-### 10. [How we measure alignment](https://openai.com/index/how-we-measure-alignment)
+### 9. [How we measure alignment](https://openai.com/index/how-we-measure-alignment)
 **Lab Post** (OpenAI News) · `openai.com` · *Thu, 03 Dec 2026*
 - We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.
+
+### 10. [Intuit and OpenAI build NightFalcon to secure complex workflows](https://openai.com/business/customer-stories/intuit)
+**Lab Post** (OpenAI News) · `openai.com` · *Thu, 03 Dec 2026*
+- NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.
 
 ---
 
@@ -49,8 +50,8 @@
 
 - **[Evidence Claude silently degrades output, instructed to hide it from the user](https://twitter.com/nixonist/status/2126542374914650114)** — *X.com (@nixonist)* (76 pts) · *2026-11-29* · [HN Discussion](https://news.ycombinator.com/item?id=50685907)
 - **[Google CEO promises to review Gemini-related Google account bans](https://twitter.com/sundarpichai/status/2127253022636130380)** — *X.com (@sundarpichai)* (60 pts) · *2026-11-30* · [HN Discussion](https://news.ycombinator.com/item?id=50695970)
-- **[Amazon, Apple, OpenAI, Anthropic, and other top AI, tech companies urge move to stronger encryption](https://news.google.com/rss/articles/CBMihwJBVV95cUxOejlJVmYtSVcycm5yNWt4QjRaNTJ5UWdBTWZZd2hsY3ZtWVc0d1JwZk1TQWFYR3Jzd3VBMFRVaWxCOTROVks1UkJpR3FLdTJYdGw3bXNWRFpXZnJRTW5GbVJpaXNHRlpySWwwcFZIM2I4ZmVwRkNEYXBFaGNLRmZrdGJqc2NDbjFMOGFEaHZ4c2NiTXBEUlR3aUg2cWdZQm9fNHNiRENTaGpUZ2dTbjZYS2gxbktSZnpIcW1wVklkOGhyUFFZb2xIWl94MDJTb005TWZaay1mMUVVNGgxelJhRWdpQTRmN0xkdHZJX1dDYkU3SV9WUGh5cnp1RzVtS3hyYWRpVjhQZw?oc=5)** — *X Pulse (Fortune)* · *Thu, 03 Dec 2026*
-- **[How to Grow on X Using AI Agents (Full Guide) - YouTube](https://news.google.com/rss/articles/CBMiO0FVX3lxTFB5Wm1UNW1aMGpKTFRRck1WaHVzZVJtQ05mSWtRQ29Geks2VTN6V01nS0NhRFRKZUlCQ0tj?oc=5)** — *X Pulse (Howl.Link)* · *Thu, 03 Dec 2026*
+- **[Gemini 4 Neon Now On Google AI Mode For Subscribers](https://news.google.com/rss/articles/CBMid0FVX3lxTFB4V2lta3NDZ0FzMjBkd0FzSEVmSG94dXdQYThfMVoyM0tadjZIZjVUOVJCc1lOTG5LaThGeFBwM2J3RFZkMmpNajhyT2FVN0pKMTNraU1RWWN0Q2NzTFA5STVHQ2ozMVA4elVTcFRaeXk1UlB0UDlZ?oc=5)** — *X Pulse (Search Engine Roundtable)* · *Fri, 04 Dec 2026*
+- **[MiniMax launches 2.74T M4 MoE topping Agent Arena open ranks, and 13 more stories](https://news.google.com/rss/articles/CBMiO0FVX3lxTE03dUFicXMzQi1zT25Hd0ZBcDJlM2VhWUdHOEFBQmRQQTFWU2FIVVNKTmF0b2p2c0NoSTY0?oc=5)** — *X Pulse (Howl.Link)* · *Fri, 04 Dec 2026*
 
 ---
 
@@ -67,16 +68,16 @@
 
 ## Tech Talks & Keynotes
 
-- **[How to invent Bigtable: How do you store and query billions of rows in single-digit milliseconds?](https://www.youtube.com/shorts/tgcPPkSfXtg)** — **Google Cloud Tech** · *2026-12-03*
-  - Starting from a simple 2004 web crawler file, build up reversed-domain keys, block compression, timestamped versions, range-sharded tablets, metadata directories, and Chubby locks to invent Bigtable.
-- **[7 AI Skills You Actually Need](https://www.youtube.com/watch?v=q90cWKfItQU)** — **IBM Technology** · *2026-12-03*
-  - Learn more about Artificial Intelligence (AI) here → You don't need to master every new AI tool. Bri Kopecki breaks down seven durable AI skills, from literacy and verification to synthesis and judgment.
+- **[Ground AI agents with Looker & Knowledge Catalog #Shorts](https://www.youtube.com/shorts/OMiXIBT6sJ0)** — **Google Cloud Tech** · *2026-12-04*
+  - Learn how integrating Looker's semantic layer and SQL engine with Knowledge Catalog on Google Cloud grounds AI agents with governed business logic and a visual context graph—so LLMs convert text to intent and Looker generates optimized SQL in fewer turns and.
+- **[The year AI broke math: 2026 in review](https://www.youtube.com/watch?v=nPVx2GXAG4Y)** — **IBM Technology** · *2026-12-04*
+  - Visit Mixture of Experts podcast page to get more AI content → This week on Mixture of Experts, host David Zax is joined by Kush Varshney for a special look back at the year AI shook up math.
 - **[Why Microsoft made voluntary exit offers](https://www.youtube.com/shorts/xxkW7kxN5JI)** — **The Pragmatic Engineer** · *2026-12-03*
   - with Satya Nadella - CEO, Microsoft See the full episode on The Pragmatic Engineer Podcast.
 - **[How Coding Agents Work: SWE-agent & Claude Code | Stanford CS329Z Lecture 15 with John Yang](https://www.youtube.com/watch?v=kx6314HoVPI)** — **Stanford Online (CS25)** · *2026-12-03*
   - Browse Stanford's online courses in Agentic AI: How do AI coding agents work?
-- **[Engine Goals: Improve Agents Based on Your Priorities](https://www.youtube.com/watch?v=jQdwBmKmsqo)** — **LangChain** · *2026-12-03*
-  - Ben Tannyhill, Product Manager for LangSmith Engine, introduces Engine Goals. You tell Engine the outcome you want from your agent, and Engine uses that goal to decide which traces to investigate and which improvements to recommend.
+- **[LangChain Academy New Course: Improving Agents with Evals](https://www.youtube.com/watch?v=vajWLt7JWyc)** — **LangChain** · *2026-12-03*
+  - Traditional software tests assume the same input always gives the same result, and agents break that assumption. The same input can produce different outputs across runs, and an agent can reach the right answer through a flawed sequence of tool calls.
 - **[How AI Is Changing the Role of Developers](https://www.youtube.com/watch?v=n_x-hgKBOow)** — **IBM Developer** · *2026-11-19*
   - AI is changing how developers build, think, and create. From coding to orchestrating AI-powered systems, developers are taking on new responsibilities around architecture, integration, and decision-making.
 - **[How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)** — **Andrej Karpathy** · *2025-02-27*
