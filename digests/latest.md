@@ -1,84 +1,85 @@
-# Generative AI Technical Briefing — 2026-12-07
+# Generative AI Technical Briefing — 2026-12-08
 
 ## Executive Summary
-- **Lead Technical Signal**: [Probabilistic Transformers for Generative Models](https://huggingface.co/papers/2612.05810) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
-- **Engineering & Community Focus**: Practitioners on Hacker News (820 pts) centered on [Making open-source models reliable research assistants for mathematicians](https://hy.tencent.ai/research/hymath?langVersion=en).
-- **Lab & Ecosystem Update**: [Joint statement from OpenAI and Anthropic on recent advances in cryptography](https://openai.com/index/joint-statement-recent-advances-cryptography) (OpenAI News) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lead Technical Signal**: [Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming](https://huggingface.co/papers/2612.05429) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
+- **Engineering & Community Focus**: Practitioners on Hacker News (609 pts) centered on [Ask HN: Is learning a waste of time?](https://news.ycombinator.com/item?id=50797973).
+- **Lab & Ecosystem Update**: [The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)](https://simonwillison.net/2026/Dec/7/llm/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [Probabilistic Transformers for Generative Models](https://huggingface.co/papers/2612.05810)
-**Research** (Hugging Face Daily Papers) · 15 pts · *2026-12-02*
-- Transformers process information through deterministic token representations, leaving their associated uncertainty implicit. We introduce Probabilistic Transformers (ProbFormer), which explicitly represent and propagate token-level uncertainty without additional training.
+### 1. [Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming](https://huggingface.co/papers/2612.05429)
+**Research** (Hugging Face Daily Papers) · 124 pts · *2026-12-02*
+- We present Vidu S3, a family of models for character interaction, video editing, and code-driven gaming. Each uses a large mixture-of-experts backbone and outputs 1080p video in real time on consumer GPUs.
 
-### 2. [MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](https://huggingface.co/papers/2612.07395)
-**Research** (Hugging Face Daily Papers) · 14 pts · *2026-12-03*
-- Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups.
+### 2. [Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://huggingface.co/papers/2612.11222)
+**Research** (Hugging Face Daily Papers) · 74 pts · *2026-12-06*
+- For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images.
 
-### 3. [Inverse VFX: Recovering Executable Effect Trees from Text and Video](https://huggingface.co/papers/2612.03822)
-**Research** (Hugging Face Daily Papers) · 14 pts · *2026-12-01*
-- Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging.
+### 3. [Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots](https://huggingface.co/papers/2612.05701)
+**Research** (Hugging Face Daily Papers) · 52 pts · *2026-12-02*
+- We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities. The levels range from programmed control to improvement of the learning process itself, with task breadth reported alongside learning autonomy.
 
-### 4. [Small Vision-Language Models Are Fast Self-Checking Pointing Decision Models](https://huggingface.co/papers/2611.38866)
-**Research** (Hugging Face Daily Papers) · 13 pts · *2026-11-27*
-- Robots, drones and web agents act by pointing, yet vision-language models (VLMs) point by generating coordinate tokens one at a time: each point costs a chain of dependent forward passes, and its token probabilities are only a rough guide to whether it is right.
+### 4. [UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes](https://huggingface.co/papers/2612.07585)
+**Research** (Hugging Face Daily Papers) · 26 pts · *2026-12-03*
+- Recent 3D generative models mostly refine whole scenes through diffusion. Autoregressive models offer a complementary paradigm that builds Gaussian scenes step by step from what already exists.
 
-### 5. [Making open-source models reliable research assistants for mathematicians](https://hy.tencent.ai/research/hymath?langVersion=en)
-**Engineering** (Hacker News) · `hy.tencent.ai` · [820 pts on HN](https://news.ycombinator.com/item?id=50784883) · *2026-12-06*
+### 5. [Ask HN: Is learning a waste of time?](https://news.ycombinator.com/item?id=50797973)
+**Engineering** (Hacker News) · 609 pts · *2026-12-07*
+- I spent the last 3 years or so and ~3.1k hours building a time tracker that I always wished existed. I was proud of a small design for the timer I had put into the app, so I shared it on Reddit.
 
-### 6. [LLM UI smells and how to avoid them](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb)
-**Engineering** (Hacker News) · `gist.github.com` · [813 pts on HN](https://news.ycombinator.com/item?id=50783703) · *2026-12-06*
+### 6. [How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys)
+**Engineering** (Hacker News) · `sethmlarson.dev` · [361 pts on HN](https://news.ycombinator.com/item?id=50767789) · *2026-12-04*
 
-### 7. [MAI Transcribe 2.5: The new frontier of speech recognition](https://microsoft.ai/news/mai-transcribe-2-5/)
-**Engineering** (Hacker News) · `microsoft.ai` · [411 pts on HN](https://news.ycombinator.com/item?id=50780836) · *2026-12-06*
+### 7. [OpenAI's CFO reveals "$3B ad run rate" was annualized off one day](https://twitter.com/ns123abc/status/2128911006709457268)
+**Engineering** (Hacker News) · `twitter.com` · [359 pts on HN](https://news.ycombinator.com/item?id=50784182) · *2026-12-06*
 
-### 8. [How I almost found the eMudhra d=4 Private Key](https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html)
-**Engineering** (Hacker News) · `blog.hboeck.de` · [370 pts on HN](https://news.ycombinator.com/item?id=50758376) · *2026-12-04*
+### 8. [I gave Claude a $100 drone and some instructions](https://oleksgorpynich.com/blog/claude-drone)
+**Engineering** (Hacker News) · `oleksgorpynich.com` · [329 pts on HN](https://news.ycombinator.com/item?id=50778976) · *2026-12-05*
 
-### 9. [Joint statement from OpenAI and Anthropic on recent advances in cryptography](https://openai.com/index/joint-statement-recent-advances-cryptography)
-**Lab Post** (OpenAI News) · `openai.com` · *Sat, 05 Dec 2026*
-- OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.
+### 9. [The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)](https://simonwillison.net/2026/Dec/7/llm/)
+**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-07T23:57*
+- The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today's video is about LLM .
 
-### 10. [Accurate scientific data curation and citation verification with Google Antigravity](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/)
-**Lab Post** (Google DeepMind) · `deepmind.google` · *Tue, 01 Dec 2026*
-- New Scientific Literature customizations to turn papers into datasets and verified manuscripts.
+### 10. [A web app for running live transcription through Cohere Transcribe 2](https://simonwillison.net/2026/Dec/7/transcribe-2/)
+**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-07T21:46*
+- Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one "nano" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live transcription.
 
 ---
 
 ## Researcher Threads on X
 
-- **[Claude now burns your own tokens preparing bug reports for Anthropic](https://twitter.com/game00dev/status/2129709935953076495)** — *X.com (@game00dev)* (210 pts) · *2026-12-06* · [HN Discussion](https://news.ycombinator.com/item?id=50788769)
-- **[Claude silently prevents security camera code from describing ethnicity, age](https://twitter.com/anorthwall/status/2127113022972088758)** — *X.com (@anorthwall)* (45 pts) · *2026-12-01* · [HN Discussion](https://news.ycombinator.com/item?id=50710315)
-- **[Anthropic’s ‘woke’ Claude chatbot ‘sabotaged’ app by removing race preferences](https://news.google.com/rss/articles/CBMiogFBVV95cUxPZEZUbHNReWVIMGtBNEZCUHVsNU5PZ0JIYmxHZXFHNjNGV0t4bVBKQmVlMEtxd0UyTk5ING9UUmUteDJ0WjBfeUpYaVYybE1PZjV1ZWh4YlhUS3VVMWhWOFBoaHM1c19kZ2VMV3lvT09hbkdTTmJ6cW5oZWYzLWFvLURKNGdlQmt0MEZsOFVwYTJvZkdfMHMtdFlVaVFHcGxLaXc?oc=5)** — *X Pulse (New York Post)* · *Sat, 05 Dec 2026*
+- **[Anthropic Mathematician Claims Claude-Aided Proofs](https://news.google.com/rss/articles/CBMijAFBVV95cUxPdUh2ZW5GcGxRMGVwYi10aGZaZmJEU29KclJiSWtuRzlJN1hDRk8wLXdMUEFoZEtGMnVfVjYxUW12emxXaUxCYXpCRXBDdjNGX2JDRnVVUHdTTFMwczRrVzYyZHNLVy1wdk9qWmxEUElJOGgyNWY5TzdGUWZZQXFPVWoxa2VrRWlRSUVScQ?oc=5)** — *X Pulse (The Defiant)* · *Tue, 08 Dec 2026*
+- **[Bitcoin Braces for Quantum Threat](https://news.google.com/rss/articles/CBMikAFBVV95cUxQNU5DSjlJV2VsWHNkLUFtZFhlMmJzT0FUVUpINmRBV1h1VjhQeFdEd1h5SnZjUTJZQmNQWTN4LVd6RnA2MHdxQ2dydy14aDA3X2toVGcyQ2NtWFdmOEJTZ3JvbDR2UU9veVNvb3lscXlJNGljaktPaHRITXgySXNkX1NoOGNMM1IwN2RtaFJmNk0?oc=5)** — *X Pulse (The Daily Upside)* · *Tue, 08 Dec 2026*
 - **[Google CEO promises to review Gemini-related Google account bans](https://twitter.com/sundarpichai/status/2127253022636130380)** — *X.com (@sundarpichai)* (60 pts) · *2026-11-30* · [HN Discussion](https://news.ycombinator.com/item?id=50695970)
+- **["Yesterday, OpenRouter users spent more on models from Google than Anthropic"](https://twitter.com/OpenRouter/status/2127441848339988867)** — *X.com (@OpenRouter)* (47 pts) · *2026-11-30* · [HN Discussion](https://news.ycombinator.com/item?id=50704827)
 
 ---
 
 ## Audio & Podcasts
 
-- **[Artex: Cybercrime at Machine Speed](https://generativeai101.podbean.com/e/artex-cybercrime-at-machine-speed/)** — **Generative AI 101** (🎧 13m) · *Thu, 03 Dec 2026*
-  - State-backed hackers and profit-driven criminals have already put ARTEX to work, and host Emily Laird traces how: Chinese and North Korean threat groups, a supply chain campaign against more than 2,200 ConnectWise customer environments, and a College Board.
+- **[Anthropic's 14 Day Pause & Bigger Signals](https://generativeai101.podbean.com/e/anthropics-14-day-pause-bigger-signals/)** — **Generative AI 101** (🎧 11m) · *Mon, 07 Dec 2026*
+  - Anthropic just put a fourteen-day speed limit on its own frontier models, and the reason behind it matters more than the headline.
+- **[🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs](https://latent.space/p/multiply)** — **Latent Space (AI Engineer Podcast)** (🎧 1h 30m) · *Mon, 07 Dec 2026*
+  - “Ferraris should be rare. Cell therapy should not be rare.” — Fred Parietti One batch can yield five million identical tablets. With a personalized cell therapy, the whole batch is for one patient. How do you get the economics of mass production when t...
 - **[Google Releases MedGemma 2 as AI Deals and Chip Curbs Advance](https://rss.art19.com/episodes/70eeb96b-dda8-49b6-b70f-b77628832417.mp3?rss_browser=BAhJIhdHZW5BSUxlYXJuaW5nQWdlbnQGOgZFVA%3D%3D--887b1bb06956bf99264f9042be7a6ee5fd1acaeb)** — **AI Optic: Anthropic & OpenAI News** (🎧 26m) · *Sat, 05 Dec 2026*
   - In this episode, we cover Google’s MedGemma 2 health model, proposed restrictions on advanced AI chip exports to China, and OpenAI’s California government offer and revenue shortfall.
-- **[How Leaders Can Turn AI into Strategic Advantage: Insights from Vic Chynoweth](https://www.buzzsprout.com/2502664/episodes/20169835-how-leaders-can-turn-ai-into-strategic-advantage-insights-from-vic-chynoweth.mp3)** — **AI Today Podcast** (🎧 30m) · *Wed, 25 Nov 2026*
-  - In this episode of AI Today, host Kathleen Walch speaks with Vic Chynoweth, CEO of Tempo Software, about how AI is transforming project and portfolio management.
 
 ---
 
 ## Tech Talks & Keynotes
 
-- **[What Is Semantic Routing? Smarter Model Selection for AI Agents](https://www.youtube.com/watch?v=TmtNq5pELvk)** — **IBM Technology** · *2026-12-06*
-  - Learn more about AI Agents here → One LLM shouldn't handle every AI agent request. Grace Ableidinger explains how semantic routing chooses models based on difficulty, reasoning, security, language, and cached context.
-- **[Generative UI with A2UI](https://www.youtube.com/watch?v=gHULwPDLQrI)** — **Google Cloud Tech** · *2026-12-04*
-  - A2UI → GitHub repo → Blog → A2UI + MCP apps → A2UI 1.0 → AI agents are everywhere—in our web apps, mobile tools, and multi-agent workflows—but almost all of them communicate through a wall of text.
-- **[Why adopting AI is not like adopting React](https://www.youtube.com/shorts/Bhjbe9i5tCs)** — **The Pragmatic Engineer** · *2026-12-05*
+- **[Launch your portfolio website with AI and Cloud Run](https://www.youtube.com/shorts/AUnbIvSbfQ4)** — **Google Cloud Tech** · *2026-12-08*
+  - Build and deploy a live portfolio website with Google AI Studio Build Mode and Cloud Run in minutes. Try the codelab: * Note: We generated this walkthrough as part of an AI video experiment. Let us know in the comments if this quick format works for you.
+- **[DevSecOps for AI Coding Agents: Why Scanning Isn’t Enough](https://www.youtube.com/watch?v=ueLPr_YjAnY)** — **IBM Technology** · *2026-12-07*
+  - Learn more about DevSecOps here → Secure code is only part of securing AI development. Jeff Crume explains how DevSecOps governs AI coding agents through scanning, testing, access controls, validation, and human approval.
+- **[Why Satya Nadella loves decision models](https://www.youtube.com/shorts/ZwgpQoF6094)** — **The Pragmatic Engineer** · *2026-12-07*
   - with Satya Nadella - CEO, Microsoft See the full episode on The Pragmatic Engineer Podcast.
+- **[Can You Really Trust an LLM Judge? Agent Eval Questions, Answered](https://www.youtube.com/watch?v=ft1asCiFVGM)** — **LangChain** · *2026-12-08*
+  - Divya Santhanam, an education engineer at LangChain, takes ten agent eval questions from developers and answers each one in under a minute. Start here if you're building your first eval suite or deciding whether a check belongs in code or with an LLM judge.
 - **[How AI Is Changing the Role of Developers](https://www.youtube.com/watch?v=n_x-hgKBOow)** — **IBM Developer** · *2026-11-19*
   - AI is changing how developers build, think, and create. From coding to orchestrating AI-powered systems, developers are taking on new responsibilities around architecture, integration, and decision-making.
 - **[Proactive AI Agents: When Should AI Act on Its Own? | Stanford CS329Z Lecture 16 with Diyi Yang](https://www.youtube.com/watch?v=qGPH0rxoBwE)** — **Stanford Online (CS25)** · *2026-12-04*
   - Browse Stanford's online courses in Agentic AI: What happens when AI agents stop waiting for instructions?
-- **[LangChain Academy New Course: Improving Agents with Evals](https://www.youtube.com/watch?v=vajWLt7JWyc)** — **LangChain** · *2026-12-03*
-  - Traditional software tests assume the same input always gives the same result, and agents break that assumption. The same input can produce different outputs across runs, and an agent can reach the right answer through a flawed sequence of tool calls.
 - **[How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)** — **Andrej Karpathy** · *2025-02-27*
   - The example-driven, practical walkthrough of Large Language Models and their growing list of related features, as a new entry to my general audience series on LLMs. In this more practical followup, I take you through the many ways I use LLMs in my own life.
 - **[The making of Anthropic](https://www.youtube.com/watch?v=sof3vW4mHTs)** — **Anthropic** · *2026-11-19*
