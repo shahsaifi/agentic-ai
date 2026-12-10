@@ -294,26 +294,47 @@ def test_tech_talks_prompt_fallback_and_html_rendering(tmp_path: Path):
     ts = datetime(2026, 11, 9, 12, 0)
     save_markdown_digest(fallback_md, digests_dir, timestamp=ts, docs_dir=docs_dir)
 
-    for html_file in (docs_dir / "index.html", docs_dir / "2026-11-09.html"):
-        assert html_file.exists()
-        content = html_file.read_text(encoding="utf-8")
-        assert 'id="tech-talks"' in content
-        assert "IV. Tech Talks &amp; Keynotes" in content
-        assert '<a href="tech-talks.html"' in content
-        assert "Tech Talks Index" in content
-        assert '<a href="#tech-talks">Tech Talks</a>' not in content
-        assert "Watch on YouTube ↗" in content
-        assert "Read Thread on X ↗" in content
-        assert "briefing-reddit" not in content
-        assert "reddit-comment" not in content
-        assert "/comments/1gn" not in content
-        assert "Find on Reddit" in content
-        assert "https://www.google.com/search?q=site:reddit.com+" in content
-        assert 'class="editorial-callout"' in content
-        assert "No entries recorded for this issue." not in content.split("II. Researcher Threads on X", 1)[1].split("III. Audio", 1)[0]
-        assert 'target="_blank" rel="noopener noreferrer"' in content
-        assert "viewport-fit=cover" in content
-        assert "max-width: 66ch;" in content
+    # Editorial-first homepage (index.html) + external stylesheet
+    css_file = docs_dir / "assets" / "style.css"
+    assert css_file.exists()
+    css_text = css_file.read_text(encoding="utf-8")
+    assert "max-width: 66ch;" in css_text
+    assert "font-size: 16px;" in css_text
+
+    index_html = docs_dir / "index.html"
+    assert index_html.exists()
+    idx_content = index_html.read_text(encoding="utf-8")
+    assert '<link rel="stylesheet" href="assets/style.css?v=' in idx_content
+    assert "<style>" not in idx_content
+    assert '<a href="tech-talks.html"' in idx_content
+    assert "Tech Talks Index" in idx_content
+    assert '<a href="#tech-talks">Tech Talks</a>' not in idx_content
+    assert "viewport-fit=cover" in idx_content
+    assert 'href="2026-11-09.html"' in idx_content
+
+    # Daily issue page carries full daily sections (Top 10, X threads, Podcasts, Tech Talks)
+    daily_html = docs_dir / "2026-11-09.html"
+    assert daily_html.exists()
+    content = daily_html.read_text(encoding="utf-8")
+    assert '<link rel="stylesheet" href="assets/style.css?v=' in content
+    assert "<style>" not in content
+    assert '<meta name="robots" content="noindex, follow">' in content
+    assert 'id="tech-talks"' in content
+    assert "IV. Tech Talks &amp; Keynotes" in content
+    assert '<a href="tech-talks.html"' in content
+    assert "Tech Talks Index" in content
+    assert '<a href="#tech-talks">Tech Talks</a>' not in content
+    assert "Watch on YouTube ↗" in content
+    assert "Read Thread on X ↗" in content
+    assert "briefing-reddit" not in content
+    assert "reddit-comment" not in content
+    assert "/comments/1gn" not in content
+    assert "Find on Reddit" in content
+    assert "https://www.google.com/search?q=site:reddit.com+" in content
+    assert 'class="editorial-callout"' in content
+    assert "No entries recorded for this issue." not in content.split("II. Researcher Threads on X", 1)[1].split("III. Audio", 1)[0]
+    assert 'target="_blank" rel="noopener noreferrer"' in content
+    assert "viewport-fit=cover" in content
 
 
 
@@ -360,9 +381,18 @@ def test_tech_talks_hub_all_13_channels():
 
 
 def test_published_docs_html_integrity():
+    import re
+
     repo_docs = Path(__file__).resolve().parent.parent / "docs"
     if not repo_docs.exists():
         return
+
+    css_path = repo_docs / "assets" / "style.css"
+    assert css_path.exists(), "docs/assets/style.css missing"
+    css_text = css_path.read_text(encoding="utf-8")
+    assert "max-width: 66ch;" in css_text
+    assert "font-size: 16px;" in css_text
+
     required_channels = (
         "Google Cloud Tech",
         "IBM Technology",
@@ -371,10 +401,29 @@ def test_published_docs_html_integrity():
         "Stanford Online (CS25)",
         "LangChain",
     )
-    for page in ("index.html", "2026-11-14.html", "2026-11-13.html"):
+    # Editorial-first homepage checks
+    index_text = (repo_docs / "index.html").read_text(encoding="utf-8")
+    assert '<link rel="stylesheet" href="assets/style.css?v=' in index_text
+    assert "<style>" not in index_text
+    assert "viewport-fit=cover" in index_text
+    assert 'href="guides.html"' in index_text
+    assert 'href="weekly.html"' in index_text
+    assert 'href="tech-talks.html"' in index_text
+    assert "briefing-reddit" not in index_text
+    assert "reddit-comment" not in index_text
+    assert "/comments/1gn" not in index_text
+    index_body = index_text.split("<body", 1)[1]
+    ext_links = [u for u in re.findall(r'href="(https?://[^"]+)"', index_body) if not u.startswith("https://jabi.io")]
+    assert len(ext_links) < 35, f"index.html has too many external links: {len(ext_links)}"
+
+    # Daily issue pages carry full daily sections and noindex, follow
+    for page in ("2026-11-14.html", "2026-11-13.html"):
         html_path = repo_docs / page
         assert html_path.exists()
         text = html_path.read_text(encoding="utf-8")
+        assert '<link rel="stylesheet" href="assets/style.css?v=' in text
+        assert "<style>" not in text
+        assert '<meta name="robots" content="noindex, follow">' in text
         assert 'id="tech-talks"' in text
         assert "IV. Tech Talks &amp; Keynotes" in text
         assert '<a href="tech-talks.html"' in text
@@ -383,38 +432,36 @@ def test_published_docs_html_integrity():
         assert "Watch on YouTube ↗" in text
         assert "Read Thread on X ↗" in text
         assert "viewport-fit=cover" in text
-        assert "max-width: 66ch;" in text
         assert "briefing-reddit" not in text
         assert "reddit-comment" not in text
         assert "/comments/1gn" not in text
         assert "Find on Reddit" in text
         assert 'class="editorial-callout"' in text
-        if page in ("2026-11-14.html", "2026-11-13.html"):
-            tech_talks_section = text.split('id="tech-talks"', 1)[1].split("</section>", 1)[0]
-            for channel in required_channels:
-                assert channel in tech_talks_section
+        tech_talks_section = text.split('id="tech-talks"', 1)[1].split("</section>", 1)[0]
+        for channel in required_channels:
+            assert channel in tech_talks_section
 
-    for latest_page in ("index.html", "2026-11-14.html"):
-        latest_text = (repo_docs / latest_page).read_text(encoding="utf-8")
-        assert "Read Thread on X ↗" in latest_text
-        assert "No entries recorded for this issue." not in latest_text
-        assert "briefing-reddit" not in latest_text
-        assert "reddit-comment" not in latest_text
-        assert "Find on Reddit" in latest_text
-
-
+    latest_daily_text = (repo_docs / "2026-11-14.html").read_text(encoding="utf-8")
+    assert "Read Thread on X ↗" in latest_daily_text
+    assert "No entries recorded for this issue." not in latest_daily_text
+    assert "briefing-reddit" not in latest_daily_text
+    assert "reddit-comment" not in latest_daily_text
+    assert "Find on Reddit" in latest_daily_text
 
     for nav_page in ("tech-talks.html", "index.html", "podcasts.html", "2026-11-14.html"):
         nav_path = repo_docs / nav_page
         assert nav_path.exists()
         nav_text = nav_path.read_text(encoding="utf-8")
+        assert '<link rel="stylesheet" href="assets/style.css?v=' in nav_text
+        assert "<style>" not in nav_text
         assert '<a href="tech-talks.html"' in nav_text
         assert "Tech Talks Index" in nav_text
         assert '<a href="#tech-talks">Tech Talks</a>' not in nav_text
         assert '<a href="#subscribe">Subscribe</a>' in nav_text
         assert 'id="subscribe"' in nav_text
         assert 'class="subscribe-box"' in nav_text
-        assert "font-size: 16px;" in nav_text
+        if nav_page in ("tech-talks.html", "podcasts.html", "2026-11-14.html"):
+            assert '<meta name="robots" content="noindex, follow">' in nav_text
 
     tt_text = (repo_docs / "tech-talks.html").read_text(encoding="utf-8")
     for idx in range(1, 14):
@@ -476,28 +523,36 @@ def test_subscribe_rss_and_adsense_readiness(tmp_path: Path, monkeypatch):
     assert "Google AdSense" in privacy_html
     assert "adssettings.google.com" in privacy_html
 
-    legal_no_ad_pages = ("contact.html", "terms.html", "privacy.html")
+    def _is_adsense_allowed(name: str) -> bool:
+        return (
+            name in ("index.html", "guides.html", "weekly.html")
+            or name.startswith("guide-")
+            or name.startswith("weekly-")
+        )
+
     trust_pages = ("about.html", "faq.html", "contact.html", "terms.html", "privacy.html")
     all_generated_pages = sorted(p.name for p in docs_dir.glob("*.html"))
     assert "index.html" in all_generated_pages
     assert "2026-11-14.html" in all_generated_pages
     assert "about.html" in all_generated_pages
     assert "guides.html" in all_generated_pages
+    assert (docs_dir / "assets" / "style.css").exists()
 
     # State (a): GOOGLE_ADSENSE_CLIENT_ID set, GOOGLE_ADSENSE_SLOT_ID unset/empty
     for page_name in all_generated_pages:
         page_html = (docs_dir / page_name).read_text(encoding="utf-8")
+        assert "<style>" not in page_html, f"{page_name} must not contain inline <style>"
         head_html = page_html.split("</head>", 1)[0]
-        style_pos = head_html.find("<style>")
-        assert style_pos != -1, f"{page_name} missing <style> in <head>"
+        css_pos = head_html.find('<link rel="stylesheet" href="assets/style.css?v=')
+        assert css_pos != -1, f"{page_name} missing external stylesheet link in <head>"
 
-        # Every page has SEO meta/canonical BEFORE <style>
+        # Every page has SEO meta/canonical BEFORE stylesheet link
         for marker in ('<meta name="description"', '<link rel="canonical"'):
             pos = head_html.find(marker)
             assert pos != -1, f"{page_name} missing {marker} in <head>"
-            assert pos < style_pos, f"{page_name}: {marker} must appear before <style>"
+            assert pos < css_pos, f"{page_name}: {marker} must appear before stylesheet link"
 
-        if page_name in legal_no_ad_pages:
+        if not _is_adsense_allowed(page_name):
             assert "google-adsense-account" not in page_html, f"{page_name} must not include google-adsense-account"
             assert "adsbygoogle.js" not in page_html, f"{page_name} must not include adsbygoogle.js"
         else:
@@ -507,7 +562,7 @@ def test_subscribe_rss_and_adsense_readiness(tmp_path: Path, monkeypatch):
             ):
                 pos = head_html.find(marker)
                 assert pos != -1, f"{page_name} missing {marker} in <head>"
-                assert pos < style_pos, f"{page_name}: {marker} must appear before <style>"
+                assert pos < css_pos, f"{page_name}: {marker} must appear before stylesheet link"
 
     for page_name in ("index.html", "2026-11-14.html", "tech-talks.html", "privacy.html"):
         page_html = (docs_dir / page_name).read_text(encoding="utf-8")
@@ -517,38 +572,38 @@ def test_subscribe_rss_and_adsense_readiness(tmp_path: Path, monkeypatch):
         assert 'name="EMAIL"' in page_html
         assert "beehiiv" not in page_html.lower()
 
-    for page_name in ("index.html", "2026-11-14.html"):
+    for page_name in ("index.html", "2026-11-14.html", "guide-agent-harness-engineering.html"):
         page_html = (docs_dir / page_name).read_text(encoding="utf-8")
-        body_after_style = page_html.split("</style>")[-1]
+        body = page_html.split("<body", 1)[1]
         assert '<ins class="adsbygoogle"' not in page_html
-        assert "editorial-ad-slot" not in body_after_style
+        assert "editorial-ad-slot" not in body
 
     # State (b): GOOGLE_ADSENSE_CLIENT_ID set + valid GOOGLE_ADSENSE_SLOT_ID
     monkeypatch.setenv("GOOGLE_ADSENSE_SLOT_ID", "1234567890")
     save_markdown_digest(md, digests_dir, timestamp=datetime(2026, 11, 14, 9, 0), docs_dir=docs_dir)
 
-    for page_name in ("index.html", "2026-11-14.html"):
+    for page_name in ("index.html", "guide-agent-harness-engineering.html"):
         page_html = (docs_dir / page_name).read_text(encoding="utf-8")
-        body_after_style = page_html.split("</style>")[-1]
-        assert '<ins class="adsbygoogle"' in body_after_style
-        assert 'data-ad-slot="1234567890"' in body_after_style
-        assert "editorial-ad-slot" in body_after_style
+        body = page_html.split("<body", 1)[1]
+        assert '<ins class="adsbygoogle"' in body
+        assert 'data-ad-slot="1234567890"' in body
+        assert "editorial-ad-slot" in body
 
-    for page_name in trust_pages:
+    for page_name in trust_pages + ("2026-11-14.html", "tech-talks.html"):
         page_html = (docs_dir / page_name).read_text(encoding="utf-8")
-        body_after_style = page_html.split("</style>")[-1]
+        body = page_html.split("<body", 1)[1]
         assert '<ins class="adsbygoogle"' not in page_html
-        assert "editorial-ad-slot" not in body_after_style
+        assert "editorial-ad-slot" not in body
 
     # State (c): Invalid GOOGLE_ADSENSE_SLOT_ID values do NOT render <ins class="adsbygoogle"
     for invalid_slot in ("abc", "123", "12345", "123456789012345678901", "123456abc"):
         monkeypatch.setenv("GOOGLE_ADSENSE_SLOT_ID", invalid_slot)
         save_markdown_digest(md, digests_dir, timestamp=datetime(2026, 11, 14, 9, 0), docs_dir=docs_dir)
-        for page_name in ("index.html", "2026-11-14.html"):
+        for page_name in ("index.html", "guide-agent-harness-engineering.html"):
             page_html = (docs_dir / page_name).read_text(encoding="utf-8")
-            body_after_style = page_html.split("</style>")[-1]
+            body = page_html.split("<body", 1)[1]
             assert '<ins class="adsbygoogle"' not in page_html, f"invalid slot {invalid_slot!r} rendered <ins>"
-            assert "editorial-ad-slot" not in body_after_style, f"invalid slot {invalid_slot!r} rendered ad wrapper"
+            assert "editorial-ad-slot" not in body, f"invalid slot {invalid_slot!r} rendered ad wrapper"
 
 
 def test_adsense_prerequisites_crawlability_and_trust_pages(tmp_path: Path, monkeypatch):
@@ -606,6 +661,8 @@ def test_adsense_prerequisites_crawlability_and_trust_pages(tmp_path: Path, monk
         assert expected in locs, f"sitemap.xml missing {expected}"
     for excluded in (
         "https://jabi.io/2026-11-14.html",
+        "https://jabi.io/podcasts.html",
+        "https://jabi.io/tech-talks.html",
         "https://jabi.io/contact.html",
         "https://jabi.io/terms.html",
         "https://jabi.io/privacy.html",
@@ -613,31 +670,32 @@ def test_adsense_prerequisites_crawlability_and_trust_pages(tmp_path: Path, monk
         assert excluded not in locs, f"sitemap.xml should exclude {excluded}"
 
     # trust pages exist and every page footer links to all of them, with proper <head> ordering
-    legal_no_ad_pages = ("contact.html", "terms.html", "privacy.html")
+    adsense_allowed_pages = {"index.html", "guides.html"}
     trust_pages = ("about.html", "faq.html", "contact.html", "terms.html", "privacy.html")
     for name in trust_pages:
         assert (docs_dir / name).exists()
     every_page = ("index.html", "2026-11-14.html", "tech-talks.html", "guides.html") + trust_pages
     for name in every_page:
         page = (docs_dir / name).read_text(encoding="utf-8")
+        assert "<style>" not in page, f"{name} must not have inline <style>"
         for link in ('href="about.html"', 'href="faq.html"', 'href="contact.html"',
                      'href="terms.html"', 'href="privacy.html"'):
             assert link in page, f"{name} missing {link}"
         head = page.split("</head>", 1)[0]
-        style_pos = head.find("<style>")
-        assert style_pos != -1
+        css_pos = head.find('<link rel="stylesheet" href="assets/style.css?v=')
+        assert css_pos != -1, f"{name} missing external stylesheet link"
         for marker in ('<meta name="description"', '<link rel="canonical"'):
             pos = head.find(marker)
             assert pos != -1, f"{name} missing {marker}"
-            assert pos < style_pos, f"{name}: {marker} must appear before <style>"
-        if name in legal_no_ad_pages:
+            assert pos < css_pos, f"{name}: {marker} must appear before stylesheet link"
+        if name not in adsense_allowed_pages:
             assert "google-adsense-account" not in page
             assert "adsbygoogle.js" not in page
         else:
             for marker in ('<meta name="google-adsense-account"', "adsbygoogle.js?client="):
                 pos = head.find(marker)
                 assert pos != -1, f"{name} missing {marker}"
-                assert pos < style_pos, f"{name}: {marker} must appear before <style>"
+                assert pos < css_pos, f"{name}: {marker} must appear before stylesheet link"
 
     # About and FAQ have substantial original text
     faq_text = re.sub(r"<[^>]+>", " ", (docs_dir / "faq.html").read_text(encoding="utf-8"))
@@ -658,13 +716,13 @@ def test_adsense_prerequisites_crawlability_and_trust_pages(tmp_path: Path, monk
     save_markdown_digest(md, tmp_path / "digests", timestamp=datetime(2026, 11, 14, 9, 0), docs_dir=docs_dir)
     assert "mailto:editor@example.com" in (docs_dir / "contact.html").read_text(encoding="utf-8")
 
-    # ad slots: never on trust pages, never near the subscribe box or other controls
-    for name in trust_pages:
+    # ad slots: never on trust/daily/directory pages, never near the subscribe box or other controls
+    for name in trust_pages + ("2026-11-14.html", "tech-talks.html"):
         page = (docs_dir / name).read_text(encoding="utf-8")
-        assert "editorial-ad-slot" not in page.split("</style>")[-1]
+        assert "editorial-ad-slot" not in page.split("<body", 1)[1]
         assert '<ins class="adsbygoogle"' not in page
-    for name in ("index.html", "2026-11-14.html"):
-        body = (docs_dir / name).read_text(encoding="utf-8").split("</style>")[-1]
+    for name in ("index.html", "guide-agent-harness-engineering.html"):
+        body = (docs_dir / name).read_text(encoding="utf-8").split("<body", 1)[1]
         sub_pos = body.find('class="subscribe-box"')
         matches = list(re.finditer(r'<ins class="adsbygoogle"', body))
         assert len(matches) >= 1, f"Expected rendered ad slot in {name} when GOOGLE_ADSENSE_SLOT_ID is valid"
@@ -744,8 +802,9 @@ def test_zero_synthetic_reddit_and_x_template_filler(tmp_path: Path, monkeypatch
         assert "briefing-reddit" not in html
         assert "reddit-comment" not in html
         assert "/comments/1gn" not in html
-        assert "Find on Reddit" in html
-        assert "https://www.google.com/search?q=site:reddit.com+" in html
+        if page == "2026-11-27.html":
+            assert "Find on Reddit" in html
+            assert "https://www.google.com/search?q=site:reddit.com+" in html
         assert "Technical thread from @" not in html
         assert "Industry analysis and researcher commentary on X examining" not in html
         assert "Researcher and engineering discussion on X examining" not in html
@@ -835,14 +894,13 @@ def test_editorial_synthesis_callout_and_fallback_summary(tmp_path: Path):
 
     docs_dir = tmp_path / "docs"
     save_markdown_digest(fallback_md, tmp_path / "digests", timestamp=datetime(2026, 11, 27, 9, 0), docs_dir=docs_dir)
-    for page in ("index.html", "2026-11-27.html"):
-        html = (docs_dir / page).read_text(encoding="utf-8")
-        body = html.split("</style>", 1)[1]
-        callout_pos = body.find('class="editorial-callout"')
-        sec1_pos = body.find("<h2>I. ")
-        assert callout_pos != -1, f"{page} missing .editorial-callout"
-        assert sec1_pos != -1, f"{page} missing Section I heading"
-        assert callout_pos < sec1_pos, f"{page}: .editorial-callout must appear above Section I"
+    daily_html = (docs_dir / "2026-11-27.html").read_text(encoding="utf-8")
+    body = daily_html.split("<body", 1)[1]
+    callout_pos = body.find('class="editorial-callout"')
+    sec1_pos = body.find("<h2>I. ")
+    assert callout_pos != -1, "2026-11-27.html missing .editorial-callout"
+    assert sec1_pos != -1, "2026-11-27.html missing Section I heading"
+    assert callout_pos < sec1_pos, "2026-11-27.html: .editorial-callout must appear above Section I"
 
 
 def test_evergreen_guides_generation_and_standards(tmp_path: Path):
@@ -894,19 +952,23 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
     docs_dir = tmp_path / "docs"
     save_markdown_digest(md, tmp_path / "digests", timestamp=datetime(2026, 11, 27, 9, 0), docs_dir=docs_dir)
 
+    css_text = (docs_dir / "assets" / "style.css").read_text(encoding="utf-8")
+    assert "max-width: 66ch;" in css_text
+
     guides_index = docs_dir / "guides.html"
     assert guides_index.exists()
     gi_html = guides_index.read_text(encoding="utf-8")
     assert "viewport-fit=cover" in gi_html
-    assert "max-width: 66ch;" in gi_html
+    assert '<link rel="stylesheet" href="assets/style.css?v=' in gi_html
+    assert "<style>" not in gi_html
     assert not emoji_re.search(gi_html)
 
     index_html = (docs_dir / "index.html").read_text(encoding="utf-8")
     assert 'href="guides.html"' in index_html
     assert 'id="guides"' in index_html
     sec5 = index_html.split('id="guides"', 1)[1].split("</section>", 1)[0]
-    sec5_guide_links = re.findall(r'href="(guide-[^"]+\.html)"', sec5)
-    assert len(sec5_guide_links) == 6, f"index.html Section V must be capped at 6 guides, found {len(sec5_guide_links)}"
+    sec5_guide_links = set(re.findall(r'href="(guide-[^"]+\.html)"', sec5))
+    assert len(sec5_guide_links) == 6, f"index.html #guides must be capped at 6 unique guides, found {len(sec5_guide_links)}"
     assert "ALL 14 GUIDES" in sec5 and 'href="guides.html"' in sec5
 
     sitemap_root = ET.fromstring((docs_dir / "sitemap.xml").read_text(encoding="utf-8"))
@@ -917,7 +979,8 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
         assert path.exists(), f"Missing generated guide {guide_file}"
         html = path.read_text(encoding="utf-8")
         assert "viewport-fit=cover" in html
-        assert "max-width: 66ch;" in html
+        assert '<link rel="stylesheet" href="assets/style.css?v=' in html
+        assert "<style>" not in html
         assert not emoji_re.search(html), f"Emoji found in {guide_file}"
         assert 'href="guides.html"' in html
         assert f'href="{guide_file}"' in gi_html
@@ -983,35 +1046,43 @@ def test_trust_eeat_seo_hygiene_and_duplicate_issue_canonical(tmp_path: Path, mo
     assert '<link rel="canonical" href="https://jabi.io/2026-11-06.html">' in dup_html
     assert '<meta name="robots" content="noindex, follow">' in dup_html
 
-    # FAQ has no "Reddit brief" and documents Guides + Editorial Synthesis
+    # FAQ has no "Reddit brief" and documents Guides + Weekly Synthesis
     faq_html = (docs_dir / "faq.html").read_text(encoding="utf-8")
     assert "Reddit brief" not in faq_html
     assert "Guides" in faq_html or "guides.html" in faq_html
-    assert "Editorial Synthesis" in faq_html
+    assert "Weekly Synthesis" in faq_html
 
-    # sitemap.xml excludes latest (2026-11-14.html), duplicate (2026-11-07.html), and legal pages;
-    # includes 2026-11-06.html, about.html, guides.html, and all 5 guide-*.html
+    # All daily pages carry noindex, follow
+    for dpage in ("2026-11-06.html", "2026-11-07.html", "2026-11-14.html"):
+        assert '<meta name="robots" content="noindex, follow">' in (docs_dir / dpage).read_text(encoding="utf-8")
+
+    # sitemap.xml follows strict allowlist: excludes ALL daily pages, directory pages, and legal pages;
+    # includes /, about.html, faq.html, guides.html, and all 14 guide-*.html
     root = ET.fromstring((docs_dir / "sitemap.xml").read_text(encoding="utf-8"))
     locs = [el.text for el in root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
     assert len(locs) == len(set(locs)), "sitemap.xml contains duplicate URLs"
-    assert "https://jabi.io/2026-11-06.html" in locs
+    assert "https://jabi.io/" in locs
     assert "https://jabi.io/about.html" in locs
+    assert "https://jabi.io/faq.html" in locs
     assert "https://jabi.io/guides.html" in locs
     for excluded in (
+        "https://jabi.io/2026-11-06.html",
         "https://jabi.io/2026-11-14.html",
         "https://jabi.io/2026-11-07.html",
+        "https://jabi.io/podcasts.html",
+        "https://jabi.io/tech-talks.html",
         "https://jabi.io/contact.html",
         "https://jabi.io/terms.html",
         "https://jabi.io/privacy.html",
     ):
         assert excluded not in locs, f"sitemap.xml must exclude {excluded}"
 
-    # Legal/utility pages have ZERO AdSense tags; content pages retain them
-    for lp in ("contact.html", "terms.html", "privacy.html"):
+    # Strict AdSense allowlist: zero AdSense on daily, directory, trust, and legal pages; editorial pages retain them
+    for lp in ("about.html", "faq.html", "contact.html", "terms.html", "privacy.html", "2026-11-06.html", "2026-11-14.html", "tech-talks.html"):
         t = (docs_dir / lp).read_text(encoding="utf-8")
         assert "adsbygoogle.js" not in t
         assert "google-adsense-account" not in t
-    for cp in ("index.html", "about.html", "faq.html", "guides.html", "guide-agent-harness-engineering.html"):
+    for cp in ("index.html", "guides.html", "guide-agent-harness-engineering.html"):
         t = (docs_dir / cp).read_text(encoding="utf-8")
         assert "adsbygoogle.js" in t
         assert "google-adsense-account" in t
@@ -1336,11 +1407,10 @@ def test_weekly_analytics_engine_dedup_clusters_deltas_top5_entities_guides(tmp_
     # Ensure impact scores are monotonically non-increasing
     scores = [it["impact_score"] for it in top5]
     assert scores == sorted(scores, reverse=True)
-    # Zero verbatim copying: no daily summary key or sentinel text stored in top5 records
+    # Top 5 items carry cleaned substantive summary (without internal _classify_summary key)
     for it in top5:
-        assert "summary" not in it
+        assert "summary" in it and isinstance(it["summary"], str)
         assert "_classify_summary" not in it
-        assert sentinel_summary not in str(it)
 
     # Entity & Lab Momentum non-empty and 3 Evergreen Guides matched
     assert len(w46["entity_momentum"]) > 0
@@ -1519,8 +1589,10 @@ def test_weekly_rendered_html_end_to_end_and_zero_verbatim_copy(tmp_path: Path, 
     assert not (docs_dir / "weekly-2026-W45.html").exists()
 
     w46_html = (docs_dir / "weekly-2026-W46.html").read_text(encoding="utf-8")
-    # Zero verbatim copying of daily summary paragraphs
-    assert sentinel_daily_para not in w46_html
+    # Weekly Top 5 renders substantive summaries without "Ranked #" placeholder boilerplate
+    assert "Ranked #" not in w46_html
+    assert 'class="briefing-summary"' in w46_html
+    assert sentinel_daily_para in w46_html
     # Top 5 has primary source link and first_date internal daily link
     assert 'href="https://example.com/story-' in w46_html
     assert 'href="2026-11-13.html"' in w46_html or 'href="2026-11-09.html"' in w46_html
@@ -1568,7 +1640,10 @@ def test_published_docs_weekly_synthesis_integrity():
     assert weekly_index.exists(), "docs/weekly.html missing"
     assert not (repo_docs / "weekly-2026-W45.html").exists(), "Partial week docs/weekly-2026-W45.html must not exist"
 
-    expected_weeks = ("weekly-2026-W46.html", "weekly-2026-W47.html", "weekly-2026-W48.html")
+    css_text = (repo_docs / "assets" / "style.css").read_text(encoding="utf-8")
+    assert "max-width: 66ch;" in css_text
+
+    expected_weeks = ("weekly-2026-W46.html", "weekly-2026-W47.html", "weekly-2026-W48.html", "weekly-2026-W49.html")
     for wf in expected_weeks:
         path = repo_docs / wf
         assert path.exists(), f"Missing qualifying weekly page docs/{wf}"
@@ -1615,10 +1690,12 @@ def test_published_docs_weekly_synthesis_integrity():
         assert "sibforms.com/serve/" in text, f"{wf}: missing Brevo form action"
         assert 'name="EMAIL"' in text, f"{wf}: missing EMAIL input"
 
-        # Swiss/Editorial mobile + typography standards & zero emojis
-        assert "max-width: 66ch" in text or "max-width:66ch" in text, f"{wf}: missing 66ch measure"
+        # Swiss/Editorial mobile + external stylesheet & zero emojis & zero "Ranked #"
+        assert '<link rel="stylesheet" href="assets/style.css?v=' in text, f"{wf}: missing external stylesheet"
+        assert "<style>" not in text, f"{wf}: inline <style> found"
         assert "viewport-fit=cover" in text, f"{wf}: missing viewport-fit=cover"
         assert not emoji_re.search(text), f"{wf}: emoji found in rendered HTML"
+        assert "Ranked #" not in text, f"{wf}: 'Ranked #' boilerplate found"
 
         # Masthead and footer link to weekly.html
         header = text.split("<header", 1)[1].split("</header>", 1)[0]
@@ -1630,16 +1707,17 @@ def test_published_docs_weekly_synthesis_integrity():
     wi_text = weekly_index.read_text(encoding="utf-8")
     assert len(re.findall(r"<h1\b[^>]*>.*?</h1>", wi_text, flags=re.S)) == 1
     assert "viewport-fit=cover" in wi_text
-    assert "max-width: 66ch" in wi_text or "max-width:66ch" in wi_text
+    assert '<link rel="stylesheet" href="assets/style.css?v=' in wi_text
+    assert "<style>" not in wi_text
     assert not emoji_re.search(wi_text)
     for wf in expected_weeks:
         assert f'href="{wf}"' in wi_text, f"weekly.html missing link to {wf}"
     assert "weekly-2026-W45.html" not in wi_text
 
-    # docs/index.html links to latest weekly synthesis (weekly-2026-W48.html) and weekly.html
+    # docs/index.html links to latest weekly synthesis (weekly-2026-W49.html) and weekly.html
     index_text = (repo_docs / "index.html").read_text(encoding="utf-8")
     assert 'href="weekly.html"' in index_text, "index.html missing href=\"weekly.html\""
-    assert 'href="weekly-2026-W48.html"' in index_text, "index.html missing href=\"weekly-2026-W48.html\""
+    assert 'href="weekly-2026-W49.html"' in index_text, "index.html missing href=\"weekly-2026-W49.html\""
 
     # docs/sitemap.xml valid XML and includes weekly.html + W46/W47/W48 (excludes W45)
     sitemap_root = ET.fromstring((repo_docs / "sitemap.xml").read_text(encoding="utf-8"))
@@ -1872,7 +1950,7 @@ def test_share_and_cite_bar_on_guides_and_weekly_pages():
     guide_pages = sorted(p.name for p in repo_docs.glob("guide-*.html"))
     weekly_pages = sorted(p.name for p in repo_docs.glob("weekly-2026-*.html"))
     assert len(guide_pages) == 14, f"Expected 14 guide pages, found {len(guide_pages)}"
-    assert len(weekly_pages) == 3, f"Expected 3 weekly pages, found {len(weekly_pages)}"
+    assert len(weekly_pages) == 4, f"Expected 4 weekly pages, found {len(weekly_pages)}"
 
     share_link_re = re.compile(r'<a\s+class="share-link"\s+([^>]+)>')
     for page_name in guide_pages + weekly_pages:
@@ -1923,6 +2001,7 @@ def test_weekly_rss_feed_xml_and_head_autodiscovery():
 
     items = channel.findall("item")
     expected_links = [
+        "https://jabi.io/weekly-2026-W49.html",
         "https://jabi.io/weekly-2026-W48.html",
         "https://jabi.io/weekly-2026-W47.html",
         "https://jabi.io/weekly-2026-W46.html",
@@ -2011,11 +2090,11 @@ def test_guides_ux_features_and_adsense_safety(tmp_path: Path, monkeypatch):
     data_tracks = re.findall(r'class="guide-card"\s+data-track="([^"]+)"', gi_html)
     assert len(data_tracks) == 14, f"Expected 14 guide cards with data-track, found {len(data_tracks)}"
 
-    # 2. Front Page Section V capped at 6 guides + ALL 14 GUIDES link
+    # 2. Front Page #guides capped at 6 unique guides + ALL 14 GUIDES link
     index_html = (docs_dir / "index.html").read_text(encoding="utf-8")
     sec5 = index_html.split('id="guides"', 1)[1].split("</section>", 1)[0]
-    sec5_links = re.findall(r'href="(guide-[^"]+\.html)"', sec5)
-    assert len(sec5_links) == 6, f"Expected 6 curated guides in Section V, found {len(sec5_links)}"
+    sec5_links = set(re.findall(r'href="(guide-[^"]+\.html)"', sec5))
+    assert len(sec5_links) == 6, f"Expected 6 curated guides in #guides, found {len(sec5_links)}"
     assert "ALL 14 GUIDES" in sec5 and 'href="guides.html"' in sec5
 
     # 3. Per-guide UX features: TOC + anchors, Related Guides (<= 4), Prev/Next nav,
@@ -2030,7 +2109,7 @@ def test_guides_ux_features_and_adsense_safety(tmp_path: Path, monkeypatch):
     for g in guides:
         fname = f"{g['slug']}.html"
         html = (docs_dir / fname).read_text(encoding="utf-8")
-        body = html.split("</style>")[-1]
+        body = html.split("<body", 1)[1]
         article = body.split("<article", 1)[1].split("</article>", 1)[0]
 
         # Reading progress bar
@@ -2085,8 +2164,228 @@ def test_guides_ux_features_and_adsense_safety(tmp_path: Path, monkeypatch):
     # Legal/utility pages must have zero ad slots
     for legal_page in ("contact.html", "terms.html", "privacy.html"):
         legal_html = (docs_dir / legal_page).read_text(encoding="utf-8")
-        assert "editorial-ad-slot" not in legal_html.split("</style>")[-1], f"{legal_page} must have 0 ad slots"
+        assert "editorial-ad-slot" not in legal_html.split("<body", 1)[1], f"{legal_page} must have 0 ad slots"
         assert '<ins class="adsbygoogle"' not in legal_html, f"{legal_page} must have 0 adsbygoogle <ins>"
+
+
+def test_hn_ai_relevance_filter_and_collector(monkeypatch):
+    from genai_agent.collectors import community
+    from genai_agent.collectors.community import fetch_hacker_news_ai, is_ai_relevant_title
+
+    # Off-topic Ask HN / Tell HN / general lifestyle titles must be rejected
+    offtopic_titles = [
+        "Ask HN: Who is hiring? (December 2026)",
+        "Ask HN: Who wants to be hired? (December 2026)",
+        "Tell HN: I am burnt out after 10 years in software",
+        "Ask HN: Freelancer? Seeking freelancer? (December 2026)",
+        "Ask HN: Best mortgage rates for first-time buyers",
+        "Senate votes on new regional transit bill",
+        "",
+    ]
+    for title in offtopic_titles:
+        assert not is_ai_relevant_title(title), f"Off-topic title should be rejected: {title!r}"
+
+    # Genuine AI engineering titles must be retained
+    ai_titles = [
+        "Show HN: Local LLM Inference Engine in Rust",
+        "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL",
+        "Ask HN: How are you evaluating coding agents in production?",
+        "vLLM and SGLang FP8 KV-Cache Quantization Benchmarks",
+        "MCP Server Sandboxing and OAuth Scoping Patterns",
+    ]
+    for title in ai_titles:
+        assert is_ai_relevant_title(title), f"AI engineering title should be retained: {title!r}"
+
+    # Verify fetch_hacker_news_ai filters out high-point off-topic HN hits and retains AI hits
+    class _FakeResp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return {
+                "hits": [
+                    {
+                        "title": "Ask HN: Who is hiring? (December 2026)",
+                        "url": "",
+                        "objectID": "900001",
+                        "points": 950,
+                        "num_comments": 420,
+                        "created_at": "2026-12-08T10:00:00Z",
+                    },
+                    {
+                        "title": "Tell HN: Dealing with burnout as a senior engineer",
+                        "url": "",
+                        "objectID": "900002",
+                        "points": 780,
+                        "num_comments": 310,
+                        "created_at": "2026-12-08T11:00:00Z",
+                    },
+                    {
+                        "title": "Show HN: Zero-Copy KV Cache Engine for vLLM",
+                        "url": "https://example.com/kv-cache-engine",
+                        "objectID": "900003",
+                        "points": 410,
+                        "num_comments": 95,
+                        "created_at": "2026-12-08T12:00:00Z",
+                    },
+                ]
+            }
+
+    class _FakeClient:
+        def __init__(self, *a, **kw):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get(self, *a, **kw):
+            return _FakeResp()
+
+    monkeypatch.setattr(community.httpx, "Client", _FakeClient)
+    items = fetch_hacker_news_ai(days=2, limit=5)
+    assert len(items) == 1
+    assert items[0].title == "Show HN: Zero-Copy KV Cache Engine for vLLM"
+    assert items[0].url == "https://example.com/kv-cache-engine"
+
+
+def test_parse_top10_balanced_nested_parens_and_nonblank_summary_fallback():
+    import re
+    from genai_agent.notifiers.markdown_store import _parse_top10_items, _render_top10_ledger_html
+
+    md = (
+        "## Top 10 Ranked Briefing\n\n"
+        "### 1. [Evaluating Prompt Caching in Production](https://simonwillison.net/2026/Dec/8/prompt-caching/)\n"
+        "**Engineering** (Simon Willison (AI)) · 240 pts · *2026-12-08*\n"
+        "- Detailed measurements of prefix cache hit rates across multi-turn agent sessions.\n\n"
+        "### 2. [Minimal Speculative Decoding Kernel](https://example.com/spec-decode)\n"
+        "**Research** (arXiv) · 180 pts · *2026-12-08*\n"
+    )
+    items = _parse_top10_items(md)
+    assert len(items) == 2
+    assert items[0]["source"] == "Simon Willison (AI)"
+    assert items[1]["summary"] == ""
+
+    rendered = _render_top10_ledger_html(items, allow_network=False)
+    assert "Simon Willison (AI)" in rendered
+    summaries = re.findall(r'<p class="briefing-summary">(.*?)</p>', rendered, flags=re.S)
+    assert len(summaries) == 2
+    for s in summaries:
+        assert s.strip(), "briefing-summary must never be blank"
+    assert "Research item from arXiv (example.com)" in summaries[1]
+
+
+def test_published_docs_adsense_remediation_invariants():
+    import json
+    import re
+    import xml.etree.ElementTree as ET
+
+    repo_root = Path(__file__).resolve().parent.parent
+    repo_docs = repo_root / "docs"
+    weekly_dir = repo_root / "digests" / "weekly"
+    if not repo_docs.exists():
+        return
+
+    emoji_re = re.compile(
+        "["
+        "\U0001F300-\U0001F9FF"
+        "\U0001FA00-\U0001FAFF"
+        "\u2600-\u26FF"
+        "\u2700-\u27BF"
+        "\uFE0F"
+        "]"
+    )
+
+    # 1. External CSS exists with core typography rules, and ZERO inline <style> blocks across all docs/*.html
+    css_path = repo_docs / "assets" / "style.css"
+    assert css_path.exists(), "docs/assets/style.css missing"
+    css_text = css_path.read_text(encoding="utf-8")
+    assert "max-width: 66ch;" in css_text
+    assert "font-size: 16px;" in css_text
+
+    html_files = sorted(p for p in repo_docs.glob("*.html") if p.name != "google1d91ff2686f20108.html")
+    assert html_files
+
+    def _is_adsense_allowed(name: str) -> bool:
+        return (
+            name in ("index.html", "guides.html", "weekly.html")
+            or name.startswith("guide-")
+            or re.match(r"^weekly-\d{4}-W\d{2}\.html$", name) is not None
+        )
+
+    adsense_pages: list[str] = []
+    for p in html_files:
+        name = p.name
+        text = p.read_text(encoding="utf-8")
+        assert "<style" not in text, f"{name} must not contain inline <style>"
+        assert '<link rel="stylesheet" href="assets/style.css?v=' in text, f"{name} missing external stylesheet link"
+
+        # Strict AdSense allowlist
+        has_adsense = ("adsbygoogle.js" in text) or ("google-adsense-account" in text)
+        if _is_adsense_allowed(name):
+            assert has_adsense, f"Allowed editorial page {name} missing AdSense head tags"
+            adsense_pages.append(name)
+        else:
+            assert not has_adsense, f"Non-allowlisted page {name} must not carry AdSense tags"
+            assert '<ins class="adsbygoogle"' not in text, f"{name} must not render adsbygoogle <ins>"
+
+        # noindex, follow on all daily and directory pages
+        if re.match(r"^\d{4}-\d{2}-\d{2}\.html$", name) or name in ("podcasts.html", "tech-talks.html"):
+            assert '<meta name="robots" content="noindex, follow">' in text, f"{name} missing noindex, follow"
+
+        # Editorial byline & TechArticle author.name on all guide-*.html and weekly-YYYY-WNN.html
+        if name.startswith("guide-") or re.match(r"^weekly-\d{4}-W\d{2}\.html$", name):
+            assert "By The GenAI Briefing Editorial Team" in text, f"{name} missing editorial byline"
+            ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, flags=re.S)
+            tech_nodes = []
+            for raw_ld in ld_blocks:
+                parsed = json.loads(raw_ld)
+                for node in parsed.get("@graph", [parsed]):
+                    if isinstance(node, dict) and node.get("@type") == "TechArticle":
+                        tech_nodes.append(node)
+            assert tech_nodes, f"{name} missing TechArticle JSON-LD"
+            assert any(
+                isinstance(n.get("author"), dict) and n["author"].get("name") == "The GenAI Briefing Editorial Team"
+                for n in tech_nodes
+            ), f"{name} TechArticle author.name mismatch"
+
+        # Zero blank briefing-summary paragraphs anywhere
+        for m in re.finditer(r'<p class="briefing-summary">(.*?)</p>', text, flags=re.S):
+            assert m.group(1).strip(), f"{name} contains blank .briefing-summary"
+
+    assert len(adsense_pages) == 21, f"Expected 21 AdSense-allowlisted pages, found {len(adsense_pages)}"
+
+    # 2. Homepage external link budget (< 35) and zero external links in #archive
+    index_text = (repo_docs / "index.html").read_text(encoding="utf-8")
+    index_body = index_text.split("<body", 1)[1]
+    body_ext = [u for u in re.findall(r'href="(https?://[^"]+)"', index_body) if not u.startswith("https://jabi.io")]
+    assert len(body_ext) < 35, f"index.html body has {len(body_ext)} external links (>= 35)"
+    archive_sec = index_text.split('id="archive"', 1)[1].split("</section>", 1)[0]
+    assert not re.findall(r'href="https?://', archive_sec), "index.html #archive must have zero external links"
+
+    # 3. Strict docs/sitemap.xml allowlist (23 URLs, zero daily/directory/legal URLs)
+    sitemap_root = ET.fromstring((repo_docs / "sitemap.xml").read_text(encoding="utf-8"))
+    locs = [el.text for el in sitemap_root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    assert len(locs) == 23, f"Expected 23 URLs in docs/sitemap.xml, found {len(locs)}"
+    assert len(locs) == len(set(locs)), "docs/sitemap.xml has duplicate URLs"
+    for loc in locs:
+        assert not re.search(r"/\d{4}-\d{2}-\d{2}\.html$", loc), f"Daily URL leaked into sitemap.xml: {loc}"
+        for forbidden in ("/podcasts.html", "/tech-talks.html", "/contact.html", "/terms.html", "/privacy.html"):
+            assert not loc.endswith(forbidden), f"Forbidden URL leaked into sitemap.xml: {loc}"
+
+    # 4. Weekly essays (2026-W46..2026-W49): present, 500-800 words each, zero emojis, zero "Ranked #" in HTML
+    for week_id in ("2026-W46", "2026-W47", "2026-W48", "2026-W49"):
+        essay_path = weekly_dir / f"{week_id}.md"
+        assert essay_path.exists(), f"Missing weekly essay {essay_path}"
+        essay_text = essay_path.read_text(encoding="utf-8")
+        wc = len(essay_text.split())
+        assert 500 <= wc <= 800, f"{essay_path.name} word count {wc} outside [500, 800]"
+        assert not emoji_re.search(essay_text), f"Emoji found in {essay_path.name}"
+
+        weekly_html = (repo_docs / f"weekly-{week_id}.html").read_text(encoding="utf-8")
+        assert "Ranked #" not in weekly_html, f"weekly-{week_id}.html contains 'Ranked #' filler"
 
 
 

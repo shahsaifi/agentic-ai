@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Set, Tuple
 from urllib.parse import urlparse
 
+from genai_agent.collectors.community import is_ai_relevant_title
 from genai_agent.guides import EVERGREEN_GUIDES
 
 logger = logging.getLogger(__name__)
@@ -519,6 +520,7 @@ def analyze_week(
         multi_day_bonus = 1.5 * (days_featured - 1)
         impact_score = round(math.log1p(rec["peak_points"]) * sw + cross_source_bonus + multi_day_bonus, 2)
 
+        cleaned_summary = _EMOJI_STRIP_RE.sub("", (rec["_classify_summary"] or "")).strip()
         final_items.append(
             {
                 "title": rec["title"],
@@ -533,6 +535,7 @@ def analyze_week(
                 "source_label": " + ".join(sources_list) if sources_list else (rec["domain"] or "Primary Source"),
                 "category": primary_cat,
                 "cluster": cluster,
+                "summary": cleaned_summary,
                 "impact_score": impact_score,
             }
         )
@@ -580,10 +583,12 @@ def analyze_week(
     for row in cluster_stats:
         row.pop("_order", None)
 
-    # Rank Top 5 Pivotal Developments by Weekly Impact Score
+    # Rank Top 5 Pivotal Developments: prefer AI-relevant items with non-empty summaries, then by Weekly Impact Score
     ranked_items = sorted(
         final_items,
         key=lambda it: (
+            not is_ai_relevant_title(it["title"], it["url"]),
+            not bool(it.get("summary")),
             -it["impact_score"],
             -it["peak_points"],
             -it["days_featured"],

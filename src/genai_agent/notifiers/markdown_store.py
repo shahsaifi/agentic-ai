@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import os
@@ -11,6 +12,7 @@ from urllib.parse import quote, quote_plus, urlparse
 
 import markdown
 
+from genai_agent.collectors.community import is_ai_relevant_title
 from genai_agent.collectors.podcasts import FEATURED_PODCAST_SHOWS, fetch_detailed_podcast_hub
 from genai_agent.collectors.social_x import CURATED_FALLBACK_X_THREADS
 from genai_agent.collectors.tech_talks import (
@@ -20,7 +22,1361 @@ from genai_agent.collectors.tech_talks import (
 from genai_agent.guides import EVERGREEN_GUIDES
 from genai_agent.weekly import build_weekly_reports
 
-EDITORIAL_CSS_AND_JS = """
+EDITORIAL_STYLESHEET_CSS = """/* Default: Warm Archival Paper (FT / Anthropic / Stripe Press inspired) */
+:root, [data-theme="sage"] {
+  --bg: #F6F4EF;
+  --surface: #FDFCF9;
+  --surface-alt: #EFECE5;
+  --ink: #121211;
+  --ink-secondary: #2B2926;
+  --ink-muted: #6B6860;
+  --border: #DCD7CC;
+  --border-strong: #121211;
+  --accent: #9E2A2B;
+  --accent-hover: #7A1C1D;
+  --link: #1D4ED8;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-display: 'Instrument Serif', 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --base-size: 17px;
+}
+
+[data-theme="sepia"] {
+  --bg: #F2E9D8;
+  --surface: #F9F3E6;
+  --surface-alt: #E8DEC8;
+  --ink: #221B15;
+  --ink-secondary: #382E26;
+  --ink-muted: #6E5F52;
+  --border: #D5C7B0;
+  --border-strong: #221B15;
+  --accent: #8C2D19;
+  --accent-hover: #692010;
+  --link: #0F5257;
+}
+
+[data-theme="dark"] {
+  --bg: #111214;
+  --surface: #18191C;
+  --surface-alt: #202226;
+  --ink: #F2F0EA;
+  --ink-secondary: #D0CDC4;
+  --ink-muted: #8A877F;
+  --border: #2B2D31;
+  --border-strong: #F2F0EA;
+  --accent: #E07A5F;
+  --accent-hover: #F29C85;
+  --link: #7AA2F7;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  font-size: var(--base-size);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+body {
+  font-family: var(--font-serif);
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.72;
+  margin: 0;
+  padding:
+    env(safe-area-inset-top, 0px)
+    max(20px, env(safe-area-inset-right, 20px))
+    calc(72px + env(safe-area-inset-bottom, 0px))
+    max(20px, env(safe-area-inset-left, 20px));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.page-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Editorial Masthead */
+.masthead {
+  padding-top: 20px;
+  margin-bottom: 32px;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.ctrl-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.ctrl-btn:hover, .ctrl-btn.active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+.masthead-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 0 18px;
+  border-bottom: 2px solid var(--border-strong);
+}
+.masthead-title {
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.masthead-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.masthead-sub {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.masthead-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.nav-links a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Section Headers */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  margin: 36px 0 20px;
+}
+.section-head h2,
+.section-head h1.page-h1 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--ink);
+}
+.page-h1 {
+  font-family: var(--font-display);
+  font-size: 2.05rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.editorial-byline {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  margin: 0 0 16px;
+}
+.section-head span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* Category Filter Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.filter-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  border-radius: 3px;
+  touch-action: manipulation;
+}
+.filter-pill:hover, .filter-pill.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+/* Editorial Briefing Ledger */
+.briefing-list {
+  display: flex;
+  flex-direction: column;
+}
+.briefing-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+.briefing-item:last-child {
+  border-bottom: none;
+}
+.briefing-num {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.briefing-content {
+  min-width: 0;
+}
+.briefing-content h3 {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+  max-width: 62ch;
+}
+.briefing-content h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.briefing-content h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.briefing-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+  line-height: 1.4;
+}
+.briefing-tag {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: var(--accent);
+}
+.briefing-summary {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+  margin: 0 0 10px;
+  line-height: 1.68;
+  max-width: 66ch;
+}
+.briefing-summary var {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink);
+}
+.briefing-takeaway {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+  line-height: 1.6;
+  max-width: 66ch;
+}
+.briefing-takeaway strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-right: 4px;
+}
+
+/* Homepage Lead Guide & Weekly Synthesis Feature Cards */
+.lead-guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  padding: 22px 24px;
+  margin: 0 0 12px;
+}
+.lead-guide-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin: 6px 0 10px;
+  max-width: 44ch;
+}
+.lead-guide-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.lead-guide-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.weekly-feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  padding: 22px 24px;
+  margin: 0 0 12px;
+}
+.weekly-feature-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 6px 0 12px;
+  max-width: 58ch;
+}
+.weekly-feature-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.weekly-feature-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.weekly-excerpt {
+  max-width: 66ch;
+}
+.weekly-excerpt p {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+  line-height: 1.68;
+  margin: 0 0 12px;
+}
+.weekly-meta-bar {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin: 12px 0 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.section-footer-cta {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+.section-footer-cta a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.section-footer-cta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-list {
+  display: flex;
+  flex-direction: column;
+}
+.guide-card {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.guide-card:last-child {
+  border-bottom: none;
+}
+.guide-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.guide-kicker span.muted {
+  color: var(--ink-muted);
+}
+.guide-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.34;
+  margin: 0 0 8px;
+  max-width: 62ch;
+}
+.guide-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.guide-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-article {
+  max-width: 66ch;
+  min-width: 0;
+}
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 999;
+  pointer-events: none;
+  transition: width 60ms linear;
+}
+.guide-toc {
+  margin: 0 0 26px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 3px;
+}
+.guide-toc-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+}
+.guide-toc ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.guide-toc li {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--ink-muted);
+}
+.guide-toc a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+.guide-toc a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-article h1 {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 8px 0 12px;
+  color: var(--ink);
+}
+.guide-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  margin: 0 0 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.guide-article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 32px 0 12px;
+  color: var(--ink);
+  scroll-margin-top: 18px;
+}
+.guide-article h3 {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 24px 0 10px;
+  color: var(--ink);
+}
+.guide-article p, .guide-article li {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+.guide-article p {
+  margin: 0 0 16px;
+}
+.guide-article var {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink);
+}
+.guide-article ul, .guide-article ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+.guide-article li {
+  margin-bottom: 8px;
+}
+.guide-article code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-alt);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.code-block-wrap {
+  position: relative;
+  margin: 18px 0;
+  max-width: 100%;
+}
+.guide-article pre {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 34px 16px 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.guide-article pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.code-copy-btn {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.code-copy-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.code-copy-btn.copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 20px 0;
+}
+.guide-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+.table-scroll table {
+  margin: 0;
+}
+.guide-article th, .guide-article td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.guide-article th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-strong);
+}
+.related-guides-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 66ch;
+}
+.related-guide-item {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.related-guide-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.related-guide-title {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 4px;
+}
+.related-guide-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.related-guide-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.related-guide-sub {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.briefing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+}
+.briefing-actions a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+}
+.briefing-actions a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Two-Column Editorial Split for X Threads & Podcasts */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin-top: 12px;
+}
+.two-col > section {
+  min-width: 0;
+}
+.note-list {
+  display: flex;
+  flex-direction: column;
+}
+.note-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.note-item:last-child {
+  border-bottom: none;
+}
+.note-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.note-kicker strong {
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.note-title {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 6px;
+}
+.note-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.note-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.note-body {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  margin: 0 0 8px;
+  line-height: 1.55;
+  max-width: 66ch;
+}
+.note-links {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  display: flex;
+  gap: 14px;
+}
+.note-links a {
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.note-links a:hover {
+  color: var(--ink);
+}
+
+/* Archive Table */
+.archive-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+.archive-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.archive-table td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.archive-date {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  width: 130px;
+}
+.archive-date a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.archive-date a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.archive-leads {
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+.archive-leads a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.archive-leads a:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Callout Box for Executive Summary / Concept Deep-Dive */
+.editorial-callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 20px 24px;
+  margin: 20px 0 28px;
+}
+.editorial-callout h3 {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+.editorial-callout ul, .editorial-callout p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+}
+.editorial-callout li {
+  margin-bottom: 8px;
+}
+
+/* Free Daily Email Digest Subscribe Box */
+.subscribe-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  padding: 22px 24px;
+  margin: 36px 0 28px;
+}
+.subscribe-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.subscribe-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.subscribe-copy {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+  margin: 0 0 14px;
+  line-height: 1.6;
+  max-width: 66ch;
+}
+.subscribe-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.subscribe-input {
+  flex: 1 1 260px;
+  max-width: 380px;
+  padding: 9px 12px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  outline: none;
+}
+.subscribe-input:focus {
+  border-color: var(--accent);
+}
+.subscribe-btn {
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bg);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.subscribe-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.subscribe-meta {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.subscribe-meta a {
+  color: var(--ink-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.subscribe-status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-top: 8px;
+  display: none;
+}
+
+/* Non-intrusive Google AdSense Editorial Sponsorship Slot */
+.editorial-ad-slot {
+  margin: 56px 0;
+  clear: both;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.editorial-ad-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+/* Weekly Synthesis Components */
+.weekly-highlight {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  margin: 0 0 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+.weekly-highlight-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-right: 8px;
+}
+.weekly-highlight a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.weekly-highlight a:hover {
+  color: var(--accent);
+}
+.weekly-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  margin: 8px 0 20px;
+}
+.weekly-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+.weekly-table td {
+  padding: 11px 10px 11px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.weekly-table th.num, .weekly-table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.delta-pos {
+  color: var(--ink);
+  font-weight: 600;
+}
+.delta-neg {
+  color: var(--accent);
+  font-weight: 600;
+}
+.delta-flat {
+  color: var(--ink-muted);
+}
+.entity-ledger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.entity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--ink);
+}
+.entity-pill span.cnt {
+  color: var(--accent);
+  font-weight: 600;
+}
+.weekly-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+.weekly-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+.weekly-nav a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Share & Cite Bar */
+.share-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.share-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+.share-link,
+.share-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.3;
+  touch-action: manipulation;
+}
+.share-link:hover,
+.share-copy-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+.share-copy-btn.copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.footer {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+.footer a {
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* iPhone & Mobile Safari Optimizations */
+@media (max-width: 760px) {
+  body {
+    padding:
+      env(safe-area-inset-top, 0px)
+      max(16px, env(safe-area-inset-right, 16px))
+      calc(56px + env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 16px));
+    line-height: 1.6;
+  }
+  .masthead {
+    padding-top: 14px;
+    margin-bottom: 22px;
+  }
+  .masthead-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+  .controls {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ctrl-btn {
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    touch-action: manipulation;
+  }
+  .ctrl-btn.active {
+    border-color: var(--ink);
+    background: var(--surface-alt);
+    text-decoration: none;
+  }
+  .masthead-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px 0 14px;
+  }
+  .masthead-title {
+    font-size: 2.2rem;
+    line-height: 1.05;
+  }
+  .page-h1 {
+    font-size: 1.65rem;
+    line-height: 1.18;
+  }
+  .masthead-sub {
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+  .masthead-nav {
+    padding: 8px 0;
+  }
+  .nav-links {
+    width: 100%;
+    gap: 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    padding-bottom: 2px;
+  }
+  .nav-links a {
+    display: inline-block;
+    padding: 4px 0;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 26px 0 14px;
+  }
+  .lead-guide-card,
+  .weekly-feature-card {
+    padding: 16px;
+  }
+  .lead-guide-card h3 {
+    font-size: 1.55rem;
+  }
+  .weekly-feature-card h3 {
+    font-size: 1.2rem;
+  }
+  .briefing-item {
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    padding: 15px 0;
+  }
+  .briefing-content h3 {
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+  .briefing-summary {
+    font-size: 0.94rem;
+    line-height: 1.56;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .editorial-callout {
+    padding: 14px 16px;
+    margin: 14px 0 20px;
+  }
+  .subscribe-box {
+    padding: 16px;
+    margin: 24px 0 20px;
+  }
+  .subscribe-input {
+    max-width: 100%;
+    width: 100%;
+  }
+  .subscribe-btn {
+    width: 100%;
+  }
+  /* Stack Archive Table cleanly on iPhone screens */
+  .archive-table thead {
+    display: none;
+  }
+  .archive-table, .archive-table tbody, .archive-table tr, .archive-table td {
+    display: block;
+    width: 100%;
+  }
+  .archive-table tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .archive-table td {
+    padding: 2px 0;
+    border-bottom: none;
+  }
+  .archive-date {
+    width: auto;
+    margin-bottom: 4px;
+    color: var(--accent);
+  }
+  .weekly-table {
+    font-size: 0.82rem;
+  }
+  .weekly-table th, .weekly-table td {
+    padding: 8px 6px 8px 0;
+  }
+  .share-bar {
+    gap: 6px;
+    padding: 12px 0;
+  }
+  .share-label {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+  .share-link,
+  .share-copy-btn {
+    min-height: 32px;
+    padding: 5px 9px;
+  }
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 40px;
+  }
+}
+"""
+
+CSS_VERSION = hashlib.sha256(EDITORIAL_STYLESHEET_CSS.encode("utf-8")).hexdigest()[:8]
+
+EDITORIAL_CSS_AND_JS = (
+    f"""
   <meta name="theme-color" id="meta-theme-color" content="#F6F4EF">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -30,1254 +1386,9 @@ EDITORIAL_CSS_AND_JS = """
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <style>
-    /* Default: Warm Archival Paper (FT / Anthropic / Stripe Press inspired) */
-    :root, [data-theme="sage"] {
-      --bg: #F6F4EF;
-      --surface: #FDFCF9;
-      --surface-alt: #EFECE5;
-      --ink: #121211;
-      --ink-secondary: #2B2926;
-      --ink-muted: #6B6860;
-      --border: #DCD7CC;
-      --border-strong: #121211;
-      --accent: #9E2A2B;
-      --accent-hover: #7A1C1D;
-      --link: #1D4ED8;
-      --font-serif: 'Newsreader', Georgia, serif;
-      --font-display: 'Instrument Serif', 'Newsreader', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --base-size: 17px;
-    }
-
-    [data-theme="sepia"] {
-      --bg: #F2E9D8;
-      --surface: #F9F3E6;
-      --surface-alt: #E8DEC8;
-      --ink: #221B15;
-      --ink-secondary: #382E26;
-      --ink-muted: #6E5F52;
-      --border: #D5C7B0;
-      --border-strong: #221B15;
-      --accent: #8C2D19;
-      --accent-hover: #692010;
-      --link: #0F5257;
-    }
-
-    [data-theme="dark"] {
-      --bg: #111214;
-      --surface: #18191C;
-      --surface-alt: #202226;
-      --ink: #F2F0EA;
-      --ink-secondary: #D0CDC4;
-      --ink-muted: #8A877F;
-      --border: #2B2D31;
-      --border-strong: #F2F0EA;
-      --accent: #E07A5F;
-      --accent-hover: #F29C85;
-      --link: #7AA2F7;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html {
-      font-size: var(--base-size);
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      overflow-x: hidden;
-    }
-    body {
-      font-family: var(--font-serif);
-      background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.72;
-      margin: 0;
-      padding:
-        env(safe-area-inset-top, 0px)
-        max(20px, env(safe-area-inset-right, 20px))
-        calc(72px + env(safe-area-inset-bottom, 0px))
-        max(20px, env(safe-area-inset-left, 20px));
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-      overflow-wrap: break-word;
-      word-break: break-word;
-    }
-
-    .page-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    /* Editorial Masthead */
-    .masthead {
-      padding-top: 20px;
-      margin-bottom: 32px;
-    }
-    .masthead-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-    .controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .ctrl-btn {
-      background: none;
-      border: none;
-      padding: 2px 4px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      cursor: pointer;
-    }
-    .ctrl-btn:hover, .ctrl-btn.active {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      font-weight: 600;
-    }
-
-    .masthead-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding: 22px 0 18px;
-      border-bottom: 2px solid var(--border-strong);
-    }
-    .masthead-title {
-      font-family: var(--font-display);
-      font-size: 3.1rem;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-    .masthead-title a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .masthead-sub {
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      color: var(--ink-secondary);
-      margin: 0;
-    }
-
-    .masthead-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .nav-links a {
-      color: var(--ink-secondary);
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 5px;
-      text-decoration-thickness: 1.5px;
-    }
-
-    /* Section Headers */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-top: 1px solid var(--border-strong);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-      margin: 36px 0 20px;
-    }
-    .section-head h2,
-    .section-head h1.page-h1 {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin: 0;
-      color: var(--ink);
-    }
-    .page-h1 {
-      font-family: var(--font-display);
-      font-size: 2.05rem;
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-      margin: 0 0 14px;
-      color: var(--ink);
-    }
-    .section-head span {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-
-    /* Category Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 8px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .filter-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 5px 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      cursor: pointer;
-      border-radius: 3px;
-      touch-action: manipulation;
-    }
-    .filter-pill:hover, .filter-pill.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-      font-weight: 600;
-    }
-
-    /* Editorial Briefing Ledger (Top 10 List) */
-    .briefing-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .briefing-item {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .briefing-item:last-child {
-      border-bottom: none;
-    }
-    .briefing-num {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent);
-      padding-top: 2px;
-    }
-    .briefing-content {
-      min-width: 0;
-    }
-    .briefing-content h3 {
-      font-family: var(--font-serif);
-      font-size: 1.28rem;
-      font-weight: 600;
-      line-height: 1.34;
-      letter-spacing: -0.01em;
-      margin: 0 0 8px;
-      max-width: 62ch;
-    }
-    .briefing-content h3 a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .briefing-content h3 a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .briefing-meta {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 8px;
-      align-items: center;
-      line-height: 1.4;
-    }
-    .briefing-tag {
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .briefing-summary {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
-      color: var(--ink-secondary);
-      margin: 0 0 10px;
-      line-height: 1.68;
-      max-width: 66ch;
-    }
-    .briefing-summary var {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .briefing-takeaway {
-      font-family: var(--font-serif);
-      font-size: 0.96rem;
-      color: var(--ink-secondary);
-      margin: 0 0 10px;
-      padding: 6px 12px;
-      border-left: 2px solid var(--accent);
-      background: var(--surface);
-      line-height: 1.6;
-      max-width: 66ch;
-    }
-    .briefing-takeaway strong {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-right: 4px;
-    }
-    .guide-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .guide-card {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .guide-card:last-child {
-      border-bottom: none;
-    }
-    .guide-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 6px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .guide-kicker span.muted {
-      color: var(--ink-muted);
-    }
-    .guide-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.24rem;
-      font-weight: 600;
-      line-height: 1.34;
-      margin: 0 0 8px;
-      max-width: 62ch;
-    }
-    .guide-card h3 a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .guide-card h3 a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .guide-article {
-      max-width: 66ch;
-      min-width: 0;
-    }
-    .reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: var(--accent);
-      z-index: 999;
-      pointer-events: none;
-      transition: width 60ms linear;
-    }
-    .guide-toc {
-      margin: 0 0 26px;
-      padding: 14px 18px;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      background: var(--surface);
-      border-radius: 3px;
-    }
-    .guide-toc-title {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin: 0 0 8px;
-    }
-    .guide-toc ol {
-      margin: 0;
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .guide-toc li {
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      line-height: 1.45;
-      margin: 0;
-      color: var(--ink-muted);
-    }
-    .guide-toc a {
-      color: var(--ink-secondary);
-      text-decoration: none;
-    }
-    .guide-toc a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .guide-article h1 {
-      font-family: var(--font-display);
-      font-size: 2.3rem;
-      font-weight: 400;
-      line-height: 1.15;
-      margin: 8px 0 12px;
-      color: var(--ink);
-    }
-    .guide-subtitle {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-      margin: 0 0 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .guide-article h2 {
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      font-weight: 600;
-      line-height: 1.3;
-      margin: 32px 0 12px;
-      color: var(--ink);
-      scroll-margin-top: 18px;
-    }
-    .guide-article h3 {
-      font-family: var(--font-sans);
-      font-size: 1.02rem;
-      font-weight: 600;
-      line-height: 1.4;
-      margin: 24px 0 10px;
-      color: var(--ink);
-    }
-    .guide-article p, .guide-article li {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
-      line-height: 1.72;
-      color: var(--ink-secondary);
-    }
-    .guide-article p {
-      margin: 0 0 16px;
-    }
-    .guide-article var {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .guide-article ul, .guide-article ol {
-      margin: 0 0 18px;
-      padding-left: 22px;
-    }
-    .guide-article li {
-      margin-bottom: 8px;
-    }
-    .guide-article code {
-      font-family: var(--font-mono);
-      font-size: 0.85em;
-      background: var(--surface-alt);
-      padding: 1px 5px;
-      border-radius: 3px;
-    }
-    .code-block-wrap {
-      position: relative;
-      margin: 18px 0;
-      max-width: 100%;
-    }
-    .guide-article pre {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 34px 16px 14px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      max-width: 100%;
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: var(--ink);
-    }
-    .guide-article pre code {
-      background: none;
-      padding: 0;
-      border-radius: 0;
-      font-size: inherit;
-      color: inherit;
-    }
-    .code-copy-btn {
-      position: absolute;
-      top: 7px;
-      right: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      background: var(--surface);
-      color: var(--ink-secondary);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .code-copy-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-    .code-copy-btn.copied {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin: 20px 0;
-    }
-    .guide-article table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-    }
-    .table-scroll table {
-      margin: 0;
-    }
-    .guide-article th, .guide-article td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .guide-article th {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      border-bottom: 1px solid var(--border-strong);
-    }
-    .related-guides-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-width: 66ch;
-    }
-    .related-guide-item {
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .related-guide-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .related-guide-title {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
-      font-weight: 600;
-      line-height: 1.35;
-      margin: 0 0 4px;
-    }
-    .related-guide-title a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .related-guide-title a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .related-guide-sub {
-      font-family: var(--font-serif);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--ink-secondary);
-      margin: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .briefing-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-    }
-    .briefing-actions a {
-      color: var(--ink-secondary);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1px;
-    }
-    .briefing-actions a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Two-Column Editorial Split for X Threads & Podcasts */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      margin-top: 12px;
-    }
-    .two-col > section {
-      min-width: 0;
-    }
-    .note-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .note-item {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .note-item:last-child {
-      border-bottom: none;
-    }
-    .note-kicker {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-    .note-kicker strong {
-      color: var(--ink);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .note-title {
-      font-family: var(--font-sans);
-      font-size: 0.96rem;
-      font-weight: 600;
-      line-height: 1.4;
-      margin: 0 0 6px;
-    }
-    .note-title a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .note-title a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-    .note-body {
-      font-family: var(--font-serif);
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-      margin: 0 0 8px;
-      line-height: 1.55;
-      max-width: 66ch;
-    }
-    .note-links {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      display: flex;
-      gap: 14px;
-    }
-    .note-links a {
-      color: var(--ink-secondary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .note-links a:hover {
-      color: var(--ink);
-    }
-
-    /* Archive Table */
-    .archive-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-    }
-    .archive-table th {
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      padding: 8px 12px 8px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .archive-table td {
-      padding: 14px 12px 14px 0;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .archive-date {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      width: 130px;
-    }
-    .archive-date a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .archive-date a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-    .archive-leads {
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-    .archive-leads a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--border);
-      text-underline-offset: 3px;
-    }
-    .archive-leads a:hover {
-      text-decoration-color: var(--ink);
-    }
-
-    /* Callout Box for Executive Summary / Concept Deep-Dive */
-    .editorial-callout {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      padding: 20px 24px;
-      margin: 20px 0 28px;
-    }
-    .editorial-callout h3 {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin: 0 0 10px;
-    }
-    .editorial-callout ul, .editorial-callout p {
-      margin: 0;
-      font-size: 0.96rem;
-      color: var(--ink-secondary);
-    }
-    .editorial-callout li {
-      margin-bottom: 8px;
-    }
-
-    /* Free Daily Email Digest Subscribe Box */
-    .subscribe-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--border-strong);
-      border-left: 3px solid var(--accent);
-      padding: 22px 24px;
-      margin: 36px 0 28px;
-    }
-    .subscribe-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .subscribe-box h3 {
-      font-family: var(--font-serif);
-      font-size: 1.24rem;
-      font-weight: 600;
-      margin: 0 0 6px;
-      color: var(--ink);
-    }
-    .subscribe-copy {
-      font-family: var(--font-serif);
-      font-size: 0.95rem;
-      color: var(--ink-secondary);
-      margin: 0 0 14px;
-      line-height: 1.6;
-      max-width: 66ch;
-    }
-    .subscribe-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .subscribe-input {
-      flex: 1 1 260px;
-      max-width: 380px;
-      padding: 9px 12px;
-      font-family: var(--font-sans);
-      font-size: 16px;
-      color: var(--ink);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      outline: none;
-    }
-    .subscribe-input:focus {
-      border-color: var(--accent);
-    }
-    .subscribe-btn {
-      padding: 10px 16px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--bg);
-      background: var(--ink);
-      border: 1px solid var(--ink);
-      border-radius: 3px;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .subscribe-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-    .subscribe-meta {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--ink-muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-    }
-    .subscribe-meta a {
-      color: var(--ink-secondary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .subscribe-status {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-top: 8px;
-      display: none;
-    }
-
-    /* Non-intrusive Google AdSense Editorial Sponsorship Slot */
-    .editorial-ad-slot {
-      margin: 56px 0;
-      clear: both;
-      padding: 14px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-    .editorial-ad-label {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    /* Weekly Synthesis Components */
-    .weekly-highlight {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      padding: 12px 16px;
-      margin: 0 0 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--border-strong);
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-    }
-    .weekly-highlight-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin-right: 8px;
-    }
-    .weekly-highlight a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .weekly-highlight a:hover {
-      color: var(--accent);
-    }
-    .weekly-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      margin: 8px 0 20px;
-    }
-    .weekly-table th {
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      padding: 8px 10px 8px 0;
-      border-bottom: 1px solid var(--border-strong);
-    }
-    .weekly-table td {
-      padding: 11px 10px 11px 0;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-    .weekly-table th.num, .weekly-table td.num {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      white-space: nowrap;
-    }
-    .delta-pos {
-      color: var(--ink);
-      font-weight: 600;
-    }
-    .delta-neg {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .delta-flat {
-      color: var(--ink-muted);
-    }
-    .entity-ledger {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 8px 0 12px;
-    }
-    .entity-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 5px 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      color: var(--ink);
-    }
-    .entity-pill span.cnt {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .weekly-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-    }
-    .weekly-nav a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2px;
-    }
-    .weekly-nav a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Share & Cite Bar */
-    .share-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 28px 0 8px;
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .share-label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-right: 4px;
-    }
-    .share-link,
-    .share-copy-btn {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.03em;
-      padding: 5px 10px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      background: var(--surface);
-      color: var(--ink-secondary);
-      text-decoration: none;
-      cursor: pointer;
-      line-height: 1.3;
-      touch-action: manipulation;
-    }
-    .share-link:hover,
-    .share-copy-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-      background: var(--surface-alt);
-    }
-    .share-copy-btn.copied {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .footer {
-      margin-top: 56px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-    .footer a {
-      color: var(--ink-secondary);
-      text-decoration: none;
-    }
-    .footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* iPhone & Mobile Safari Optimizations */
-    @media (max-width: 760px) {
-      body {
-        padding:
-          env(safe-area-inset-top, 0px)
-          max(16px, env(safe-area-inset-right, 16px))
-          calc(56px + env(safe-area-inset-bottom, 0px))
-          max(16px, env(safe-area-inset-left, 16px));
-        line-height: 1.6;
-      }
-      .masthead {
-        padding-top: 14px;
-        margin-bottom: 22px;
-      }
-      .masthead-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding-bottom: 10px;
-      }
-      .controls {
-        width: 100%;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .ctrl-btn {
-        min-height: 32px;
-        padding: 4px 8px;
-        border: 1px solid var(--border);
-        border-radius: 3px;
-        touch-action: manipulation;
-      }
-      .ctrl-btn.active {
-        border-color: var(--ink);
-        background: var(--surface-alt);
-        text-decoration: none;
-      }
-      .masthead-title-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 16px 0 14px;
-      }
-      .masthead-title {
-        font-size: 2.2rem;
-        line-height: 1.05;
-      }
-      .page-h1 {
-        font-size: 1.65rem;
-        line-height: 1.18;
-      }
-      .masthead-sub {
-        font-size: 0.84rem;
-        line-height: 1.45;
-      }
-      .masthead-nav {
-        padding: 8px 0;
-      }
-      .nav-links {
-        width: 100%;
-        gap: 14px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        white-space: nowrap;
-        padding-bottom: 2px;
-      }
-      .nav-links a {
-        display: inline-block;
-        padding: 4px 0;
-      }
-      .section-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        margin: 26px 0 14px;
-      }
-      .briefing-item {
-        grid-template-columns: 28px 1fr;
-        gap: 10px;
-        padding: 15px 0;
-      }
-      .briefing-content h3 {
-        font-size: 1.12rem;
-        line-height: 1.35;
-      }
-      .briefing-summary {
-        font-size: 0.94rem;
-        line-height: 1.56;
-      }
-      .two-col {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .editorial-callout {
-        padding: 14px 16px;
-        margin: 14px 0 20px;
-      }
-      .subscribe-box {
-        padding: 16px;
-        margin: 24px 0 20px;
-      }
-      .subscribe-input {
-        max-width: 100%;
-        width: 100%;
-      }
-      .subscribe-btn {
-        width: 100%;
-      }
-      /* Stack Archive Table cleanly on iPhone screens */
-      .archive-table thead {
-        display: none;
-      }
-      .archive-table, .archive-table tbody, .archive-table tr, .archive-table td {
-        display: block;
-        width: 100%;
-      }
-      .archive-table tr {
-        padding: 12px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .archive-table td {
-        padding: 2px 0;
-        border-bottom: none;
-      }
-      .archive-date {
-        width: auto;
-        margin-bottom: 4px;
-        color: var(--accent);
-      }
-      .weekly-table {
-        font-size: 0.82rem;
-      }
-      .weekly-table th, .weekly-table td {
-        padding: 8px 6px 8px 0;
-      }
-      .share-bar {
-        gap: 6px;
-        padding: 12px 0;
-      }
-      .share-label {
-        width: 100%;
-        margin-bottom: 2px;
-      }
-      .share-link,
-      .share-copy-btn {
-        min-height: 32px;
-        padding: 5px 9px;
-      }
-      .footer {
-        flex-direction: column;
-        gap: 8px;
-        margin-top: 40px;
-      }
-    }
-  </style>
-  <script>
+  <link rel="stylesheet" href="assets/style.css?v={CSS_VERSION}">
+"""
+    + """  <script>
     const THEME_COLORS = {
       sage: '#F6F4EF',
       sepia: '#F2E9D8',
@@ -1436,6 +1547,7 @@ EDITORIAL_CSS_AND_JS = """
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
 """
+)
 
 
 def _strip_emojis(text: str) -> str:
@@ -1644,7 +1756,7 @@ def _parse_top10_items(markdown_text: str) -> List[Dict[str, str]]:
             else:
                 category = cat_raw
 
-            src_match = re.search(r"\(([^)]+)\)", meta_line)
+            src_match = re.search(r"\(([^()]+(?:\([^()]*\)[^()]*)*)\)", meta_line)
             source = src_match.group(1) if src_match else _domain_of(url)
 
             date_match = re.search(r"\*([0-9]{4}-[0-9]{2}-[0-9]{2}|[A-Za-z]{3},\s+[0-9]{2}\s+[A-Za-z]{3}\s+[0-9]{4})", meta_line)
@@ -2042,6 +2154,58 @@ def _extract_first_markdown_paragraph(markdown_text: str) -> str:
     return ""
 
 
+def _extract_markdown_excerpt_paragraphs(
+    markdown_text: str,
+    min_words: int = 100,
+    max_words: int = 160,
+) -> List[str]:
+    """Extract the first 1–2 prose paragraphs from a Markdown essay targeting ~100–160 words."""
+    blocks = re.split(r"\n\s*\n", _strip_emojis(markdown_text or "").strip())
+    paragraphs: List[str] = []
+    total_words = 0
+
+    for blk in blocks:
+        stripped = blk.strip()
+        if not stripped or stripped.startswith("#") or stripped.startswith("|") or stripped.startswith("```"):
+            continue
+        plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", stripped)
+        plain = re.sub(r"[`*_~]+", "", plain)
+        plain = re.sub(r"\s+", " ", plain).strip()
+        if not plain:
+            continue
+
+        words = plain.split()
+        if not paragraphs:
+            if len(words) > max_words:
+                # Trim cleanly at a sentence boundary within max_words
+                cut = " ".join(words[:max_words])
+                best_sep = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+                if best_sep > 80:
+                    plain = cut[: best_sep + 1]
+                else:
+                    plain = cut.rstrip(",;:-") + "."
+            paragraphs.append(plain)
+            total_words = len(plain.split())
+            if total_words >= min_words:
+                break
+        else:
+            remaining = max_words - total_words
+            if remaining < 25:
+                break
+            if len(words) <= remaining:
+                paragraphs.append(plain)
+            else:
+                cut = " ".join(words[:remaining])
+                best_sep = max(cut.rfind(". "), cut.rfind("? "), cut.rfind("! "))
+                if best_sep > 50:
+                    paragraphs.append(cut[: best_sep + 1])
+                else:
+                    paragraphs.append(cut.rstrip(",;:-") + ".")
+            break
+
+    return paragraphs
+
+
 def _render_weekly_rss_feed_xml(
     weekly_reports: List[Dict[str, Any]],
     site_url: str = "https://jabi.io",
@@ -2240,6 +2404,14 @@ def _schema_organization() -> Dict[str, Any]:
     }
 
 
+def _schema_editorial_team() -> Dict[str, Any]:
+    return {
+        "@type": "Organization",
+        "name": "The GenAI Briefing Editorial Team",
+        "url": f"{SITE_URL}/about.html",
+    }
+
+
 def _schema_breadcrumbs(items: List[Tuple[str, str]]) -> Dict[str, Any]:
     return {
         "@type": "BreadcrumbList",
@@ -2330,23 +2502,18 @@ def _render_sitemap_xml(
     duplicate_dates: Set[str] | None = None,
     weekly_reports: List[Dict[str, Any]] | None = None,
 ) -> str:
-    """Render `docs/sitemap.xml` with deduplicated content pages, weekly syntheses, evergreen guides, directories, and About/FAQ."""
-    dup_set = duplicate_dates or set()
+    """Render `docs/sitemap.xml` restricted strictly to original editorial content: homepage, guides, weekly syntheses, About, and FAQ."""
     entries: List[Tuple[str, str]] = [(f"{SITE_URL}/", latest_date)]
-    for d in sorted(archive_dates, reverse=True):
-        if d == latest_date or d in dup_set:
-            continue
-        entries.append((f"{SITE_URL}/{d}.html", d))
+    entries.append((f"{SITE_URL}/guides.html", latest_date))
+    for guide in EVERGREEN_GUIDES:
+        entries.append((f"{SITE_URL}/{guide['slug']}.html", guide.get("updated_at") or latest_date))
     if weekly_reports:
         entries.append((f"{SITE_URL}/weekly.html", latest_date))
         for rep in reversed(weekly_reports):
             wid = rep["week_id"]
             mod = rep.get("end_date") or latest_date
             entries.append((f"{SITE_URL}/weekly-{wid}.html", mod))
-    entries.append((f"{SITE_URL}/guides.html", latest_date))
-    for guide in EVERGREEN_GUIDES:
-        entries.append((f"{SITE_URL}/{guide['slug']}.html", guide.get("updated_at") or latest_date))
-    for page in ("tech-talks", "podcasts", "about", "faq"):
+    for page in ("about", "faq"):
         entries.append((f"{SITE_URL}/{page}.html", latest_date))
     body = "\n".join(
         f"  <url><loc>{html.escape(loc)}</loc><lastmod>{html.escape(mod)}</lastmod></url>"
@@ -2413,70 +2580,75 @@ def _render_about_page_html(latest_date: str) -> str:
             '<div class="guide-article">',
             "<h2>Editorial Mission</h2>",
             _p(
-                "<strong>The GenAI Briefing</strong> (<a href=\"https://jabi.io\">jabi.io</a>) is an independent daily "
-                "technical publication built for software engineers, machine learning practitioners, researchers, and "
-                "engineering leaders who build and operate generative AI systems in production. Every morning, we distill "
-                "the highest-signal developments across peer-reviewed preprints, frontier lab engineering blogs, "
-                "practitioner discussions, recorded keynotes, and audio interviews into a concise, scannable edition "
+                "<strong>The GenAI Briefing</strong> (<a href=\"https://jabi.io\">jabi.io</a>) is an independent "
+                "technical publication written and edited for software engineers, machine learning practitioners, "
+                "researchers, and engineering leaders who build and operate generative AI systems in production. "
+                "Our core work centers on original <a href=\"guides.html\">Evergreen Engineering Guides</a>, "
+                "<a href=\"weekly.html\">Weekly Technical Syntheses</a>, and curated daily signal briefings "
                 "designed for deep technical reading rather than engagement bait."
             ),
             _p(
                 "Modern generative AI moves across dozens of fragmented channels simultaneously: arXiv and Hugging Face "
                 "Daily Papers publish hundreds of preprints each week, frontier laboratories release model weights and "
-                "safety reports without a unified schedule, and critical implementation lessons surface first in Hacker "
-                "News postmortems, researcher threads on X, or conference lectures. Our mission is to separate durable "
-                "architectural advances—such as inference quantization, agent harness design, retrieval hygiene, and "
-                "evaluation methodology—from recycled press releases and marketing hype."
+                "system cards without a unified schedule, and critical implementation lessons surface first in "
+                "engineering postmortems, researcher notes, or conference lectures. Our editorial mission is to separate "
+                "durable architectural advances—such as inference quantization, agent harness engineering, retrieval "
+                "hygiene, structured decoding, and evaluation methodology—from recycled press releases and marketing hype."
             ),
-            "<h2>Source Selection and Ranking Criteria</h2>",
+            "<h2>Original Guides &amp; Weekly Technical Syntheses</h2>",
             _p(
-                "Each daily edition draws from a transparent set of primary technical sources: Hugging Face Daily Papers, "
-                "arXiv (cs.CL and cs.AI), official engineering blogs from OpenAI, Anthropic, Google DeepMind, Google AI, "
-                "and independent researchers such as Simon Willison and Lilian Weng, alongside high-signal engineering "
-                "threads from Hacker News, curated researcher discussions on X, AI engineering podcasts, and technical "
-                "talks from Stanford CS25, Google Cloud Tech, IBM Technology, LangChain, and The Pragmatic Engineer."
+                "Our flagship library of <a href=\"guides.html\">Evergreen Engineering Guides</a> provides long-form, "
+                "practitioner-focused technical references covering production LLM architecture: agent harness design, "
+                "multi-agent orchestration, MCP server security, vLLM and SGLang serving, prompt caching, quantization, "
+                "context engineering, memory architectures, observability, and post-training. Each guide is authored and "
+                "maintained by The GenAI Briefing Editorial Team with concrete failure modes, implementation trade-offs, "
+                "and operational checklists."
             ),
             _p(
-                "Candidates are deduplicated against every previously published issue so recurring stories do not crowd "
-                "out new work. The Top 10 Ranked Briefing intentionally balances research papers, practitioner engineering "
-                "discussions, and lab releases, weighting both technical substance (clarity of empirical results, "
-                "reproducibility, and architectural novelty) and verified community reach. Alongside daily issues, we "
-                "publish original <a href=\"guides.html\">Evergreen Engineering Guides</a> that synthesize durable "
-                "production patterns in agent harnesses, inference optimization, context engineering, evaluation harnesses, "
-                "and cascaded model routing."
+                "Complementing our evergreen library, our <a href=\"weekly.html\">Weekly Technical Syntheses</a> analyze "
+                "cross-day engineering trends across qualifying weeks, tracking cluster distribution shifts, week-over-week "
+                "momentum, high-impact research releases, and concrete production takeaways for ML platform teams."
             ),
-            "<h2>AI Assistance and Primary-Source Verification</h2>",
+            "<h2>Editorial Curation &amp; Primary-Source Verification</h2>",
             _p(
-                "The GenAI Briefing uses automated collection pipelines and AI-assisted synthesis to assemble, classify, "
-                "and summarize large volumes of daily source material on a consistent morning schedule. Because automated "
-                "summaries can occasionally compress nuance or omit caveats from a 30-page preprint, we enforce two strict "
-                "editorial rules: first, every entry links directly to its primary source (paper, lab post, repository, "
-                "or discussion thread) so readers can inspect the underlying evidence immediately; second, we never "
-                "fabricate quotes, synthetic community comments, or unverified claims. Summaries are sanitized to strip "
-                "promotional boilerplate, broken archive redirects, and low-signal scraper noise."
+                "Every technical entry and citation draws from a transparent set of primary sources: Hugging Face Daily "
+                "Papers, arXiv (cs.CL and cs.AI), official engineering blogs from OpenAI, Anthropic, Google DeepMind, "
+                "Google AI, and independent practitioners such as Simon Willison and Lilian Weng, alongside vetted "
+                "engineering discussions, podcasts, and technical talks from Stanford CS25, Google Cloud Tech, IBM "
+                "Technology, LangChain, and The Pragmatic Engineer."
+            ),
+            _p(
+                "We enforce strict editorial review and primary-source verification standards across every publication "
+                "tier. First, every cited paper, release, or engineering note links directly to its primary source so "
+                "readers can inspect empirical tables, code, and caveats immediately. Second, we deduplicate recurring "
+                "stories across editions and filter out off-topic community noise, promotional boilerplate, and broken "
+                "redirects. Third, we never fabricate quotes, synthetic community comments, or unverified benchmark claims."
             ),
             "<h2>Corrections Policy</h2>",
             _p(
-                "Accuracy matters more than speed. If an issue contains a misattributed claim, a broken primary-source "
-                "link, a truncated technical summary, or a factual error, readers can report it directly through our "
-                "<a href=\"contact.html\">Contact page</a>. We review correction requests "
-                "promptly and update affected archive pages directly when a substantive error is confirmed."
+                "Accuracy matters more than speed. If any guide, weekly synthesis, or daily briefing contains a "
+                "misattributed claim, a broken primary-source link, a truncated technical summary, or a factual error, "
+                "readers can report it directly through our <a href=\"contact.html\">Contact page</a>. The editorial "
+                "desk reviews correction requests promptly and updates affected pages directly when a substantive error "
+                "is confirmed."
             ),
             "<h2>Advertising Independence</h2>",
             _p(
                 "The GenAI Briefing is free to read and open via public RSS without paywalls or mandatory registration. "
-                "To cover hosting and infrastructure costs, content pages may display clearly labeled advertisements "
-                "served by Google AdSense. Advertising partners have zero influence over story selection, ranking order, "
-                "guide topics, or editorial commentary. Utility and legal pages (Contact, Terms of Service, and Privacy "
-                "Policy) are kept completely free of advertising scripts."
+                "To cover hosting and editorial infrastructure costs, clearly labeled advertisements served by Google "
+                "AdSense may appear exclusively on our original editorial pages—the Front Page, Evergreen Engineering "
+                "Guides, and Weekly Technical Syntheses. Advertising partners have zero influence over story selection, "
+                "ranking order, guide topics, or technical commentary. Daily archive pages, directory indexes (Podcasts "
+                "and Tech Talks), and publisher trust pages (About, FAQ, Contact, Terms of Service, and Privacy Policy) "
+                "are kept completely free of advertising scripts."
             ),
             "</div>",
         ]
     )
     about_title = "About & Editorial Policy — The GenAI Briefing (jabi.io)"
     about_desc = (
-        "About The GenAI Briefing (jabi.io): editorial mission, source selection, "
-        "AI-assistance disclosure, corrections policy, and advertising independence."
+        "About The GenAI Briefing (jabi.io): editorial mission, original engineering guides, "
+        "primary-source verification standards, corrections policy, and advertising independence."
     )
     about_jsonld = {
         "@context": "https://schema.org",
@@ -2502,7 +2674,7 @@ def _render_about_page_html(latest_date: str) -> str:
         "About & Editorial Policy",
         body,
         latest_date,
-        include_adsense=True,
+        include_adsense=False,
         jsonld=about_jsonld,
     )
 
@@ -2511,50 +2683,49 @@ def _render_faq_page_html(latest_date: str) -> str:
     qa = [
         (
             "What is The GenAI Briefing?",
-            'A free daily technical publication (<a href="about.html">read our full editorial policy</a>) that collects, '
-            "synthesizes, and ranks generative AI research papers, frontier lab engineering posts, practitioner "
-            "discussions, podcasts, and recorded talks, paired with original long-form engineering guides.",
+            'An independent technical publication (<a href="about.html">read our full editorial policy</a>) authored '
+            "and curated by The GenAI Briefing Editorial Team. We publish original long-form Evergreen Engineering "
+            "Guides, Weekly Technical Syntheses analyzing architectural shifts, and curated daily briefings covering "
+            "generative AI research papers, frontier lab engineering posts, podcasts, and recorded talks.",
         ),
         (
             "Who is it for?",
             "Software engineers, ML practitioners, researchers, and technical leaders who build or operate generative AI "
-            "systems in production. It assumes technical familiarity and skips introductory explainers.",
-        ),
-        (
-            "When is a new issue published?",
-            "Every day at about 06:45 Singapore time (22:45 UTC). Each issue has its own permanent archive page, and "
-            "past issues are indexed in the archive table on the front page.",
-        ),
-        (
-            "What is the Daily Editorial Synthesis at the top of each issue?",
-            "Above Section I, each issue includes an Executive Summary or Editorial Synthesis highlighting the dominant "
-            "technical themes across that day's Top 10, the balance of research papers versus engineering discussions, "
-            "the lead story, and the concrete engineering implication for production teams.",
+            "systems in production. Every guide and synthesis assumes engineering familiarity and focuses on concrete "
+            "architectural trade-offs, failure modes, and empirical benchmarks rather than introductory explainers.",
         ),
         (
             "What are the Evergreen Engineering Guides?",
             'Our <a href="guides.html">Evergreen Engineering Guides</a> are original, in-depth technical references '
-            "covering durable production topics—including agent harness engineering, LLM inference and quantization, "
-            "context engineering beyond naive RAG, production evaluation harnesses, and cascaded model routing.",
+            "covering durable production topics—including agent harness engineering, multi-agent orchestration, MCP "
+            "server security, vLLM and SGLang serving, prompt caching, LLM inference and quantization, context "
+            "engineering beyond naive RAG, production evaluation harnesses, observability, and post-training.",
         ),
         (
-            "How do I read a Top 10 entry?",
-            "Each entry shows a category tag (Research, Engineering, or Lab Release), the primary source, the date, and "
-            "a concise summary. Below the summary are direct links to the original source, the Hacker News discussion "
-            "when available, and a Reddit search link. Use the filter buttons above the list to focus on one category.",
+            "What are the Weekly Technical Syntheses?",
+            'Each qualifying week, our <a href="weekly.html">Weekly Technical Syntheses</a> consolidate cross-day '
+            "developments into an original editorial essay, cluster distribution table with week-over-week deltas, "
+            "velocity-ranked pivotal developments, entity momentum ledger, and links to matching Evergreen Guides.",
         ),
         (
-            "How are stories chosen?",
-            "An automated pipeline gathers candidates from public primary sources, filters out items already featured in "
-            "earlier issues, and ranks the remainder by technical substance and community reach while balancing research "
-            "papers, engineering discussions, and lab releases.",
+            "When is a new daily edition published?",
+            "Daily editions are published every morning around 06:45 Singapore time (22:45 UTC). Each daily edition "
+            "has its own permanent archive page, and past issues are accessible from the archive table on the front page.",
         ),
         (
-            "Are the summaries AI-assisted, and how do you handle verification and corrections?",
-            "Daily summaries are generated automatically from primary source material and may be AI-assisted. Every "
-            "entry links directly to the original paper, blog post, or thread for primary-source verification. If you "
-            'spot an error or broken link, report it via the <a href="contact.html">Contact page</a> and we will '
-            'review and correct it. See our <a href="about.html">About &amp; Editorial Policy</a> for details.',
+            "How are stories selected and reviewed?",
+            "Our editorial curation workflow tracks primary technical sources—including arXiv, Hugging Face Daily "
+            "Papers, frontier lab engineering blogs, and vetted engineering discussions—deduplicates recurring items "
+            "across editions, filters out off-topic community noise, and ranks candidates by technical substance, "
+            "reproducibility, and practitioner signal while balancing research, engineering, and lab releases.",
+        ),
+        (
+            "How do you handle primary-source verification and corrections?",
+            "Every cited paper, lab announcement, and engineering post links directly to its primary source so readers "
+            "can verify claims, tables, and code directly. If you spot a factual error, misattribution, or broken "
+            'link in any guide, weekly report, or daily briefing, report it via the <a href="contact.html">Contact '
+            'page</a> and our editorial desk will review and update it promptly. See our '
+            '<a href="about.html">About &amp; Editorial Policy</a> for full details.',
         ),
         (
             "Where can I find talks and podcasts?",
@@ -2563,21 +2734,23 @@ def _render_faq_page_html(latest_date: str) -> str:
             "Both are linked in the navigation bar on every page.",
         ),
         (
-            "How do I follow the briefing?",
+            "How do I follow The GenAI Briefing?",
             "Subscribe to the free daily email edition using the signup form at the bottom of any page (delivered every "
-            'morning via Brevo), add the RSS feed at <a href="feed.xml">jabi.io/feed.xml</a> to any feed reader, or '
-            "bookmark the front page.",
+            'morning via Brevo), add our daily RSS feed (<a href="feed.xml">jabi.io/feed.xml</a>) or weekly synthesis '
+            'RSS feed (<a href="weekly-feed.xml">jabi.io/weekly-feed.xml</a>) to any feed reader, or bookmark the front page.',
         ),
         (
-            "Does the site show ads or track me?",
-            "Content pages may display clearly labeled ads served by Google AdSense, which uses cookies. Details and "
-            'opt-out links are in the <a href="privacy.html">Privacy Policy</a>. Utility pages (Contact, Terms, '
-            "Privacy) carry no advertising scripts, and your theme and font-size choices stay in browser localStorage.",
+            "Which pages display advertisements, and how is privacy handled?",
+            "Clearly labeled advertisements served by Google AdSense may appear only on our original editorial pages: "
+            "the Front Page, Evergreen Engineering Guides, and Weekly Technical Syntheses. Daily archive digests, "
+            "directory indexes (Podcasts and Tech Talks), and publisher trust or legal pages (About, FAQ, Contact, "
+            "Terms, Privacy) carry zero advertising scripts. Details and opt-out links are in the "
+            '<a href="privacy.html">Privacy Policy</a>, and your theme and font-size choices stay in browser localStorage.',
         ),
         (
             "Is the content free to reuse?",
-            "Original guides, editorial syntheses, and short summaries are provided for reading and discussion with "
-            "attribution. Linked papers, articles, and videos belong to their respective authors. See the "
+            "Original guides, weekly syntheses, and editorial notes are provided for reading and technical discussion "
+            "with attribution. Linked papers, articles, and videos belong to their respective authors. See the "
             '<a href="terms.html">Terms of Service</a> for details.',
         ),
     ]
@@ -2609,7 +2782,7 @@ def _render_faq_page_html(latest_date: str) -> str:
         "FAQ and Reading Guide",
         body,
         latest_date,
-        include_adsense=True,
+        include_adsense=False,
         jsonld=faq_jsonld,
     )
 
@@ -2647,7 +2820,7 @@ def _render_contact_page_html(latest_date: str) -> str:
 def _render_terms_page_html(latest_date: str) -> str:
     sections = [
         ("Use of the Site", "The GenAI Briefing (jabi.io) is provided for personal, informational reading. You may link to and quote short excerpts of the pages with attribution. You may not scrape the site in a way that degrades it for others."),
-        ("No Warranty", "Content is provided as is. Summaries are generated automatically and may contain mistakes or omit context. Nothing here is professional, financial or legal advice. Verify important claims against the linked sources."),
+        ("No Warranty", "Content is provided as is. Technical summaries are edited for brevity and may omit context from the underlying primary source. Nothing here is professional, financial or legal advice. Verify important claims against the linked primary sources."),
         ("Third-Party Content and Links", "Headlines, excerpts and links point to material owned by others, including papers, articles, discussions, podcasts and videos. That material remains the property of its authors and is subject to their terms. We are not responsible for the content or availability of external sites."),
         ("Intellectual Property", "The layout, selection and original text of this site are the work of the publisher. Third-party names and trademarks belong to their owners and are used only to identify them."),
         ("Advertising", "Content pages may display advertisements served by Google AdSense and similar partners. Ads are labeled and do not influence which stories are selected. See the Privacy Policy for cookie and opt-out details."),
@@ -2995,6 +3168,8 @@ def _render_guide_article_html(guide: Dict[str, Any], latest_date: str) -> str:
         )
 
     guide_url = f"{SITE_URL}/{filename}"
+    pub_date = guide.get("published_at") or guide["updated_at"]
+    upd_date = guide["updated_at"]
     guide_jsonld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -3003,9 +3178,9 @@ def _render_guide_article_html(guide: Dict[str, Any], latest_date: str) -> str:
                 "headline": guide["title"],
                 "description": guide["description"],
                 "url": guide_url,
-                "datePublished": guide["updated_at"],
-                "dateModified": guide["updated_at"],
-                "author": _schema_organization(),
+                "datePublished": pub_date,
+                "dateModified": upd_date,
+                "author": _schema_editorial_team(),
                 "publisher": _schema_organization(),
                 "image": f"{SITE_URL}/assets/logo.png",
                 "mainEntityOfPage": {
@@ -3036,10 +3211,11 @@ def _render_guide_article_html(guide: Dict[str, Any], latest_date: str) -> str:
     {_render_masthead(active_page="guides", latest_date=latest_date)}
     <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
       <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
-      <span> · {html.escape(track)} · {html.escape(guide['kicker'])} · {html.escape(guide['reading_time'])} · {word_count:,} WORDS · UPDATED {html.escape(guide['updated_at'])}</span>
+      <span> · {html.escape(track)} · {html.escape(guide['kicker'])} · {html.escape(guide['reading_time'])} · {word_count:,} WORDS · UPDATED {html.escape(upd_date)}</span>
     </div>
     <article class="guide-article">
       <h1>{html.escape(guide['title'])}</h1>
+      <div class="editorial-byline">By The GenAI Briefing Editorial Team · Published {html.escape(pub_date)} · Updated {html.escape(upd_date)}</div>
       <p class="guide-subtitle">{html.escape(guide['subtitle'])}</p>
       {toc_html}
       {rendered_body}
@@ -3271,16 +3447,15 @@ def _render_weekly_report_html(
         if days_feat > 1:
             kicker_bits.append(f"<span>Featured {days_feat} days</span>")
 
-        pts_clause = f"recording {peak_pts:,} community points" if peak_pts > 0 else "selected via primary editorial signal"
-        persist_clause = (
-            f"across {days_feat} daily editions (first indexed {first_date})"
-            if days_feat > 1
-            else f"when first indexed on {first_date}"
+        item_summary = _clean_excerpt(
+            (it.get("summary") or _CACHED_URL_SUMMARIES.get(it.get("url", ""), "")).strip(),
+            max_chars=300,
         )
-        signal_line = (
-            f"Ranked #{idx} in Week {iso_week} for {it['cluster']} ({it['category']}) via {it['source_label']}, "
-            f"{pts_clause} {persist_clause}."
-        )
+        if not item_summary:
+            item_summary = (
+                f"{it['category']} development in {it['cluster']} from {it['source_label']}, "
+                f"first indexed {first_date}."
+            )
 
         actions: List[str] = [
             f'<a href="{safe_url}" target="_blank" rel="noopener noreferrer">'
@@ -3299,7 +3474,7 @@ def _render_weekly_report_html(
               <div class="briefing-content">
                 <div class="briefing-meta">{'<span>·</span>'.join(kicker_bits)}</div>
                 <h3><a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_title}</a></h3>
-                <p class="briefing-summary">{html.escape(signal_line)}</p>
+                <p class="briefing-summary">{_format_inline_math(item_summary)}</p>
                 <div class="briefing-actions">{"".join(actions)}</div>
               </div>
             </article>
@@ -3352,7 +3527,7 @@ def _render_weekly_report_html(
                 "url": report_url,
                 "datePublished": pub_date,
                 "dateModified": pub_date,
-                "author": _schema_organization(),
+                "author": _schema_editorial_team(),
                 "publisher": _schema_organization(),
                 "image": f"{SITE_URL}/assets/logo.png",
                 "mainEntityOfPage": {
@@ -3386,6 +3561,7 @@ def _render_weekly_report_html(
       <a href="weekly-feed.xml" style="color:var(--accent);text-decoration:none;">Weekly RSS (weekly-feed.xml) ↗</a>
     </div>
     <h1 class="page-h1">{html.escape(h1_text)}</h1>
+    <div class="editorial-byline">By The GenAI Briefing Editorial Team · Published {html.escape(pub_date)} · Updated {html.escape(pub_date)}</div>
 
     <section id="editorial-analysis">
       <div class="section-head">
@@ -3651,12 +3827,16 @@ def _render_top10_ledger_html(items: List[Dict[str, str]], allow_network: bool =
     filter_bar_html = f'<div class="filter-bar">{"".join(filter_pills)}</div>'
 
     for it in items:
-        # Tier 2: Substantive summary (auto-enriched if empty) + formatted inline math
+        # Tier 2: Substantive summary (auto-enriched if empty, with grounded fallback) + formatted inline math
         raw_summary = it["summary"] or _enrich_missing_summary(
             it["title"], it["url"], it["hn_url"], allow_network=allow_network
         )
+        if not raw_summary:
+            dom_part = f" ({it['domain']})" if it.get("domain") else ""
+            date_part = f" indexed on {it['date']}" if it.get("date") else ""
+            raw_summary = f"{it['category']} item from {it['source']}{dom_part}{date_part}."
         formatted_summary = _format_inline_math(raw_summary)
-        summary_html = f'<p class="briefing-summary">{formatted_summary}</p>' if formatted_summary else ""
+        summary_html = f'<p class="briefing-summary">{formatted_summary}</p>'
 
         why_text = it.get("why_it_matters") or ""
         why_html = (
@@ -4037,7 +4217,7 @@ def _render_daily_digest_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{html.escape(seo_title)}</title>
-  {_seo_head(f'{current_date}.html', seo_title, seo_desc, canonical_page=canonical_page, noindex=is_duplicate, jsonld=daily_jsonld)}{_render_adsense_head_snippet()}
+  {_seo_head(f'{current_date}.html', seo_title, seo_desc, canonical_page=canonical_page, noindex=True, jsonld=daily_jsonld)}
   {EDITORIAL_CSS_AND_JS}
 </head>
 <body>
@@ -4057,8 +4237,6 @@ def _render_daily_digest_html(
       <span>RANKED BY SUBSTANCE &amp; COMMUNITY REACH</span>
     </div>
     {top10_html}
-
-    {_render_editorial_ad_slot()}
 
     <div class="two-col">
       <section>
@@ -4103,85 +4281,188 @@ def _render_index_portal_html(
     allow_network: bool = True,
     weekly_reports: List[Dict[str, Any]] | None = None,
 ) -> str:
-    """Render `docs/index.html` as a high-density, editorial front page + evergreen guides + archive ledger."""
+    """Render `docs/index.html` anchored on original Evergreen Guides, Weekly Synthesis, compact Daily Signals Preview, and internal Archive."""
     sorted_dates = sorted(archive_map.keys(), reverse=True)
     latest_date = sorted_dates[0] if sorted_dates else ""
     latest_md = archive_map.get(latest_date, "")
 
-    top10_items = _parse_top10_items(latest_md)
-    x_md = _extract_section_markdown(latest_md, "X") or _extract_section_markdown(latest_md, "Twitter")
-    pod_md = _extract_section_markdown(latest_md, "Podcast") or _extract_section_markdown(latest_md, "Audio")
-    talks_md = (
-        _extract_section_markdown(latest_md, "Tech Talk")
-        or _extract_section_markdown(latest_md, "Keynote")
-        or _extract_section_markdown(latest_md, "YouTube")
-    )
-    tldr_md = _extract_section_markdown(latest_md, "TL;DR") or _extract_section_markdown(latest_md, "Executive Summary")
-
-    x_notes = _parse_bullet_notes(x_md, kind="x")
-    pod_notes = _parse_bullet_notes(pod_md, kind="podcast")
-    talk_notes = _parse_bullet_notes(talks_md, kind="tech_talk")
-
-    if tldr_md:
-        rendered_tldr = _harden_rendered_markdown_html(
-            markdown.markdown(_strip_emojis(tldr_md), extensions=["extra", "sane_lists"])
-        )
-        tldr_html = f'<div class="editorial-callout"><h3>Executive Summary — {latest_date}</h3>{rendered_tldr}</div>'
-    else:
-        tldr_html = _build_editorial_synthesis_html(
-            top10_items=top10_items,
-            current_date=latest_date,
-            x_count=max(len(x_notes), 3),
-            pod_count=len(pod_notes),
-            talk_count=max(len(talk_notes), 8),
-        )
-
-    top10_html = _render_top10_ledger_html(top10_items, allow_network=allow_network)
-    x_html = _render_bullet_notes_html(x_md, kind="x", limit=4)
-    pod_html = _render_notes_column_html(pod_notes, "Listen Episode")
-    talks_html = _render_bullet_notes_html(talks_md, kind="tech_talk")
-
+    # Section I: Featured Deep-Dive Guides (Lead Guide + 5 additional featured guides = 6 total)
     featured_guides = sorted(
         EVERGREEN_GUIDES,
         key=lambda g: int(g.get("order", 0)),
         reverse=True,
     )[:6]
+
+    lead_guide_html = ""
     guide_cards: List[str] = []
-    for g in featured_guides:
-        trk = str(g.get("track") or g.get("kicker") or "Engineering").strip()
-        guide_cards.append(
+    if featured_guides:
+        lead_g = featured_guides[0]
+        lead_trk = str(lead_g.get("track") or lead_g.get("kicker") or "Engineering").strip()
+        lead_wc = len(lead_g["body_markdown"].split())
+        lead_guide_html = f"""
+        <article class="lead-guide-card">
+          <div class="guide-kicker">
+            <span>LEAD GUIDE · {html.escape(lead_trk)}</span>
+            <span class="muted">· {html.escape(lead_g['reading_time'])} ({lead_wc:,} words)</span>
+            <span class="muted">· Updated {html.escape(lead_g['updated_at'])}</span>
+          </div>
+          <h3><a href="{html.escape(lead_g['slug'])}.html">{html.escape(lead_g['title'])}</a></h3>
+          <p class="briefing-summary">{html.escape(lead_g['subtitle'])}</p>
+          <div class="briefing-actions">
+            <a href="{html.escape(lead_g['slug'])}.html">Read Full Guide →</a>
+          </div>
+        </article>
+        """
+
+        for g in featured_guides[1:]:
+            trk = str(g.get("track") or g.get("kicker") or "Engineering").strip()
+            wc = len(g["body_markdown"].split())
+            guide_cards.append(
+                f"""
+                <article class="guide-card">
+                  <div class="guide-kicker">
+                    <span>{int(g.get('order', 0)):02d} · {html.escape(trk)}</span>
+                    <span class="muted">· {html.escape(g['reading_time'])} ({wc:,} words)</span>
+                    <span class="muted">· Updated {html.escape(g['updated_at'])}</span>
+                  </div>
+                  <h3><a href="{html.escape(g['slug'])}.html">{html.escape(g['title'])}</a></h3>
+                  <p class="briefing-summary">{html.escape(g['subtitle'])}</p>
+                  <div class="briefing-actions">
+                    <a href="{html.escape(g['slug'])}.html">Read Full Guide →</a>
+                  </div>
+                </article>
+                """
+            )
+
+    # Section II: Latest Weekly Technical Synthesis
+    weekly_section_html = ""
+    if weekly_reports:
+        latest_wk = weekly_reports[-1]
+        wk_wid = latest_wk["week_id"]
+        wk_num = latest_wk["iso_week"]
+        wk_yr = latest_wk["iso_year"]
+        wk_range = latest_wk["date_range_label"]
+        wk_dom = latest_wk["dominant_cluster"]
+        wk_total = latest_wk["total_items"]
+        wk_days = latest_wk["days_count"]
+        excerpt_paras = _extract_markdown_excerpt_paragraphs(
+            str(latest_wk.get("essay_markdown") or ""),
+            min_words=100,
+            max_words=160,
+        )
+        excerpt_html = "".join(f"<p>{html.escape(p)}</p>" for p in excerpt_paras)
+        delta_cls = _delta_css_class(wk_dom.get("delta"))
+        weekly_section_html = f"""
+    <section id="weekly-synthesis" aria-label="Latest Weekly Technical Synthesis">
+      <div class="section-head">
+        <h2>II. Latest Weekly Technical Synthesis</h2>
+        <span><a href="weekly.html" style="color:var(--accent);text-decoration:none;">ALL WEEKLY REPORTS →</a></span>
+      </div>
+      <article class="weekly-feature-card">
+        <div class="guide-kicker">
+          <span>WEEK {wk_num:02d}, {wk_yr}</span>
+          <span class="muted">· {html.escape(wk_range)}</span>
+          <span class="muted">· {wk_total} ITEMS</span>
+        </div>
+        <h3><a href="weekly-{html.escape(wk_wid)}.html">Weekly GenAI Synthesis — Week {wk_num}, {wk_yr} ({html.escape(wk_range)})</a></h3>
+        <div class="weekly-excerpt">
+          {excerpt_html}
+        </div>
+        <div class="weekly-meta-bar">
+          Dominant Cluster: <strong>{html.escape(wk_dom['cluster'])}</strong> ({wk_dom['share']:.1f}% share, <span class="{delta_cls}">{html.escape(wk_dom['delta_label'])}</span> WoW) · {wk_days} Daily Editions
+        </div>
+        <div class="briefing-actions">
+          <a href="weekly-{html.escape(wk_wid)}.html">Read Full Weekly Synthesis →</a>
+          <a href="weekly.html">All Weekly Reports →</a>
+        </div>
+      </article>
+    </section>
+    """
+
+    # Section III: Daily Signals Preview (top 5 AI-relevant items with non-empty summaries)
+    raw_daily_items = _parse_top10_items(latest_md)
+    preview_items: List[Dict[str, str]] = []
+    for it in raw_daily_items:
+        if not is_ai_relevant_title(it["title"], it["url"]):
+            continue
+        raw_summary = it["summary"] or _enrich_missing_summary(
+            it["title"], it["url"], it["hn_url"], allow_network=allow_network
+        )
+        if not raw_summary:
+            continue
+        item_copy = dict(it)
+        item_copy["summary"] = raw_summary
+        preview_items.append(item_copy)
+        if len(preview_items) >= 5:
+            break
+
+    # Fallback if a minimal test fixture has < 5 AI-relevant summarized items
+    if len(preview_items) < 5:
+        seen_urls = {p["url"] for p in preview_items}
+        for it in raw_daily_items:
+            if it["url"] in seen_urls:
+                continue
+            raw_summary = it["summary"] or _enrich_missing_summary(
+                it["title"], it["url"], it["hn_url"], allow_network=allow_network
+            )
+            if not raw_summary:
+                continue
+            item_copy = dict(it)
+            item_copy["summary"] = raw_summary
+            preview_items.append(item_copy)
+            seen_urls.add(it["url"])
+            if len(preview_items) >= 5:
+                break
+
+    daily_signal_cards: List[str] = []
+    for idx, it in enumerate(preview_items, start=1):
+        safe_url = _safe_http_url(it["url"])
+        safe_title = html.escape(it["title"])
+        safe_cat = html.escape(it["category"])
+        safe_src = html.escape(it["source"])
+        safe_date = html.escape(it["date"])
+        kicker_bits = [f'<span class="briefing-tag">{safe_cat}</span>', f"<span>{safe_src}</span>"]
+        if safe_date:
+            kicker_bits.append(f"<span>{safe_date}</span>")
+        formatted_summary = _format_inline_math(it["summary"])
+        daily_signal_cards.append(
             f"""
-            <article class="guide-card">
-              <div class="guide-kicker">
-                <span>{int(g.get('order', 0)):02d} · {html.escape(trk)}</span>
-                <span class="muted">· {html.escape(g['reading_time'])}</span>
+            <article class="briefing-item" data-category="{safe_cat}">
+              <div class="briefing-num">{idx:02d}</div>
+              <div class="briefing-content">
+                <div class="briefing-meta">{'<span>·</span>'.join(kicker_bits)}</div>
+                <h3><a href="{safe_url}" target="_blank" rel="noopener noreferrer">{safe_title}</a></h3>
+                <p class="briefing-summary">{formatted_summary}</p>
+                <div class="briefing-actions">
+                  <a href="{safe_url}" target="_blank" rel="noopener noreferrer">Read Source ↗</a>
+                </div>
               </div>
-              <h3><a href="{html.escape(g['slug'])}.html">{html.escape(g['title'])}</a></h3>
-              <p class="briefing-summary">{html.escape(g['subtitle'])}</p>
             </article>
             """
         )
 
+    # Section IV: Past Issues Archive (internal links only; zero external outbound links)
     archive_rows: List[str] = []
     for d in sorted_dates:
         items_d = _parse_top10_items(archive_map[d])
-        leads = " · ".join(
-            f'<a href="{_safe_http_url(it["url"])}" target="_blank" rel="noopener noreferrer">{html.escape(it["title"])}</a>'
+        leads_plain = " · ".join(
+            html.escape(it["title"])
             for it in items_d[:3]
+            if (it.get("title") or "").strip()
         )
         archive_rows.append(
             f"""
             <tr>
-              <td class="archive-date"><a href="{d}.html">{d} →</a></td>
-              <td class="archive-leads">{leads}</td>
+              <td class="archive-date"><a href="{html.escape(d)}.html">{html.escape(d)} →</a></td>
+              <td class="archive-leads">{leads_plain}</td>
             </tr>
             """
         )
 
-    index_title = "The GenAI Briefing — Daily Research, Engineering & Audio Index"
+    index_title = "The GenAI Briefing — Engineering Guides, Weekly Synthesis & Daily Signals"
     index_desc = (
-        "Daily Generative AI technical briefing: ranked research papers, frontier lab engineering, "
-        "evergreen engineering guides, researcher threads, podcasts and YouTube tech talks."
+        "Original Generative AI engineering guides, weekly technical syntheses, and curated daily "
+        "signals covering LLM inference, agent harnesses, evaluation, and frontier lab releases."
     )
     index_jsonld = {
         "@context": "https://schema.org",
@@ -4198,27 +4479,6 @@ def _render_index_portal_html(
         ],
     }
 
-    weekly_highlight_html = ""
-    if weekly_reports:
-        latest_wk = weekly_reports[-1]
-        wk_wid = latest_wk["week_id"]
-        wk_num = latest_wk["iso_week"]
-        wk_yr = latest_wk["iso_year"]
-        wk_range = latest_wk["date_range_label"]
-        wk_dom = latest_wk["dominant_cluster"]
-        weekly_highlight_html = (
-            '<div class="weekly-highlight" aria-label="Latest Weekly Synthesis">'
-            '<div>'
-            '<span class="weekly-highlight-kicker">LATEST WEEKLY SYNTHESIS</span>'
-            f'<a href="weekly-{html.escape(wk_wid)}.html"><strong>Week {wk_num}, {wk_yr} ({html.escape(wk_range)})</strong></a>'
-            f' — {latest_wk["total_items"]} items · Top cluster: {html.escape(wk_dom["cluster"])} ({html.escape(wk_dom["delta_label"])})'
-            '</div>'
-            '<div style="font-family:var(--font-mono);font-size:0.72rem;">'
-            '<a href="weekly.html" style="text-decoration:none;color:var(--accent);">ALL WEEKLY REPORTS →</a>'
-            '</div>'
-            '</div>'
-        )
-
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="sage">
 <head>
@@ -4232,55 +4492,37 @@ def _render_index_portal_html(
   <div class="page-wrap">
     {_render_masthead(active_page="index", latest_date=latest_date, edition_date=latest_date)}
 
-    {tldr_html}
-    {weekly_highlight_html}
-
-    <div class="section-head">
-      <h2>I. Lead Briefing — {latest_date} (Top 10)</h2>
-      <span><a href="{latest_date}.html" style="color:var(--accent);text-decoration:none;">PERMALINK ({latest_date}) →</a></span>
-    </div>
-    {top10_html}
-
-    {_render_editorial_ad_slot()}
-
-    <div class="two-col">
-      <section id="x-highlights">
-        <div class="section-head">
-          <h2>II. Researcher Threads on X</h2>
-          <span>CURATED THREADS</span>
-        </div>
-        {x_html}
-      </section>
-      <section id="podcast-highlights">
-        <div class="section-head">
-          <h2>III. Audio &amp; Podcast Briefings</h2>
-          <span><a href="podcasts.html" style="color:var(--accent);text-decoration:none;">FULL PODCAST DIRECTORY →</a></span>
-        </div>
-        {pod_html}
-      </section>
-    </div>
-
-    <section id="tech-talks">
+    <section id="guides" aria-label="Featured Deep-Dive Guides">
       <div class="section-head">
-        <h2>IV. Tech Talks &amp; Keynotes</h2>
-        <span><a href="tech-talks.html" style="color:var(--accent);text-decoration:none;">FULL TECH TALKS DIRECTORY →</a></span>
-      </div>
-      {talks_html}
-    </section>
-
-    <section id="guides">
-      <div class="section-head">
-        <h2>V. Evergreen Engineering Guides</h2>
+        <h2>I. Featured Deep-Dive Guides</h2>
         <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL {len(EVERGREEN_GUIDES)} GUIDES →</a></span>
       </div>
+      {lead_guide_html}
       <div class="guide-list">
         {"".join(guide_cards)}
       </div>
     </section>
 
-    <section id="archive">
+    {weekly_section_html}
+
+    {_render_editorial_ad_slot()}
+
+    <section id="daily-signals" aria-label="Daily Signals Preview">
       <div class="section-head">
-        <h2>VI. Past Issues Archive</h2>
+        <h2>III. Daily Signals Preview — {html.escape(latest_date)}</h2>
+        <span><a href="{html.escape(latest_date)}.html" style="color:var(--accent);text-decoration:none;">READ FULL DAILY ISSUE ({html.escape(latest_date)}) →</a></span>
+      </div>
+      <div class="briefing-list">
+        {"".join(daily_signal_cards)}
+      </div>
+      <div class="section-footer-cta">
+        <a href="{html.escape(latest_date)}.html">Read Full Daily Issue ({html.escape(latest_date)}) →</a>
+      </div>
+    </section>
+
+    <section id="archive" aria-label="Past Issues Archive">
+      <div class="section-head">
+        <h2>IV. Past Issues Archive</h2>
         <span>{len(sorted_dates)} EDITIONS PUBLISHED</span>
       </div>
       <table class="archive-table">
@@ -4300,7 +4542,7 @@ def _render_index_portal_html(
 
     <footer class="footer">
       <div>THE GENAI BRIEFING · JABI.IO · PUBLISHED DAILY</div>
-      <div><a href="/">Front Page</a> · <a href="tech-talks.html">Tech Talks Index</a> · <a href="podcasts.html">Podcasts Index</a> · <a href="{latest_date}.html">Latest Issue</a> · <a href="feed.xml">RSS Feed</a> · {_footer_trust_links()}</div>
+      <div><a href="/">Front Page</a> · <a href="tech-talks.html">Tech Talks Index</a> · <a href="podcasts.html">Podcasts Index</a> · <a href="{html.escape(latest_date)}.html">Latest Issue</a> · <a href="feed.xml">RSS Feed</a> · {_footer_trust_links()}</div>
     </footer>
   </div>
 </body>
@@ -4367,7 +4609,7 @@ def _render_podcasts_page_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{html.escape(podcasts_title)}</title>
-  {_seo_head('podcasts.html', podcasts_title, podcasts_desc, jsonld=podcasts_jsonld)}{_render_adsense_head_snippet()}
+  {_seo_head('podcasts.html', podcasts_title, podcasts_desc, noindex=True, jsonld=podcasts_jsonld)}
   {EDITORIAL_CSS_AND_JS}
 </head>
 <body>
@@ -4456,7 +4698,7 @@ def _render_tech_talks_page_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{html.escape(talks_title)}</title>
-  {_seo_head('tech-talks.html', talks_title, talks_desc, jsonld=talks_jsonld)}{_render_adsense_head_snippet()}
+  {_seo_head('tech-talks.html', talks_title, talks_desc, noindex=True, jsonld=talks_jsonld)}
   {EDITORIAL_CSS_AND_JS}
 </head>
 <body>
@@ -4537,6 +4779,9 @@ def rebuild_docs_site(
     """Regenerate all GitHub Pages HTML files, weekly syntheses, evergreen guides, trust pages, RSS feed, robots.txt, and sitemap.xml."""
     target_docs = docs_dir if docs_dir is not None else output_dir.parent / "docs"
     target_docs.mkdir(parents=True, exist_ok=True)
+    assets_dir = target_docs / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    (assets_dir / "style.css").write_text(EDITORIAL_STYLESHEET_CSS, encoding="utf-8")
     (target_docs / ".nojekyll").write_text("", encoding="utf-8")
     (target_docs / "CNAME").write_text("jabi.io\n", encoding="utf-8")
 

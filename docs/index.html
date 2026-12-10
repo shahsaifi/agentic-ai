@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The GenAI Briefing — Daily Research, Engineering &amp; Audio Index</title>
-  <meta name="description" content="Daily Generative AI technical briefing: ranked research papers, frontier lab engineering, evergreen engineering guides, researcher threads, podcasts and YouTube tech talks.">
+  <title>The GenAI Briefing — Engineering Guides, Weekly Synthesis &amp; Daily Signals</title>
+  <meta name="description" content="Original Generative AI engineering guides, weekly technical syntheses, and curated daily signals covering LLM inference, agent harnesses, evaluation, and frontier lab releases.">
   <link rel="canonical" href="https://jabi.io/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The GenAI Briefing">
-  <meta property="og:title" content="The GenAI Briefing — Daily Research, Engineering &amp; Audio Index">
+  <meta property="og:title" content="The GenAI Briefing — Engineering Guides, Weekly Synthesis &amp; Daily Signals">
   <meta property="og:url" content="https://jabi.io/">
-  <meta property="og:description" content="Daily Generative AI technical briefing: ranked research papers, frontier lab engineering, evergreen engineering guides, researcher threads, podcasts and YouTube tech talks.">
+  <meta property="og:description" content="Original Generative AI engineering guides, weekly technical syntheses, and curated daily signals covering LLM inference, agent harnesses, evaluation, and frontier lab releases.">
   <meta property="og:image" content="https://jabi.io/assets/logo.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="The GenAI Briefing — Daily Research, Engineering &amp; Audio Index">
-  <meta name="twitter:description" content="Daily Generative AI technical briefing: ranked research papers, frontier lab engineering, evergreen engineering guides, researcher threads, podcasts and YouTube tech talks.">
+  <meta name="twitter:title" content="The GenAI Briefing — Engineering Guides, Weekly Synthesis &amp; Daily Signals">
+  <meta name="twitter:description" content="Original Generative AI engineering guides, weekly technical syntheses, and curated daily signals covering LLM inference, agent harnesses, evaluation, and frontier lab releases.">
   <meta name="twitter:image" content="https://jabi.io/assets/logo.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jabi.io/#website","name":"The GenAI Briefing","url":"https://jabi.io/","description":"Daily Generative AI technical briefing: ranked research papers, frontier lab engineering, evergreen engineering guides, researcher threads, podcasts and YouTube tech talks.","publisher":{"@id":"https://jabi.io/#organization"}},{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jabi.io/#website","name":"The GenAI Briefing","url":"https://jabi.io/","description":"Original Generative AI engineering guides, weekly technical syntheses, and curated daily signals covering LLM inference, agent harnesses, evaluation, and frontier lab releases.","publisher":{"@id":"https://jabi.io/#organization"}},{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"}]}</script>
   <meta name="google-adsense-account" content="ca-pub-4585099070726775">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4585099070726775" crossorigin="anonymous"></script>
   
@@ -31,1253 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <style>
-    /* Default: Warm Archival Paper (FT / Anthropic / Stripe Press inspired) */
-    :root, [data-theme="sage"] {
-      --bg: #F6F4EF;
-      --surface: #FDFCF9;
-      --surface-alt: #EFECE5;
-      --ink: #121211;
-      --ink-secondary: #2B2926;
-      --ink-muted: #6B6860;
-      --border: #DCD7CC;
-      --border-strong: #121211;
-      --accent: #9E2A2B;
-      --accent-hover: #7A1C1D;
-      --link: #1D4ED8;
-      --font-serif: 'Newsreader', Georgia, serif;
-      --font-display: 'Instrument Serif', 'Newsreader', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --base-size: 17px;
-    }
-
-    [data-theme="sepia"] {
-      --bg: #F2E9D8;
-      --surface: #F9F3E6;
-      --surface-alt: #E8DEC8;
-      --ink: #221B15;
-      --ink-secondary: #382E26;
-      --ink-muted: #6E5F52;
-      --border: #D5C7B0;
-      --border-strong: #221B15;
-      --accent: #8C2D19;
-      --accent-hover: #692010;
-      --link: #0F5257;
-    }
-
-    [data-theme="dark"] {
-      --bg: #111214;
-      --surface: #18191C;
-      --surface-alt: #202226;
-      --ink: #F2F0EA;
-      --ink-secondary: #D0CDC4;
-      --ink-muted: #8A877F;
-      --border: #2B2D31;
-      --border-strong: #F2F0EA;
-      --accent: #E07A5F;
-      --accent-hover: #F29C85;
-      --link: #7AA2F7;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html {
-      font-size: var(--base-size);
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      overflow-x: hidden;
-    }
-    body {
-      font-family: var(--font-serif);
-      background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.72;
-      margin: 0;
-      padding:
-        env(safe-area-inset-top, 0px)
-        max(20px, env(safe-area-inset-right, 20px))
-        calc(72px + env(safe-area-inset-bottom, 0px))
-        max(20px, env(safe-area-inset-left, 20px));
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-      overflow-wrap: break-word;
-      word-break: break-word;
-    }
-
-    .page-wrap {
-      max-width: 900px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    /* Editorial Masthead */
-    .masthead {
-      padding-top: 20px;
-      margin-bottom: 32px;
-    }
-    .masthead-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-    .controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .ctrl-btn {
-      background: none;
-      border: none;
-      padding: 2px 4px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      cursor: pointer;
-    }
-    .ctrl-btn:hover, .ctrl-btn.active {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      font-weight: 600;
-    }
-
-    .masthead-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding: 22px 0 18px;
-      border-bottom: 2px solid var(--border-strong);
-    }
-    .masthead-title {
-      font-family: var(--font-display);
-      font-size: 3.1rem;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-    .masthead-title a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .masthead-sub {
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      color: var(--ink-secondary);
-      margin: 0;
-    }
-
-    .masthead-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .nav-links a {
-      color: var(--ink-secondary);
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 5px;
-      text-decoration-thickness: 1.5px;
-    }
-
-    /* Section Headers */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-top: 1px solid var(--border-strong);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-      margin: 36px 0 20px;
-    }
-    .section-head h2,
-    .section-head h1.page-h1 {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin: 0;
-      color: var(--ink);
-    }
-    .page-h1 {
-      font-family: var(--font-display);
-      font-size: 2.05rem;
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-      margin: 0 0 14px;
-      color: var(--ink);
-    }
-    .section-head span {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-
-    /* Category Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 8px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .filter-pill {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 5px 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-secondary);
-      cursor: pointer;
-      border-radius: 3px;
-      touch-action: manipulation;
-    }
-    .filter-pill:hover, .filter-pill.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-      font-weight: 600;
-    }
-
-    /* Editorial Briefing Ledger (Top 10 List) */
-    .briefing-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .briefing-item {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 16px;
-      padding: 22px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .briefing-item:last-child {
-      border-bottom: none;
-    }
-    .briefing-num {
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent);
-      padding-top: 2px;
-    }
-    .briefing-content {
-      min-width: 0;
-    }
-    .briefing-content h3 {
-      font-family: var(--font-serif);
-      font-size: 1.28rem;
-      font-weight: 600;
-      line-height: 1.34;
-      letter-spacing: -0.01em;
-      margin: 0 0 8px;
-      max-width: 62ch;
-    }
-    .briefing-content h3 a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .briefing-content h3 a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .briefing-meta {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 8px;
-      align-items: center;
-      line-height: 1.4;
-    }
-    .briefing-tag {
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .briefing-summary {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
-      color: var(--ink-secondary);
-      margin: 0 0 10px;
-      line-height: 1.68;
-      max-width: 66ch;
-    }
-    .briefing-summary var {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .briefing-takeaway {
-      font-family: var(--font-serif);
-      font-size: 0.96rem;
-      color: var(--ink-secondary);
-      margin: 0 0 10px;
-      padding: 6px 12px;
-      border-left: 2px solid var(--accent);
-      background: var(--surface);
-      line-height: 1.6;
-      max-width: 66ch;
-    }
-    .briefing-takeaway strong {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-right: 4px;
-    }
-    .guide-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .guide-card {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .guide-card:last-child {
-      border-bottom: none;
-    }
-    .guide-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 6px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .guide-kicker span.muted {
-      color: var(--ink-muted);
-    }
-    .guide-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.24rem;
-      font-weight: 600;
-      line-height: 1.34;
-      margin: 0 0 8px;
-      max-width: 62ch;
-    }
-    .guide-card h3 a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .guide-card h3 a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .guide-article {
-      max-width: 66ch;
-      min-width: 0;
-    }
-    .reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 0%;
-      background: var(--accent);
-      z-index: 999;
-      pointer-events: none;
-      transition: width 60ms linear;
-    }
-    .guide-toc {
-      margin: 0 0 26px;
-      padding: 14px 18px;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      background: var(--surface);
-      border-radius: 3px;
-    }
-    .guide-toc-title {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin: 0 0 8px;
-    }
-    .guide-toc ol {
-      margin: 0;
-      padding-left: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .guide-toc li {
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      line-height: 1.45;
-      margin: 0;
-      color: var(--ink-muted);
-    }
-    .guide-toc a {
-      color: var(--ink-secondary);
-      text-decoration: none;
-    }
-    .guide-toc a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .guide-article h1 {
-      font-family: var(--font-display);
-      font-size: 2.3rem;
-      font-weight: 400;
-      line-height: 1.15;
-      margin: 8px 0 12px;
-      color: var(--ink);
-    }
-    .guide-subtitle {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-      margin: 0 0 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .guide-article h2 {
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      font-weight: 600;
-      line-height: 1.3;
-      margin: 32px 0 12px;
-      color: var(--ink);
-      scroll-margin-top: 18px;
-    }
-    .guide-article h3 {
-      font-family: var(--font-sans);
-      font-size: 1.02rem;
-      font-weight: 600;
-      line-height: 1.4;
-      margin: 24px 0 10px;
-      color: var(--ink);
-    }
-    .guide-article p, .guide-article li {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
-      line-height: 1.72;
-      color: var(--ink-secondary);
-    }
-    .guide-article p {
-      margin: 0 0 16px;
-    }
-    .guide-article var {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .guide-article ul, .guide-article ol {
-      margin: 0 0 18px;
-      padding-left: 22px;
-    }
-    .guide-article li {
-      margin-bottom: 8px;
-    }
-    .guide-article code {
-      font-family: var(--font-mono);
-      font-size: 0.85em;
-      background: var(--surface-alt);
-      padding: 1px 5px;
-      border-radius: 3px;
-    }
-    .code-block-wrap {
-      position: relative;
-      margin: 18px 0;
-      max-width: 100%;
-    }
-    .guide-article pre {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 34px 16px 14px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      max-width: 100%;
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: var(--ink);
-    }
-    .guide-article pre code {
-      background: none;
-      padding: 0;
-      border-radius: 0;
-      font-size: inherit;
-      color: inherit;
-    }
-    .code-copy-btn {
-      position: absolute;
-      top: 7px;
-      right: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 8px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      background: var(--surface);
-      color: var(--ink-secondary);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .code-copy-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-    .code-copy-btn.copied {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      margin: 20px 0;
-    }
-    .guide-article table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-    }
-    .table-scroll table {
-      margin: 0;
-    }
-    .guide-article th, .guide-article td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .guide-article th {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-muted);
-      border-bottom: 1px solid var(--border-strong);
-    }
-    .related-guides-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-width: 66ch;
-    }
-    .related-guide-item {
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .related-guide-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-    .related-guide-title {
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
-      font-weight: 600;
-      line-height: 1.35;
-      margin: 0 0 4px;
-    }
-    .related-guide-title a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .related-guide-title a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .related-guide-sub {
-      font-family: var(--font-serif);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--ink-secondary);
-      margin: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .briefing-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-    }
-    .briefing-actions a {
-      color: var(--ink-secondary);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1px;
-    }
-    .briefing-actions a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Two-Column Editorial Split for X Threads & Podcasts */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      margin-top: 12px;
-    }
-    .two-col > section {
-      min-width: 0;
-    }
-    .note-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .note-item {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .note-item:last-child {
-      border-bottom: none;
-    }
-    .note-kicker {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-    .note-kicker strong {
-      color: var(--ink);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .note-title {
-      font-family: var(--font-sans);
-      font-size: 0.96rem;
-      font-weight: 600;
-      line-height: 1.4;
-      margin: 0 0 6px;
-    }
-    .note-title a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .note-title a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-    .note-body {
-      font-family: var(--font-serif);
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-      margin: 0 0 8px;
-      line-height: 1.55;
-      max-width: 66ch;
-    }
-    .note-links {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      display: flex;
-      gap: 14px;
-    }
-    .note-links a {
-      color: var(--ink-secondary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .note-links a:hover {
-      color: var(--ink);
-    }
-
-    /* Archive Table */
-    .archive-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-    }
-    .archive-table th {
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      padding: 8px 12px 8px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .archive-table td {
-      padding: 14px 12px 14px 0;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .archive-date {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-      width: 130px;
-    }
-    .archive-date a {
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .archive-date a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-    .archive-leads {
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-    .archive-leads a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-decoration-color: var(--border);
-      text-underline-offset: 3px;
-    }
-    .archive-leads a:hover {
-      text-decoration-color: var(--ink);
-    }
-
-    /* Callout Box for Executive Summary / Concept Deep-Dive */
-    .editorial-callout {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      padding: 20px 24px;
-      margin: 20px 0 28px;
-    }
-    .editorial-callout h3 {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin: 0 0 10px;
-    }
-    .editorial-callout ul, .editorial-callout p {
-      margin: 0;
-      font-size: 0.96rem;
-      color: var(--ink-secondary);
-    }
-    .editorial-callout li {
-      margin-bottom: 8px;
-    }
-
-    /* Free Daily Email Digest Subscribe Box */
-    .subscribe-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--border-strong);
-      border-left: 3px solid var(--accent);
-      padding: 22px 24px;
-      margin: 36px 0 28px;
-    }
-    .subscribe-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .subscribe-box h3 {
-      font-family: var(--font-serif);
-      font-size: 1.24rem;
-      font-weight: 600;
-      margin: 0 0 6px;
-      color: var(--ink);
-    }
-    .subscribe-copy {
-      font-family: var(--font-serif);
-      font-size: 0.95rem;
-      color: var(--ink-secondary);
-      margin: 0 0 14px;
-      line-height: 1.6;
-      max-width: 66ch;
-    }
-    .subscribe-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .subscribe-input {
-      flex: 1 1 260px;
-      max-width: 380px;
-      padding: 9px 12px;
-      font-family: var(--font-sans);
-      font-size: 16px;
-      color: var(--ink);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      outline: none;
-    }
-    .subscribe-input:focus {
-      border-color: var(--accent);
-    }
-    .subscribe-btn {
-      padding: 10px 16px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--bg);
-      background: var(--ink);
-      border: 1px solid var(--ink);
-      border-radius: 3px;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .subscribe-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-    .subscribe-meta {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--ink-muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-    }
-    .subscribe-meta a {
-      color: var(--ink-secondary);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .subscribe-status {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-top: 8px;
-      display: none;
-    }
-
-    /* Non-intrusive Google AdSense Editorial Sponsorship Slot */
-    .editorial-ad-slot {
-      margin: 56px 0;
-      clear: both;
-      padding: 14px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-    .editorial-ad-label {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    /* Weekly Synthesis Components */
-    .weekly-highlight {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      padding: 12px 16px;
-      margin: 0 0 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--border-strong);
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-    }
-    .weekly-highlight-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      margin-right: 8px;
-    }
-    .weekly-highlight a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .weekly-highlight a:hover {
-      color: var(--accent);
-    }
-    .weekly-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      margin: 8px 0 20px;
-    }
-    .weekly-table th {
-      text-align: left;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      padding: 8px 10px 8px 0;
-      border-bottom: 1px solid var(--border-strong);
-    }
-    .weekly-table td {
-      padding: 11px 10px 11px 0;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-    .weekly-table th.num, .weekly-table td.num {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      white-space: nowrap;
-    }
-    .delta-pos {
-      color: var(--ink);
-      font-weight: 600;
-    }
-    .delta-neg {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .delta-flat {
-      color: var(--ink-muted);
-    }
-    .entity-ledger {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 8px 0 12px;
-    }
-    .entity-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 5px 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      color: var(--ink);
-    }
-    .entity-pill span.cnt {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .weekly-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-    }
-    .weekly-nav a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2px;
-    }
-    .weekly-nav a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Share & Cite Bar */
-    .share-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 28px 0 8px;
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .share-label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-right: 4px;
-    }
-    .share-link,
-    .share-copy-btn {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.03em;
-      padding: 5px 10px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      background: var(--surface);
-      color: var(--ink-secondary);
-      text-decoration: none;
-      cursor: pointer;
-      line-height: 1.3;
-      touch-action: manipulation;
-    }
-    .share-link:hover,
-    .share-copy-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-      background: var(--surface-alt);
-    }
-    .share-copy-btn.copied {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .footer {
-      margin-top: 56px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-    .footer a {
-      color: var(--ink-secondary);
-      text-decoration: none;
-    }
-    .footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* iPhone & Mobile Safari Optimizations */
-    @media (max-width: 760px) {
-      body {
-        padding:
-          env(safe-area-inset-top, 0px)
-          max(16px, env(safe-area-inset-right, 16px))
-          calc(56px + env(safe-area-inset-bottom, 0px))
-          max(16px, env(safe-area-inset-left, 16px));
-        line-height: 1.6;
-      }
-      .masthead {
-        padding-top: 14px;
-        margin-bottom: 22px;
-      }
-      .masthead-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding-bottom: 10px;
-      }
-      .controls {
-        width: 100%;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .ctrl-btn {
-        min-height: 32px;
-        padding: 4px 8px;
-        border: 1px solid var(--border);
-        border-radius: 3px;
-        touch-action: manipulation;
-      }
-      .ctrl-btn.active {
-        border-color: var(--ink);
-        background: var(--surface-alt);
-        text-decoration: none;
-      }
-      .masthead-title-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        padding: 16px 0 14px;
-      }
-      .masthead-title {
-        font-size: 2.2rem;
-        line-height: 1.05;
-      }
-      .page-h1 {
-        font-size: 1.65rem;
-        line-height: 1.18;
-      }
-      .masthead-sub {
-        font-size: 0.84rem;
-        line-height: 1.45;
-      }
-      .masthead-nav {
-        padding: 8px 0;
-      }
-      .nav-links {
-        width: 100%;
-        gap: 14px;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        white-space: nowrap;
-        padding-bottom: 2px;
-      }
-      .nav-links a {
-        display: inline-block;
-        padding: 4px 0;
-      }
-      .section-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-        margin: 26px 0 14px;
-      }
-      .briefing-item {
-        grid-template-columns: 28px 1fr;
-        gap: 10px;
-        padding: 15px 0;
-      }
-      .briefing-content h3 {
-        font-size: 1.12rem;
-        line-height: 1.35;
-      }
-      .briefing-summary {
-        font-size: 0.94rem;
-        line-height: 1.56;
-      }
-      .two-col {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .editorial-callout {
-        padding: 14px 16px;
-        margin: 14px 0 20px;
-      }
-      .subscribe-box {
-        padding: 16px;
-        margin: 24px 0 20px;
-      }
-      .subscribe-input {
-        max-width: 100%;
-        width: 100%;
-      }
-      .subscribe-btn {
-        width: 100%;
-      }
-      /* Stack Archive Table cleanly on iPhone screens */
-      .archive-table thead {
-        display: none;
-      }
-      .archive-table, .archive-table tbody, .archive-table tr, .archive-table td {
-        display: block;
-        width: 100%;
-      }
-      .archive-table tr {
-        padding: 12px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .archive-table td {
-        padding: 2px 0;
-        border-bottom: none;
-      }
-      .archive-date {
-        width: auto;
-        margin-bottom: 4px;
-        color: var(--accent);
-      }
-      .weekly-table {
-        font-size: 0.82rem;
-      }
-      .weekly-table th, .weekly-table td {
-        padding: 8px 6px 8px 0;
-      }
-      .share-bar {
-        gap: 6px;
-        padding: 12px 0;
-      }
-      .share-label {
-        width: 100%;
-        margin-bottom: 2px;
-      }
-      .share-link,
-      .share-copy-btn {
-        min-height: 32px;
-        padding: 5px 9px;
-      }
-      .footer {
-        flex-direction: column;
-        gap: 8px;
-        margin-top: 40px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/style.css?v=9bb9a329">
   <script>
     const THEME_COLORS = {
       sage: '#F6F4EF',
@@ -1476,26 +230,140 @@
     </header>
     
 
-    <div class="editorial-callout"><h3>Executive Summary — 2026-12-09</h3><ul>
-<li><strong>Lead Technical Signal</strong>: <a href="https://huggingface.co/papers/2612.05657" target="_blank" rel="noopener noreferrer">HarnessTax: How Much Does the Harness Matter for Coding Agents?</a> (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.</li>
-<li><strong>Engineering &amp; Community Focus</strong>: Practitioners on Hacker News (1462 pts) centered on <a href="https://news.ycombinator.com/item?id=50805617" target="_blank" rel="noopener noreferrer">Tell HN: Ten years ago I asked HN for help</a>.</li>
-<li><strong>Lab &amp; Ecosystem Update</strong>: <a href="https://simonwillison.net/2026/Dec/8/earshot/" target="_blank" rel="noopener noreferrer">Earshot: speech to text that stays on your device</a> (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.</li>
-</ul></div>
-    <div class="weekly-highlight" aria-label="Latest Weekly Synthesis"><div><span class="weekly-highlight-kicker">LATEST WEEKLY SYNTHESIS</span><a href="weekly-2026-W49.html"><strong>Week 49, 2026 (Nov 30–Dec 6)</strong></a> — 66 items · Top cluster: Frontier Labs &amp; Ecosystem (+4%)</div><div style="font-family:var(--font-mono);font-size:0.72rem;"><a href="weekly.html" style="text-decoration:none;color:var(--accent);">ALL WEEKLY REPORTS →</a></div></div>
+    <section id="guides" aria-label="Featured Deep-Dive Guides">
+      <div class="section-head">
+        <h2>I. Featured Deep-Dive Guides</h2>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
+      </div>
+      
+        <article class="lead-guide-card">
+          <div class="guide-kicker">
+            <span>LEAD GUIDE · Retrieval &amp; Decoding</span>
+            <span class="muted">· 7 min read (1,210 words)</span>
+            <span class="muted">· Updated 2026-12-02</span>
+          </div>
+          <h3><a href="guide-multimodal-document-pipelines.html">Multimodal &amp; Document Intelligence Pipelines: Layout-Aware Parsing, Vision-Language Models, and Visual Retrieval</a></h3>
+          <p class="briefing-summary">How to build accurate, cost-bounded ingestion pipelines for complex PDFs, tables, charts, and scanned forms without losing spatial structure or blowing up vision token budgets.</p>
+          <div class="briefing-actions">
+            <a href="guide-multimodal-document-pipelines.html">Read Full Guide →</a>
+          </div>
+        </article>
+        
+      <div class="guide-list">
+        
+                <article class="guide-card">
+                  <div class="guide-kicker">
+                    <span>13 · Retrieval &amp; Decoding</span>
+                    <span class="muted">· 7 min read (1,267 words)</span>
+                    <span class="muted">· Updated 2026-12-02</span>
+                  </div>
+                  <h3><a href="guide-agent-memory-architectures.html">Agent Memory Architectures: Episodic, Semantic, and Procedural State Across Sessions</a></h3>
+                  <p class="briefing-summary">How to design persistent, tenant-isolated agent memory with temporal decay, contradiction resolution, and bounded retrieval budgets that avoid context pollution.</p>
+                  <div class="briefing-actions">
+                    <a href="guide-agent-memory-architectures.html">Read Full Guide →</a>
+                  </div>
+                </article>
+                
+                <article class="guide-card">
+                  <div class="guide-kicker">
+                    <span>12 · Evals &amp; Training</span>
+                    <span class="muted">· 7 min read (1,194 words)</span>
+                    <span class="muted">· Updated 2026-12-02</span>
+                  </div>
+                  <h3><a href="guide-post-training-lora-rlvr.html">Post-Training &amp; Fine-Tuning in Practice: SFT, LoRA, DPO, and Verifiable-Reward RL (GRPO/RLVR)</a></h3>
+                  <p class="briefing-summary">A practitioner&#x27;s decision framework for choosing between prompting, LoRA/QLoRA SFT, preference alignment, and verifiable-reward RL—and avoiding dataset collapse.</p>
+                  <div class="briefing-actions">
+                    <a href="guide-post-training-lora-rlvr.html">Read Full Guide →</a>
+                  </div>
+                </article>
+                
+                <article class="guide-card">
+                  <div class="guide-kicker">
+                    <span>11 · Evals &amp; Training</span>
+                    <span class="muted">· 7 min read (1,266 words)</span>
+                    <span class="muted">· Updated 2026-12-02</span>
+                  </div>
+                  <h3><a href="guide-llm-observability-tracing.html">LLM Observability, Tracing &amp; Production Telemetry: OpenTelemetry GenAI, Cost Attribution, and Eval Flywheels</a></h3>
+                  <p class="briefing-summary">How to instrument multi-step LLM and agent workloads with vendor-neutral OpenTelemetry spans, accurate token economics, PII redaction, and closed-loop online evaluations.</p>
+                  <div class="briefing-actions">
+                    <a href="guide-llm-observability-tracing.html">Read Full Guide →</a>
+                  </div>
+                </article>
+                
+                <article class="guide-card">
+                  <div class="guide-kicker">
+                    <span>10 · Agents &amp; Security</span>
+                    <span class="muted">· 7 min read (1,280 words)</span>
+                    <span class="muted">· Updated 2026-12-02</span>
+                  </div>
+                  <h3><a href="guide-multi-agent-orchestration.html">Multi-Agent Orchestration &amp; Handoff Patterns: Supervisor Graphs, Shared State, and Failure Isolation</a></h3>
+                  <p class="briefing-summary">How to design bounded multi-agent topologies with explicit state schemas, deterministic handoff contracts, and circuit breakers that prevent cascading tool failures.</p>
+                  <div class="briefing-actions">
+                    <a href="guide-multi-agent-orchestration.html">Read Full Guide →</a>
+                  </div>
+                </article>
+                
+                <article class="guide-card">
+                  <div class="guide-kicker">
+                    <span>09 · Inference &amp; Serving</span>
+                    <span class="muted">· 8 min read (1,143 words)</span>
+                    <span class="muted">· Updated 2026-11-28</span>
+                  </div>
+                  <h3><a href="guide-vllm-sglang-serving.html">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a></h3>
+                  <p class="briefing-summary">Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.</p>
+                  <div class="briefing-actions">
+                    <a href="guide-vllm-sglang-serving.html">Read Full Guide →</a>
+                  </div>
+                </article>
+                
+      </div>
+    </section>
 
-    <div class="section-head">
-      <h2>I. Lead Briefing — 2026-12-09 (Top 10)</h2>
-      <span><a href="2026-12-09.html" style="color:var(--accent);text-decoration:none;">PERMALINK (2026-12-09) →</a></span>
-    </div>
-    <div class="filter-bar"><button class="filter-pill active" data-filter-pill="all" onclick="filterBriefing('all')">All (10)</button><button class="filter-pill" data-filter-pill="Research" onclick="filterBriefing('Research')">Research (4)</button><button class="filter-pill" data-filter-pill="Engineering" onclick="filterBriefing('Engineering')">Engineering (4)</button><button class="filter-pill" data-filter-pill="Lab Release" onclick="filterBriefing('Lab Release')">Lab Release (2)</button></div><div class="briefing-list">
+    
+    <section id="weekly-synthesis" aria-label="Latest Weekly Technical Synthesis">
+      <div class="section-head">
+        <h2>II. Latest Weekly Technical Synthesis</h2>
+        <span><a href="weekly.html" style="color:var(--accent);text-decoration:none;">ALL WEEKLY REPORTS →</a></span>
+      </div>
+      <article class="weekly-feature-card">
+        <div class="guide-kicker">
+          <span>WEEK 49, 2026</span>
+          <span class="muted">· Nov 30–Dec 6</span>
+          <span class="muted">· 66 ITEMS</span>
+        </div>
+        <h3><a href="weekly-2026-W49.html">Weekly GenAI Synthesis — Week 49, 2026 (Nov 30–Dec 6)</a></h3>
+        <div class="weekly-excerpt">
+          <p>Across seven daily editions during Week 49 of 2026 (November 30–December 6), The GenAI Briefing indexed 66 deduplicated developments across 30 research papers, 22 engineering discussions, and 14 lab releases. The standout structural shift of the week was a sharp surge in Agentic Systems &amp; Tool Use, which jumped 12 percentage points week-over-week to 20 items (30.3% share), nearly matching Frontier Labs &amp; Ecosystem at 22 items (33.3%, up 4% WoW). World Models, Video &amp; 3D held firm at 13 items (19.7%, flat WoW), while Inference, Quantization &amp; Architectures contracted by 12 percentage points to 2 items (3.0%) and Evaluation, Benchmarks &amp; Safety dipped to 2 items (3.0%). Entity momentum concentrated heavily around Agents (13) and OpenAI (11), followed by Google (5), Claude (4), and World Model (3).</p>
+        </div>
+        <div class="weekly-meta-bar">
+          Dominant Cluster: <strong>Frontier Labs &amp; Ecosystem</strong> (33.3% share, <span class="delta-pos">+4%</span> WoW) · 7 Daily Editions
+        </div>
+        <div class="briefing-actions">
+          <a href="weekly-2026-W49.html">Read Full Weekly Synthesis →</a>
+          <a href="weekly.html">All Weekly Reports →</a>
+        </div>
+      </article>
+    </section>
+    
+
+    
+
+    <section id="daily-signals" aria-label="Daily Signals Preview">
+      <div class="section-head">
+        <h2>III. Daily Signals Preview — 2026-12-09</h2>
+        <span><a href="2026-12-09.html" style="color:var(--accent);text-decoration:none;">READ FULL DAILY ISSUE (2026-12-09) →</a></span>
+      </div>
+      <div class="briefing-list">
+        
             <article class="briefing-item" data-category="Research">
               <div class="briefing-num">01</div>
               <div class="briefing-content">
                 <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-02</span></div>
                 <h3><a href="https://huggingface.co/papers/2612.05657" target="_blank" rel="noopener noreferrer">HarnessTax: How Much Does the Harness Matter for Coding Agents?</a></h3>
                 <p class="briefing-summary">Every coding agent runs a model inside a harness, yet we lack a principled understanding of what the harness adds and which of its components matter.</p>
-                
-                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.05657" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>63 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+HarnessTax+Much+Does+Harness+Matter" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions">
+                  <a href="https://huggingface.co/papers/2612.05657" target="_blank" rel="noopener noreferrer">Read Source ↗</a>
+                </div>
               </div>
             </article>
             
@@ -1505,344 +373,57 @@
                 <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-07</span></div>
                 <h3><a href="https://huggingface.co/papers/2612.12517" target="_blank" rel="noopener noreferrer">Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</a></h3>
                 <p class="briefing-summary">A voice assistant must start replying within a second, but a hard question needs seconds of reasoning.</p>
-                
-                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.12517" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>37 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Speak+Early+Commit+Late+Anchor-Producer" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions">
+                  <a href="https://huggingface.co/papers/2612.12517" target="_blank" rel="noopener noreferrer">Read Source ↗</a>
+                </div>
               </div>
             </article>
             
             <article class="briefing-item" data-category="Research">
               <div class="briefing-num">03</div>
               <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-06</span></div>
-                <h3><a href="https://huggingface.co/papers/2612.11712" target="_blank" rel="noopener noreferrer">Code Any Shape: Feedforward 3D Program Generation from a Single Image</a></h3>
-                <p class="briefing-summary">Most 3D shapes are represented as meshes or other dense formats, which are unstructured and difficult to edit.</p>
-                
-                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.11712" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>36 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Code+Any+Shape+Feedforward+Program" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
-              </div>
-            </article>
-            
-            <article class="briefing-item" data-category="Research">
-              <div class="briefing-num">04</div>
-              <div class="briefing-content">
                 <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-05</span></div>
                 <h3><a href="https://huggingface.co/papers/2612.09708" target="_blank" rel="noopener noreferrer">ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training</a></h3>
                 <p class="briefing-summary">We study a form of benchmaxxing: using public benchmarks to diagnose capability gaps and guide post-training on newly constructed tasks screened for contamination. We introduce ZGCM-1.5-27B, a fully open model built from Qwen3.8-27B.</p>
-                
-                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.09708" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>34 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+ZGCM-1+5-27B+Fully+Open+Study" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
-              </div>
-            </article>
-            
-            <article class="briefing-item" data-category="Engineering">
-              <div class="briefing-num">05</div>
-              <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-08</span></div>
-                <h3><a href="https://news.ycombinator.com/item?id=50805617" target="_blank" rel="noopener noreferrer">Tell HN: Ten years ago I asked HN for help</a></h3>
-                <p class="briefing-summary">2016: 2018: 10 years ago today, I posted on here because I didn&#x27;t know what else to do. I graduated with a software engineering degree 3 months earlier and was back living with my parents.</p>
-                
-                <div class="briefing-actions"><a href="https://news.ycombinator.com/item?id=50805617" target="_blank" rel="noopener noreferrer">Read Source (news.ycombinator.com) ↗</a><span>1462 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Tell+Ten+years+ago+asked" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
-              </div>
-            </article>
-            
-            <article class="briefing-item" data-category="Engineering">
-              <div class="briefing-num">06</div>
-              <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-08</span></div>
-                <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Nano Banana 3</a></h3>
-                
-                
-                <div class="briefing-actions"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">Read Source (blog.google) ↗</a><a href="https://news.ycombinator.com/item?id=50810966" target="_blank" rel="noopener noreferrer">HN Discussion (987 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Nano+Banana" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
-              </div>
-            </article>
-            
-            <article class="briefing-item" data-category="Engineering">
-              <div class="briefing-num">07</div>
-              <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-08</span></div>
-                <h3><a href="https://news.ycombinator.com/item?id=50808749" target="_blank" rel="noopener noreferrer">Ask HN: I&#x27;m burned out</a></h3>
-                <p class="briefing-summary">I don&#x27;t think I&#x27;m alone, or at least I don&#x27;t want to think that I am, when I say that I&#x27;m equally excited about all the things that AI, agentic coding, and frontier models are allowing us to do. Yet at the same time, I don&#x27;t think I&#x27;ve been this burnt out in my entire career.</p>
-                
-                <div class="briefing-actions"><a href="https://news.ycombinator.com/item?id=50808749" target="_blank" rel="noopener noreferrer">Read Source (news.ycombinator.com) ↗</a><span>810 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Ask+burned+out" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
-              </div>
-            </article>
-            
-            <article class="briefing-item" data-category="Engineering">
-              <div class="briefing-num">08</div>
-              <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-08</span></div>
-                <h3><a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener noreferrer">On Donald Knuth’s lecture “Claude and The Art of Computer Programming”</a></h3>
-                
-                
-                <div class="briefing-actions"><a href="https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end" target="_blank" rel="noopener noreferrer">Read Source (lesswrong.com) ↗</a><a href="https://news.ycombinator.com/item?id=50809071" target="_blank" rel="noopener noreferrer">HN Discussion (810 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Donald+Knuth+lecture+Claude+Art" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions">
+                  <a href="https://huggingface.co/papers/2612.09708" target="_blank" rel="noopener noreferrer">Read Source ↗</a>
+                </div>
               </div>
             </article>
             
             <article class="briefing-item" data-category="Lab Release">
-              <div class="briefing-num">09</div>
+              <div class="briefing-num">04</div>
               <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Lab Release</span><span>·</span><span>Simon Willison (AI</span><span>·</span><span>2026-12-08</span></div>
+                <div class="briefing-meta"><span class="briefing-tag">Lab Release</span><span>·</span><span>Simon Willison (AI)</span><span>·</span><span>2026-12-08</span></div>
                 <h3><a href="https://simonwillison.net/2026/Dec/8/earshot/" target="_blank" rel="noopener noreferrer">Earshot: speech to text that stays on your device</a></h3>
                 <p class="briefing-summary">Earshot: speech to text that stays on your device I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser... ... or so I thought.</p>
-                
-                <div class="briefing-actions"><a href="https://simonwillison.net/2026/Dec/8/earshot/" target="_blank" rel="noopener noreferrer">Read Source (simonwillison.net) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Earshot+speech+text+stays+your" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions">
+                  <a href="https://simonwillison.net/2026/Dec/8/earshot/" target="_blank" rel="noopener noreferrer">Read Source ↗</a>
+                </div>
               </div>
             </article>
             
             <article class="briefing-item" data-category="Lab Release">
-              <div class="briefing-num">10</div>
+              <div class="briefing-num">05</div>
               <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Lab Release</span><span>·</span><span>Simon Willison (AI</span><span>·</span><span>2026-12-08</span></div>
+                <div class="briefing-meta"><span class="briefing-tag">Lab Release</span><span>·</span><span>Simon Willison (AI)</span><span>·</span><span>2026-12-08</span></div>
                 <h3><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener noreferrer">Quoting Anthropic</a></h3>
                 <p class="briefing-summary">Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.</p>
-                
-                <div class="briefing-actions"><a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener noreferrer">Read Source (simonwillison.net) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Quoting+Anthropic" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions">
+                  <a href="https://simonwillison.net/2026/Dec/8/anthropic/" target="_blank" rel="noopener noreferrer">Read Source ↗</a>
+                </div>
               </div>
-            </article>
-            </div>
-
-    
-
-    <div class="two-col">
-      <section id="x-highlights">
-        <div class="section-head">
-          <h2>II. Researcher Threads on X</h2>
-          <span>CURATED THREADS</span>
-        </div>
-        <div class="note-list">
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>@karpathy</strong>
-                <span>640 pts</span>
-              </div>
-              <h4 class="note-title"><a href="https://x.com/karpathy/status/1937902205765607626" target="_blank" rel="noopener noreferrer">Andrej Karpathy (@karpathy): Context Engineering vs Prompt Engineering for Agentic LLMs</a></h4>
-              <p class="note-body">Argues that industrial LLM applications depend on systematic context engineering—packing the right task descriptions, retrieved evidence, tool schemas, and state history into the working context window—rather than ad-hoc single-turn prompt phrasing.</p>
-              <div class="note-links"><a href="https://x.com/karpathy/status/1937902205765607626" target="_blank" rel="noopener noreferrer">Read Thread on X ↗</a></div>
             </article>
             
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>@AnthropicAI</strong>
-                <span>520 pts</span>
-              </div>
-              <h4 class="note-title"><a href="https://x.com/AnthropicAI/status/1861079734955679883" target="_blank" rel="noopener noreferrer">Anthropic (@AnthropicAI): Scaling Model Context Protocol (MCP) &amp; Sandboxed Tool Execution</a></h4>
-              <p class="note-body">Details how standardized Model Context Protocol (MCP) servers decouple frontier coding agents from custom data-source integrations while enforcing explicit permission boundaries on tool execution.</p>
-              <div class="note-links"><a href="https://x.com/AnthropicAI/status/1861079734955679883" target="_blank" rel="noopener noreferrer">Read Thread on X ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>@OpenAI</strong>
-                <span>485 pts</span>
-              </div>
-              <h4 class="note-title"><a href="https://x.com/OpenAI/status/1869083124912345601" target="_blank" rel="noopener noreferrer">OpenAI (@OpenAI): Verifiable Rewards &amp; Test-Time Compute Scaling in Reasoning Models</a></h4>
-              <p class="note-body">Breaks down how reinforcement fine-tuning over programmatic graders and extended chain-of-thought allocation improves reliability on repository-scale debugging and formal synthesis benchmarks.</p>
-              <div class="note-links"><a href="https://x.com/OpenAI/status/1869083124912345601" target="_blank" rel="noopener noreferrer">Read Thread on X ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>@GoogleDeepMind</strong>
-                <span>430 pts</span>
-              </div>
-              <h4 class="note-title"><a href="https://x.com/GoogleDeepMind/status/1866869393031418066" target="_blank" rel="noopener noreferrer">Google DeepMind (@GoogleDeepMind): Low-Latency Agentic Orchestration with Gemini</a></h4>
-              <p class="note-body">Highlights architectural optimizations in Gemini for parallel tool invocation, long-context KV-cache reuse, and grounded multi-step planning across code, browser, and terminal environments.</p>
-              <div class="note-links"><a href="https://x.com/GoogleDeepMind/status/1866869393031418066" target="_blank" rel="noopener noreferrer">Read Thread on X ↗</a></div>
-            </article>
-            </div>
-      </section>
-      <section id="podcast-highlights">
-        <div class="section-head">
-          <h2>III. Audio &amp; Podcast Briefings</h2>
-          <span><a href="podcasts.html" style="color:var(--accent);text-decoration:none;">FULL PODCAST DIRECTORY →</a></span>
-        </div>
-        <div class="note-list">
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>Generative AI 101</strong>
-                <span>13m</span>
-              </div>
-              <h4 class="note-title"><a href="https://generativeai101.podbean.com/e/ai-building-ai-anthropics-14-day-speed-limit/" target="_blank" rel="noopener noreferrer">AI Building AI: Anthropic&#x27;s 14 Day Speed Limit</a></h4>
-              <p class="note-body">Artificial intelligence is now helping build its own successors, and one of the world&#x27;s leading AI labs has decided to tap the brakes.</p>
-              <div class="note-links"><a href="https://generativeai101.podbean.com/e/ai-building-ai-anthropics-14-day-speed-limit/" target="_blank" rel="noopener noreferrer">Listen Episode ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>AI Optic: Anthropic &amp; OpenAI News</strong>
-                <span>22m</span>
-              </div>
-              <h4 class="note-title"><a href="https://rss.art19.com/episodes/bece13b8-6e77-4259-8201-f0c2303d5573.mp3?rss_browser=BAhJIhdHZW5BSUxlYXJuaW5nQWdlbnQGOgZFVA%3D%3D--887b1bb06956bf99264f9042be7a6ee5fd1acaeb" target="_blank" rel="noopener noreferrer">Claude Outage, AI Freeze and OpenAI&#x27;s Revenue Focus</a></h4>
-              <p class="note-body">In this episode, we cover Claude being down for an hour and Dario&#x27;s support for a two-year global AI freeze. We also look at OpenAI&#x27;s focus on revenue.</p>
-              <div class="note-links"><a href="https://rss.art19.com/episodes/bece13b8-6e77-4259-8201-f0c2303d5573.mp3?rss_browser=BAhJIhdHZW5BSUxlYXJuaW5nQWdlbnQGOgZFVA%3D%3D--887b1bb06956bf99264f9042be7a6ee5fd1acaeb" target="_blank" rel="noopener noreferrer">Listen Episode ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>The TWIML AI Podcast</strong>
-                <span>1h 3m</span>
-              </div>
-              <h4 class="note-title"><a href="https://twimlai.com/podcast/twimlai/hidden-attention-tax-ai-video-generation" target="_blank" rel="noopener noreferrer">The Hidden Attention Tax in AI Video Generation with Mohsen Ghafoorian - #788</a></h4>
-              <p class="note-body">Self-attention dominates the compute bill for AI video. On Wan 14B it takes more than 86%, and its cost grows with the square of the token count.</p>
-              <div class="note-links"><a href="https://twimlai.com/podcast/twimlai/hidden-attention-tax-ai-video-generation" target="_blank" rel="noopener noreferrer">Listen Episode ↗</a></div>
-            </article>
-            </div>
-      </section>
-    </div>
-
-    <section id="tech-talks">
-      <div class="section-head">
-        <h2>IV. Tech Talks &amp; Keynotes</h2>
-        <span><a href="tech-talks.html" style="color:var(--accent);text-decoration:none;">FULL TECH TALKS DIRECTORY →</a></span>
       </div>
-      <div class="note-list">
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>Google Cloud Tech</strong>
-                <span>2026-12-08</span>
-              </div>
-              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=vY26GE8UY0o" target="_blank" rel="noopener noreferrer">Monitoring &amp; Optimizing Production AI with Datadog &amp; Google Cloud Vertex AI</a></h4>
-              <p class="note-body">Resource link:* * Google Cloud Marketplace → Building and experimenting with AI agents is straightforward, but running them in production reliably, securely, and cost-effectively is where engineering teams face their biggest hurdles.</p>
-              <div class="note-links"><a href="https://www.youtube.com/watch?v=vY26GE8UY0o" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>IBM Technology</strong>
-                <span>2026-12-08</span>
-              </div>
-              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=jWO6xPTQ2ac" target="_blank" rel="noopener noreferrer">Pick a Side: AI Edition | AGI, ASI, Prompt Injection &amp; Other AI Debates</a></h4>
-              <p class="note-body">Learn more about the Different Types of Artificial Intelligence here → Five AI questions. Two experts. No sitting on the fence.</p>
-              <div class="note-links"><a href="https://www.youtube.com/watch?v=jWO6xPTQ2ac" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>The Pragmatic Engineer</strong>
-                <span>2026-12-08</span>
-              </div>
-              <h4 class="note-title"><a href="https://www.youtube.com/shorts/6SADEAoCELA" target="_blank" rel="noopener noreferrer">Only 16 shards for all of GitHub</a></h4>
-              <p class="note-body">with Maude Lemaire, Principal Engineer at GitHub, Author of Refactoring at Scale See the full episode on The Pragmatic Engineer Podcast.</p>
-              <div class="note-links"><a href="https://www.youtube.com/shorts/6SADEAoCELA" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>Andrej Karpathy</strong>
-                <span>2025-02-27</span>
-              </div>
-              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=EWvNQjAaOHw" target="_blank" rel="noopener noreferrer">How I use LLMs</a></h4>
-              <p class="note-body">The example-driven, practical walkthrough of Large Language Models and their growing list of related features, as a new entry to my general audience series on LLMs. In this more practical followup, I take you through the many ways I use LLMs in my own life.</p>
-              <div class="note-links"><a href="https://www.youtube.com/watch?v=EWvNQjAaOHw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>YouTube (via Hacker News)</strong>
-                <span>2026-11-13</span>
-              </div>
-              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=IRK8h67ol7Q" target="_blank" rel="noopener noreferrer">Jonathan Blow – If AI solved coding, why is my software still the same?</a></h4>
-              <p class="note-body">High-signal technical lecture on Jonathan Blow – If AI solved coding, why is my software still the same?, highlighted by the AI engineering community on Hacker News (499 pts).</p>
-              <div class="note-links"><a href="https://www.youtube.com/watch?v=IRK8h67ol7Q" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>IBM Developer</strong>
-                <span>2026-11-08</span>
-              </div>
-              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=-WXzgIFcNK0" target="_blank" rel="noopener noreferrer">Building Enterprise AI Workflows with IBM Granite &amp; watsonx.ai Flows Engine</a></h4>
-              <p class="note-body">Technical deep-dive into building low-latency enterprise RAG and tool-calling pipelines using open-weight IBM Granite foundation models and declarative flow orchestration in watsonx.ai.</p>
-              <div class="note-links"><a href="https://www.youtube.com/watch?v=-WXzgIFcNK0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>Stanford Online (CS25)</strong>
-                <span>2026-11-07</span>
-              </div>
-              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=XfpMkf4rD6E" target="_blank" rel="noopener noreferrer">Stanford CS25: Transformers United — Frontier Reasoning &amp; Post-Training Architectures</a></h4>
-              <p class="note-body">Stanford CS25 seminar examining how scaling test-time compute, reinforcement fine-tuning, and verifier-guided search enable transformer architectures to solve complex mathematical and multi-step reasoning problems.</p>
-              <div class="note-links"><a href="https://www.youtube.com/watch?v=XfpMkf4rD6E" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-            </article>
-            
-            <article class="note-item">
-              <div class="note-kicker">
-                <strong>LangChain</strong>
-                <span>2026-11-06</span>
-              </div>
-              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=sVcwVQRHIc8" target="_blank" rel="noopener noreferrer">RAG From Scratch: Query Translation, Routing, RAPTOR &amp; Corrective RAG</a></h4>
-              <p class="note-body">End-to-end engineering tutorial covering multi-query decomposition, semantic routing, hierarchical RAPTOR indexing, and self-reflective Corrective RAG (CRAG) grading loops.</p>
-              <div class="note-links"><a href="https://www.youtube.com/watch?v=sVcwVQRHIc8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
-            </article>
-            </div>
-    </section>
-
-    <section id="guides">
-      <div class="section-head">
-        <h2>V. Evergreen Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
-      </div>
-      <div class="guide-list">
-        
-            <article class="guide-card">
-              <div class="guide-kicker">
-                <span>14 · Retrieval &amp; Decoding</span>
-                <span class="muted">· 7 min read</span>
-              </div>
-              <h3><a href="guide-multimodal-document-pipelines.html">Multimodal &amp; Document Intelligence Pipelines: Layout-Aware Parsing, Vision-Language Models, and Visual Retrieval</a></h3>
-              <p class="briefing-summary">How to build accurate, cost-bounded ingestion pipelines for complex PDFs, tables, charts, and scanned forms without losing spatial structure or blowing up vision token budgets.</p>
-            </article>
-            
-            <article class="guide-card">
-              <div class="guide-kicker">
-                <span>13 · Retrieval &amp; Decoding</span>
-                <span class="muted">· 7 min read</span>
-              </div>
-              <h3><a href="guide-agent-memory-architectures.html">Agent Memory Architectures: Episodic, Semantic, and Procedural State Across Sessions</a></h3>
-              <p class="briefing-summary">How to design persistent, tenant-isolated agent memory with temporal decay, contradiction resolution, and bounded retrieval budgets that avoid context pollution.</p>
-            </article>
-            
-            <article class="guide-card">
-              <div class="guide-kicker">
-                <span>12 · Evals &amp; Training</span>
-                <span class="muted">· 7 min read</span>
-              </div>
-              <h3><a href="guide-post-training-lora-rlvr.html">Post-Training &amp; Fine-Tuning in Practice: SFT, LoRA, DPO, and Verifiable-Reward RL (GRPO/RLVR)</a></h3>
-              <p class="briefing-summary">A practitioner&#x27;s decision framework for choosing between prompting, LoRA/QLoRA SFT, preference alignment, and verifiable-reward RL—and avoiding dataset collapse.</p>
-            </article>
-            
-            <article class="guide-card">
-              <div class="guide-kicker">
-                <span>11 · Evals &amp; Training</span>
-                <span class="muted">· 7 min read</span>
-              </div>
-              <h3><a href="guide-llm-observability-tracing.html">LLM Observability, Tracing &amp; Production Telemetry: OpenTelemetry GenAI, Cost Attribution, and Eval Flywheels</a></h3>
-              <p class="briefing-summary">How to instrument multi-step LLM and agent workloads with vendor-neutral OpenTelemetry spans, accurate token economics, PII redaction, and closed-loop online evaluations.</p>
-            </article>
-            
-            <article class="guide-card">
-              <div class="guide-kicker">
-                <span>10 · Agents &amp; Security</span>
-                <span class="muted">· 7 min read</span>
-              </div>
-              <h3><a href="guide-multi-agent-orchestration.html">Multi-Agent Orchestration &amp; Handoff Patterns: Supervisor Graphs, Shared State, and Failure Isolation</a></h3>
-              <p class="briefing-summary">How to design bounded multi-agent topologies with explicit state schemas, deterministic handoff contracts, and circuit breakers that prevent cascading tool failures.</p>
-            </article>
-            
-            <article class="guide-card">
-              <div class="guide-kicker">
-                <span>09 · Inference &amp; Serving</span>
-                <span class="muted">· 8 min read</span>
-              </div>
-              <h3><a href="guide-vllm-sglang-serving.html">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a></h3>
-              <p class="briefing-summary">Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.</p>
-            </article>
-            
+      <div class="section-footer-cta">
+        <a href="2026-12-09.html">Read Full Daily Issue (2026-12-09) →</a>
       </div>
     </section>
 
-    <section id="archive">
+    <section id="archive" aria-label="Past Issues Archive">
       <div class="section-head">
-        <h2>VI. Past Issues Archive</h2>
+        <h2>IV. Past Issues Archive</h2>
         <span>34 EDITIONS PUBLISHED</span>
       </div>
       <table class="archive-table">
@@ -1856,172 +437,172 @@
           
             <tr>
               <td class="archive-date"><a href="2026-12-09.html">2026-12-09 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2612.05657" target="_blank" rel="noopener noreferrer">HarnessTax: How Much Does the Harness Matter for Coding Agents?</a> · <a href="https://huggingface.co/papers/2612.12517" target="_blank" rel="noopener noreferrer">Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model</a> · <a href="https://huggingface.co/papers/2612.11712" target="_blank" rel="noopener noreferrer">Code Any Shape: Feedforward 3D Program Generation from a Single Image</a></td>
+              <td class="archive-leads">HarnessTax: How Much Does the Harness Matter for Coding Agents? · Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model · Code Any Shape: Feedforward 3D Program Generation from a Single Image</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-12-08.html">2026-12-08 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2612.05429" target="_blank" rel="noopener noreferrer">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming</a> · <a href="https://huggingface.co/papers/2612.11222" target="_blank" rel="noopener noreferrer">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</a> · <a href="https://huggingface.co/papers/2612.05701" target="_blank" rel="noopener noreferrer">Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots</a></td>
+              <td class="archive-leads">Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming · Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds · Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-12-07.html">2026-12-07 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2612.05810" target="_blank" rel="noopener noreferrer">Probabilistic Transformers for Generative Models</a> · <a href="https://huggingface.co/papers/2612.07395" target="_blank" rel="noopener noreferrer">MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</a> · <a href="https://huggingface.co/papers/2612.03822" target="_blank" rel="noopener noreferrer">Inverse VFX: Recovering Executable Effect Trees from Text and Video</a></td>
+              <td class="archive-leads">Probabilistic Transformers for Generative Models · MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale · Inverse VFX: Recovering Executable Effect Trees from Text and Video</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-12-06.html">2026-12-06 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.40817" target="_blank" rel="noopener noreferrer">CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning</a> · <a href="https://huggingface.co/papers/2612.05210" target="_blank" rel="noopener noreferrer">SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding</a> · <a href="https://huggingface.co/papers/2612.05233" target="_blank" rel="noopener noreferrer">Compatible Multimodal Continual Learning Across Model Upgrades</a></td>
+              <td class="archive-leads">CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning · SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding · Compatible Multimodal Continual Learning Across Model Upgrades</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-12-05.html">2026-12-05 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2612.05524" target="_blank" rel="noopener noreferrer">AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression</a> · <a href="https://huggingface.co/papers/2612.06137" target="_blank" rel="noopener noreferrer">Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</a> · <a href="https://huggingface.co/papers/2612.06310" target="_blank" rel="noopener noreferrer">Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing</a></td>
+              <td class="archive-leads">AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression · Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents · Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-12-04.html">2026-12-04 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2612.00725" target="_blank" rel="noopener noreferrer">PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act</a> · <a href="https://huggingface.co/papers/2612.05086" target="_blank" rel="noopener noreferrer">Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky</a> · <a href="https://huggingface.co/papers/2612.06322" target="_blank" rel="noopener noreferrer">Agentic Geometric Perception</a></td>
+              <td class="archive-leads">PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act · Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky · Agentic Geometric Perception</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-12-03.html">2026-12-03 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2612.02431" target="_blank" rel="noopener noreferrer">EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback</a> · <a href="https://huggingface.co/papers/2612.02452" target="_blank" rel="noopener noreferrer">CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models</a> · <a href="https://huggingface.co/papers/2612.02403" target="_blank" rel="noopener noreferrer">DominoPlanner: Making Physical Dynamics Programmable in Video Generation</a></td>
+              <td class="archive-leads">EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback · CohereWorld: Reinforcing Spatial and Long-Horizon Consistency in Interactive World Models · DominoPlanner: Making Physical Dynamics Programmable in Video Generation</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-12-02.html">2026-12-02 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2612.02428" target="_blank" rel="noopener noreferrer">Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</a> · <a href="https://huggingface.co/papers/2612.02442" target="_blank" rel="noopener noreferrer">Freehand: The Bitter Lesson Comes to Agent Harnesses</a> · <a href="https://huggingface.co/papers/2611.41901" target="_blank" rel="noopener noreferrer">EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training</a></td>
+              <td class="archive-leads">Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond · Freehand: The Bitter Lesson Comes to Agent Harnesses · EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-12-01.html">2026-12-01 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.41909" target="_blank" rel="noopener noreferrer">Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation</a> · <a href="https://huggingface.co/papers/2611.38800" target="_blank" rel="noopener noreferrer">AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?</a> · <a href="https://huggingface.co/papers/2611.40926" target="_blank" rel="noopener noreferrer">Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory</a></td>
+              <td class="archive-leads">Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation · AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt? · Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-30.html">2026-11-30 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.29912" target="_blank" rel="noopener noreferrer">SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems</a> · <a href="https://huggingface.co/papers/2611.32172" target="_blank" rel="noopener noreferrer">MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera&#x27;s Log Curve?</a> · <a href="https://huggingface.co/papers/2611.24578" target="_blank" rel="noopener noreferrer">BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization</a></td>
+              <td class="archive-leads">SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems · MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera&#x27;s Log Curve? · BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-29.html">2026-11-29 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.34290" target="_blank" rel="noopener noreferrer">StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation</a> · <a href="https://huggingface.co/papers/2611.34852" target="_blank" rel="noopener noreferrer">DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents</a> · <a href="https://huggingface.co/papers/2611.34693" target="_blank" rel="noopener noreferrer">ShowNow: Fine-Grained Speculative Streaming for Responsive World Models</a></td>
+              <td class="archive-leads">StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation · DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents · ShowNow: Fine-Grained Speculative Streaming for Responsive World Models</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-28.html">2026-11-28 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.34813" target="_blank" rel="noopener noreferrer">Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models</a> · <a href="https://huggingface.co/papers/2611.31619" target="_blank" rel="noopener noreferrer">What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models</a> · <a href="https://huggingface.co/papers/2611.28732" target="_blank" rel="noopener noreferrer">Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts</a></td>
+              <td class="archive-leads">Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models · What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models · Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-27.html">2026-11-27 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.34051" target="_blank" rel="noopener noreferrer">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability</a> · <a href="https://huggingface.co/papers/2611.34232" target="_blank" rel="noopener noreferrer">OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms</a> · <a href="https://huggingface.co/papers/2611.34457" target="_blank" rel="noopener noreferrer">ProxyGenBench: Benchmarking Proxy-Guided Video Generation</a></td>
+              <td class="archive-leads">Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability · OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms · ProxyGenBench: Benchmarking Proxy-Guided Video Generation</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-26.html">2026-11-26 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.34849" target="_blank" rel="noopener noreferrer">Real2SimLab: A Unified Platform for Real-to-Simulation Transfer</a> · <a href="https://huggingface.co/papers/2611.34575" target="_blank" rel="noopener noreferrer">Sage-Med: Scaling Medical Multimodal Intelligence</a> · <a href="https://huggingface.co/papers/2611.34923" target="_blank" rel="noopener noreferrer">Mixture-of-Loops Transformer</a></td>
+              <td class="archive-leads">Real2SimLab: A Unified Platform for Real-to-Simulation Transfer · Sage-Med: Scaling Medical Multimodal Intelligence · Mixture-of-Loops Transformer</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-25.html">2026-11-25 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.12164" target="_blank" rel="noopener noreferrer">Let the Fixer Decide: Training a Code Localizer from the Fixer&#x27;s Likelihood</a> · <a href="https://huggingface.co/papers/2611.31358" target="_blank" rel="noopener noreferrer">Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation</a> · <a href="https://huggingface.co/papers/2611.25848" target="_blank" rel="noopener noreferrer">Interpretable Prototype-Conditioned Adaptation for Weather Forecasting</a></td>
+              <td class="archive-leads">Let the Fixer Decide: Training a Code Localizer from the Fixer&#x27;s Likelihood · Nemotron-Labs-VisualCreation: Pixel as Code for Agentic Visual Creation · Interpretable Prototype-Conditioned Adaptation for Weather Forecasting</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-24.html">2026-11-24 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.27193" target="_blank" rel="noopener noreferrer">cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction</a> · <a href="https://huggingface.co/papers/2611.27963" target="_blank" rel="noopener noreferrer">Non-penetrating World Models</a> · <a href="https://huggingface.co/papers/2611.29897" target="_blank" rel="noopener noreferrer">Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control</a></td>
+              <td class="archive-leads">cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction · Non-penetrating World Models · Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-23.html">2026-11-23 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.26073" target="_blank" rel="noopener noreferrer">AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators</a> · <a href="https://huggingface.co/papers/2611.25387" target="_blank" rel="noopener noreferrer">TuringSpace: Grounding Spatial Intelligence in Action with Interactive CAPTCHAs</a> · <a href="https://huggingface.co/papers/2611.26414" target="_blank" rel="noopener noreferrer">ZeroVLN: Learning to Navigate without Supervised Fine-Tuning of the VLM Brain</a></td>
+              <td class="archive-leads">AltRA-Test: An Alternative Annotator Test for LLM Judges Without Shared Annotators · TuringSpace: Grounding Spatial Intelligence in Action with Interactive CAPTCHAs · ZeroVLN: Learning to Navigate without Supervised Fine-Tuning of the VLM Brain</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-22.html">2026-11-22 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.26629" target="_blank" rel="noopener noreferrer">Posterior Matching Distillation</a> · <a href="https://huggingface.co/papers/2611.26595" target="_blank" rel="noopener noreferrer">Coda-DaVinci: Reimagining Video Generation with Code2Video</a> · <a href="https://huggingface.co/papers/2611.21383" target="_blank" rel="noopener noreferrer">The Mask Is Not the Object: Volumetric Supervision for 3D Gaussian Segmentation</a></td>
+              <td class="archive-leads">Posterior Matching Distillation · Coda-DaVinci: Reimagining Video Generation with Code2Video · The Mask Is Not the Object: Volumetric Supervision for 3D Gaussian Segmentation</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-21.html">2026-11-21 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.21373" target="_blank" rel="noopener noreferrer">WeVisForensics: Self-Evolving Agent for Omni AI-Generated Video Detection</a> · <a href="https://huggingface.co/papers/2611.26444" target="_blank" rel="noopener noreferrer">Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation</a> · <a href="https://huggingface.co/papers/2611.26590" target="_blank" rel="noopener noreferrer">Probing the &quot;Conscious&quot; Mind: Selective Access and Global Workspace in Vision-Language Models</a></td>
+              <td class="archive-leads">WeVisForensics: Self-Evolving Agent for Omni AI-Generated Video Detection · Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation · Probing the &quot;Conscious&quot; Mind: Selective Access and Global Workspace in Vision-Language Models</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-20.html">2026-11-20 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.24738" target="_blank" rel="noopener noreferrer">Jeveration: System One Models Now Generate</a> · <a href="https://huggingface.co/papers/2611.23068" target="_blank" rel="noopener noreferrer">The Resolution Hypothesis: Agent Evolution&#x27;s Key Is Identifying Improvements</a> · <a href="https://huggingface.co/papers/2611.21366" target="_blank" rel="noopener noreferrer">ALIVE: Making Streaming Video Models Interactive</a></td>
+              <td class="archive-leads">Jeveration: System One Models Now Generate · The Resolution Hypothesis: Agent Evolution&#x27;s Key Is Identifying Improvements · ALIVE: Making Streaming Video Models Interactive</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-19.html">2026-11-19 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.22115" target="_blank" rel="noopener noreferrer">TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks</a> · <a href="https://huggingface.co/papers/2611.17621" target="_blank" rel="noopener noreferrer">AscendGYM: A Cost-Aware Kernel Optimization Benchmark for Real-World Workloads on Ascend NPUs</a> · <a href="https://huggingface.co/papers/2611.22055" target="_blank" rel="noopener noreferrer">Weight-Space Programming Doesn&#x27;t Need Transformers</a></td>
+              <td class="archive-leads">TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks · AscendGYM: A Cost-Aware Kernel Optimization Benchmark for Real-World Workloads on Ascend NPUs · Weight-Space Programming Doesn&#x27;t Need Transformers</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-18.html">2026-11-18 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.21072" target="_blank" rel="noopener noreferrer">Sage S2.1 Flash Technical Report</a> · <a href="https://huggingface.co/papers/2611.21218" target="_blank" rel="noopener noreferrer">InclusionMed: Benchmarking AI for Inclusive Healthcare</a> · <a href="https://huggingface.co/papers/2611.21003" target="_blank" rel="noopener noreferrer">K2-Horizon: A Frontier Fleet of Open Source Language Models</a></td>
+              <td class="archive-leads">Sage S2.1 Flash Technical Report · InclusionMed: Benchmarking AI for Inclusive Healthcare · K2-Horizon: A Frontier Fleet of Open Source Language Models</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-17.html">2026-11-17 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.18359" target="_blank" rel="noopener noreferrer">Envisioning Agentic Robotics: A New Era of Robotic Systems</a> · <a href="https://huggingface.co/papers/2611.18397" target="_blank" rel="noopener noreferrer">Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent</a> · <a href="https://huggingface.co/papers/2611.15789" target="_blank" rel="noopener noreferrer">VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender</a></td>
+              <td class="archive-leads">Envisioning Agentic Robotics: A New Era of Robotic Systems · Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent · VibePrevisBench: Evaluating Agentic Coding for 4D Scene Generation in Blender</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-16.html">2026-11-16 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.17060" target="_blank" rel="noopener noreferrer">Ropedia Xperience 2: A Gold Standard for Scaling Physical AI Environments and Behaviors</a> · <a href="https://huggingface.co/papers/2611.17331" target="_blank" rel="noopener noreferrer">TTB: Test-time Baking for Efficient Rendering of Decoder-only View Synthesis Models</a> · <a href="https://huggingface.co/papers/2608.22237" target="_blank" rel="noopener noreferrer">Read Less, Solve More: Token-Efficient Sparse Reading of External Content for AI Agents</a></td>
+              <td class="archive-leads">Ropedia Xperience 2: A Gold Standard for Scaling Physical AI Environments and Behaviors · TTB: Test-time Baking for Efficient Rendering of Decoder-only View Synthesis Models · Read Less, Solve More: Token-Efficient Sparse Reading of External Content for AI Agents</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-15.html">2026-11-15 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.15131" target="_blank" rel="noopener noreferrer">Duo: A Reciprocal World Model for Full-Duplex Interaction</a> · <a href="https://huggingface.co/papers/2611.15844" target="_blank" rel="noopener noreferrer">Open Vision Banana: A Fully Open Recipe for Generative Visual Perception</a> · <a href="https://huggingface.co/papers/2611.17167" target="_blank" rel="noopener noreferrer">Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents</a></td>
+              <td class="archive-leads">Duo: A Reciprocal World Model for Full-Duplex Interaction · Open Vision Banana: A Fully Open Recipe for Generative Visual Perception · Actor, Judge, or Teacher? Understanding Decision Models in Long-Horizon Agents</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-14.html">2026-11-14 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.15777" target="_blank" rel="noopener noreferrer">SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models</a> · <a href="https://huggingface.co/papers/2611.14815" target="_blank" rel="noopener noreferrer">BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model</a> · <a href="https://huggingface.co/papers/2611.16748" target="_blank" rel="noopener noreferrer">PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models</a></td>
+              <td class="archive-leads">SO-Arena: Benchmarking the Capability Spectrum and Reliability of System One Models · BirdDreams: Joint Perspective and BEV Video Generation for a Plausible, Reactive Driving World Model · PhysLoop: Harnessing LLMs&#x27; Physics Awareness for Self-Improving Video Generation Models</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-13.html">2026-11-13 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.13001" target="_blank" rel="noopener noreferrer">One Table, Many Queries: Benchmarking Generalist Tabular Models Across Generation, Imputation, and Prediction</a> · <a href="https://huggingface.co/papers/2610.40394" target="_blank" rel="noopener noreferrer">Scaling Mathematical Proof Supervision from Structured Textbooks</a> · <a href="https://huggingface.co/papers/2611.13410" target="_blank" rel="noopener noreferrer">SteerDistill: Quantizing LLM Agents via Closed-Loop Teacher Steering</a></td>
+              <td class="archive-leads">One Table, Many Queries: Benchmarking Generalist Tabular Models Across Generation, Imputation, and Prediction · Scaling Mathematical Proof Supervision from Structured Textbooks · SteerDistill: Quantizing LLM Agents via Closed-Loop Teacher Steering</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-12.html">2026-11-12 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.14210" target="_blank" rel="noopener noreferrer">Tree-Ising: Repairing Language Models with Bit-Level Ising Edits</a> · <a href="https://huggingface.co/papers/2611.14033" target="_blank" rel="noopener noreferrer">Few-Step Streaming Video Generation via Condition Shifting</a> · <a href="https://huggingface.co/papers/2611.12885" target="_blank" rel="noopener noreferrer">World In-Context Learning for Agentic Robot Manipulation</a></td>
+              <td class="archive-leads">Tree-Ising: Repairing Language Models with Bit-Level Ising Edits · Few-Step Streaming Video Generation via Condition Shifting · World In-Context Learning for Agentic Robot Manipulation</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-11.html">2026-11-11 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.12806" target="_blank" rel="noopener noreferrer">Learning Heterogeneous Tactile Representation for General Dexterous Manipulation</a> · <a href="https://huggingface.co/papers/2611.10771" target="_blank" rel="noopener noreferrer">WorldFoundry: Towards Unified Infrastructure for World Intelligence</a> · <a href="https://huggingface.co/papers/2611.12762" target="_blank" rel="noopener noreferrer">Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery</a></td>
+              <td class="archive-leads">Learning Heterogeneous Tactile Representation for General Dexterous Manipulation · WorldFoundry: Towards Unified Infrastructure for World Intelligence · Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-10.html">2026-11-10 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.08264" target="_blank" rel="noopener noreferrer">SplatAnything: Gaussian Spacing Normalization for Feed-forward 3DGS across Arbitrary Scenes</a> · <a href="https://huggingface.co/papers/2611.06043" target="_blank" rel="noopener noreferrer">Confucius4-R2T2: A Stable-Prefix Streaming ASR Model for Real Real-Time Transcription</a> · <a href="https://huggingface.co/papers/2611.03953" target="_blank" rel="noopener noreferrer">P^2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors</a></td>
+              <td class="archive-leads">SplatAnything: Gaussian Spacing Normalization for Feed-forward 3DGS across Arbitrary Scenes · Confucius4-R2T2: A Stable-Prefix Streaming ASR Model for Real Real-Time Transcription · P^2-MOPD: Accelerating Multi-Teacher On-Policy Distillation via Parameter Priors</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-09.html">2026-11-09 →</a></td>
-              <td class="archive-leads"><a href="https://huggingface.co/papers/2611.00883" target="_blank" rel="noopener noreferrer">Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand</a> · <a href="https://huggingface.co/papers/2611.07392" target="_blank" rel="noopener noreferrer">WeLM-Image: A Unified Image Generation Model towards Visual Intelligence</a> · <a href="https://huggingface.co/papers/2611.06741" target="_blank" rel="noopener noreferrer">TailSteer: Trajectory-Tail Steering for Drift-Resistant Multi-turn Image Editing</a></td>
+              <td class="archive-leads">Random Is Almost Enough? Stable and Low-Cost Benchmark Compression via BestRand · WeLM-Image: A Unified Image Generation Model towards Visual Intelligence · TailSteer: Trajectory-Tail Steering for Drift-Resistant Multi-turn Image Editing</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-08.html">2026-11-08 →</a></td>
-              <td class="archive-leads"><a href="https://github.com/anthropics/claude-code/issues/107757" target="_blank" rel="noopener noreferrer">Claude Code sends your email address to websites</a> · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" target="_blank" rel="noopener noreferrer">Gemini 4 Carbon</a> · <a href="https://news.ycombinator.com/item?id=50363461" target="_blank" rel="noopener noreferrer">Tell HN: Gemini trains on chat history, even for subscribers (personal accounts)</a></td>
+              <td class="archive-leads">Claude Code sends your email address to websites · Gemini 4 Carbon · Tell HN: Gemini trains on chat history, even for subscribers (personal accounts)</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-07.html">2026-11-07 →</a></td>
-              <td class="archive-leads"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" target="_blank" rel="noopener noreferrer">Gemini 4 Carbon (#1 on Artificial Analysis Intelligence Index v5)</a> · <a href="https://github.com/anthropics/claude-code/issues/107757" target="_blank" rel="noopener noreferrer">Claude Code Privacy Issue &amp; Agent Data-Training Policies</a> · <a href="https://news.ycombinator.com/item?id=50366117" target="_blank" rel="noopener noreferrer">Ask HN: What&#x27;s Your Current AI Agentic Setup?</a></td>
+              <td class="archive-leads">Gemini 4 Carbon (#1 on Artificial Analysis Intelligence Index v5) · Claude Code Privacy Issue &amp; Agent Data-Training Policies · Ask HN: What&#x27;s Your Current AI Agentic Setup?</td>
             </tr>
             
             <tr>
               <td class="archive-date"><a href="2026-11-06.html">2026-11-06 →</a></td>
-              <td class="archive-leads"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/" target="_blank" rel="noopener noreferrer">Gemini 4 Carbon (#1 on Artificial Analysis Intelligence Index v5)</a> · <a href="https://github.com/anthropics/claude-code/issues/107757" target="_blank" rel="noopener noreferrer">Claude Code Privacy Issue &amp; Agent Data-Training Policies</a> · <a href="https://news.ycombinator.com/item?id=50366117" target="_blank" rel="noopener noreferrer">Ask HN: What&#x27;s Your Current AI Agentic Setup?</a></td>
+              <td class="archive-leads">Gemini 4 Carbon (#1 on Artificial Analysis Intelligence Index v5) · Claude Code Privacy Issue &amp; Agent Data-Training Policies · Ask HN: What&#x27;s Your Current AI Agentic Setup?</td>
             </tr>
             
         </tbody>

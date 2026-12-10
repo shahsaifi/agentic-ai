@@ -21,6 +21,44 @@ DEFAULT_USER_AGENT = "GenAILearningAgent/0.1 (+https://github.com/genai-learning
 _PROFANITY_RE = re.compile(r"\b(shit|fuck|damn|asshole|bitch|crap|wtf)\b", re.IGNORECASE)
 _ARCHIVE_LINK_RE = re.compile(r"https?://(?:www\.)?archive\.(?:ph|is|today)/\S*", re.IGNORECASE)
 
+_HN_OFFTOPIC_PREFIX_RE = re.compile(r"^\s*(?:ask|tell|show)\s+hn\s*:", re.IGNORECASE)
+_HN_OFFTOPIC_TOPIC_RE = re.compile(
+    r"\b(?:who\s+is\s+hiring|who\s+wants\s+to\s+be\s+hired|freelancer|seeking\s+freelancer|"
+    r"burnout|burnt\s+out|mental\s+health|lifestyle|dating|mortgage|landlord|election|senate|congress)\b",
+    re.IGNORECASE,
+)
+_AI_RELEVANT_KEYWORD_RE = re.compile(
+    r"\b(?:"
+    r"llms?|ai|genai|gpt(?:[-\s]?\d[\w.-]*)?|chatgpt|claude|gemini|gemma|openai|anthropic|deepmind|"
+    r"qwen|llama|deepseek|mistral|nemotron|codex|copilot|"
+    r"transformers?|diffusion|neural|machine\s+learning|deep\s+learning|reinforcement\s+learning|"
+    r"inference|quantiz\w*|agents?|agentic|mcp|rag|vllm|sglang|rlhf|rlvr|grpo|dpo|q?lora|"
+    r"fine-?tun\w*|post-?train\w*|pre-?train\w*|distill\w*|speculative\s+decoding|"
+    r"benchmarks?|embeddings?|multimodal|world[\s-]+(?:action[\s-]+)?models?|foundation\s+models?|"
+    r"pytorch|cuda|triton|hugging\s*face|arxiv|models?|weights|tokens?|reasoning|"
+    r"speech[\s-]+to[\s-]+text|streaming\s+asr|voice\s+models?|coding\s+agents?|"
+    r"kv[\s-]?cache|mamba|deltanet|linear\s+attention|scaling\s+laws?|jailbreak\w*|alignment|"
+    r"embodied|vlm|3dgs|splat\w*|gaussian\s+splatting|context\s+window|prompt\s+cach\w*"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_ai_relevant_title(title: str, url: str = "") -> bool:
+    """Return True if a headline is genuinely relevant to AI/ML/LLM engineering (rejecting off-topic HN noise)."""
+    clean_title = (title or "").strip()
+    if not clean_title:
+        return False
+    if _HN_OFFTOPIC_PREFIX_RE.match(clean_title) and _HN_OFFTOPIC_TOPIC_RE.search(clean_title):
+        return False
+    if _HN_OFFTOPIC_TOPIC_RE.search(clean_title) and not re.search(
+        r"\b(?:llms?|ai|gpt|claude|gemini|openai|anthropic|deepmind|machine\s+learning)\b",
+        clean_title,
+        re.IGNORECASE,
+    ):
+        return False
+    return bool(_AI_RELEVANT_KEYWORD_RE.search(clean_title))
+
 
 def _strip_html(text: str) -> str:
     clean = html.unescape(text or "")
@@ -72,7 +110,7 @@ def fetch_hacker_news_ai(days: int = 2, limit: int = 8) -> List[NewsItem]:
     hits_sorted = sorted(all_hits, key=lambda h: h.get("points", 0) or 0, reverse=True)
     items: List[NewsItem] = []
 
-    for hit in hits_sorted[:limit]:
+    for hit in hits_sorted:
         title = (hit.get("title") or "").strip()
         object_id = hit.get("objectID", "")
         hn_url = f"https://news.ycombinator.com/item?id={object_id}"
@@ -81,7 +119,7 @@ def fetch_hacker_news_ai(days: int = 2, limit: int = 8) -> List[NewsItem]:
         num_comments = hit.get("num_comments", 0)
         created_at = (hit.get("created_at") or "")[:10]
 
-        if not title:
+        if not title or not is_ai_relevant_title(title, story_url):
             continue
 
         summary = f"Hacker News discussion ({points} points, {num_comments} comments). Discussion: {hn_url}"
@@ -102,6 +140,8 @@ def fetch_hacker_news_ai(days: int = 2, limit: int = 8) -> List[NewsItem]:
                 tags=["hackernews", "community"],
             )
         )
+        if len(items) >= limit:
+            break
 
     return items
 
