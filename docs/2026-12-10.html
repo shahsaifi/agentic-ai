@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>PsyPhys-Bench — GenAI Briefing (2026-12-10)</title>
-  <meta name="description" content="GenAI Briefing (2026-12-10): PsyPhys-Bench: Can Vision-Language Models Perceive; Kairos3.2: Steerability-Centric Scaling; Coding2Anything — daily AI research.">
+  <meta name="description" content="GenAI Briefing (2026-12-10): PsyPhys-Bench: Can Vision-Language Models Perceive; Coding2Anything; CausalViT: A Native Causal Vision Encoder — daily AI.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://jabi.io/2026-12-10.html">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -13,13 +13,13 @@
   <meta property="og:site_name" content="The GenAI Briefing">
   <meta property="og:title" content="PsyPhys-Bench — GenAI Briefing (2026-12-10)">
   <meta property="og:url" content="https://jabi.io/2026-12-10.html">
-  <meta property="og:description" content="GenAI Briefing (2026-12-10): PsyPhys-Bench: Can Vision-Language Models Perceive; Kairos3.2: Steerability-Centric Scaling; Coding2Anything — daily AI research.">
+  <meta property="og:description" content="GenAI Briefing (2026-12-10): PsyPhys-Bench: Can Vision-Language Models Perceive; Coding2Anything; CausalViT: A Native Causal Vision Encoder — daily AI.">
   <meta property="og:image" content="https://jabi.io/assets/logo.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="PsyPhys-Bench — GenAI Briefing (2026-12-10)">
-  <meta name="twitter:description" content="GenAI Briefing (2026-12-10): PsyPhys-Bench: Can Vision-Language Models Perceive; Kairos3.2: Steerability-Centric Scaling; Coding2Anything — daily AI research.">
+  <meta name="twitter:description" content="GenAI Briefing (2026-12-10): PsyPhys-Bench: Can Vision-Language Models Perceive; Coding2Anything; CausalViT: A Native Causal Vision Encoder — daily AI.">
   <meta name="twitter:image" content="https://jabi.io/assets/logo.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"The GenAI Briefing — 2026-12-10","headline":"PsyPhys-Bench — GenAI Briefing (2026-12-10)","description":"GenAI Briefing (2026-12-10): PsyPhys-Bench: Can Vision-Language Models Perceive; Kairos3.2: Steerability-Centric Scaling; Coding2Anything — daily AI research.","url":"https://jabi.io/2026-12-10.html","datePublished":"2026-12-10","publisher":{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"},"image":"https://jabi.io/assets/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jabi.io/"},{"@type":"ListItem","position":2,"name":"Issue 2026-12-10","item":"https://jabi.io/2026-12-10.html"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"The GenAI Briefing — 2026-12-10","headline":"PsyPhys-Bench — GenAI Briefing (2026-12-10)","description":"GenAI Briefing (2026-12-10): PsyPhys-Bench: Can Vision-Language Models Perceive; Coding2Anything; CausalViT: A Native Causal Vision Encoder — daily AI.","url":"https://jabi.io/2026-12-10.html","datePublished":"2026-12-10","publisher":{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"},"image":"https://jabi.io/assets/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jabi.io/"},{"@type":"ListItem","position":2,"name":"Issue 2026-12-10","item":"https://jabi.io/2026-12-10.html"}]}]}</script>
   
   <meta name="theme-color" id="meta-theme-color" content="#F6F4EF">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -236,7 +236,7 @@
 
     <div class="editorial-callout"><h3>Executive Summary</h3><ul>
 <li><strong>Lead Technical Signal</strong>: <a href="https://huggingface.co/papers/2612.13820" target="_blank" rel="noopener noreferrer">PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?</a> (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.</li>
-<li><strong>Engineering &amp; Community Focus</strong>: Practitioners on Hacker News (782 pts) centered on <a href="https://news.ycombinator.com/item?id=50822944" target="_blank" rel="noopener noreferrer">Why are we taking AI executives seriously?</a>.</li>
+<li><strong>Engineering &amp; Community Focus</strong>: Practitioners on Hacker News (803 pts) centered on <a href="https://news.ycombinator.com/item?id=50822944" target="_blank" rel="noopener noreferrer">Why are we taking AI executives seriously?</a>.</li>
 <li><strong>Lab &amp; Ecosystem Update</strong>: <a href="https://simonwillison.net/2026/Dec/10/claude-model-4/" target="_blank" rel="noopener noreferrer">Quoting Claude Model 4</a> (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.</li>
 </ul></div>
     
@@ -253,29 +253,29 @@
                 <h3><a href="https://huggingface.co/papers/2612.13820" target="_blank" rel="noopener noreferrer">PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?</a></h3>
                 <p class="briefing-summary">Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion.</p>
                 
-                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.13820" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>106 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+PsyPhys-Bench+Vision-Language+Models+Perceive+Psychological" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.13820" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>109 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+PsyPhys-Bench+Vision-Language+Models+Perceive+Psychological" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
               </div>
             </article>
             
             <article class="briefing-item" data-category="Research">
               <div class="briefing-num">02</div>
               <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-11-30</span></div>
-                <h3><a href="https://huggingface.co/papers/2612.00978" target="_blank" rel="noopener noreferrer">Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</a></h3>
-                <p class="briefing-summary">General-purpose agents excel at reasoning, planning, and tool use, yet reliable physical task completion remains challenging. World-action models (WAMs) can bridge this gap, but physical capability alone does not make them reliably accessible to an agent.</p>
+                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-05</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.11844" target="_blank" rel="noopener noreferrer">Coding2Anything</a></h3>
+                <p class="briefing-summary">Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control.</p>
                 
-                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.00978" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>70 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Kairos3+Steerability-Centric+Scaling+World-Action+Pretraining" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.11844" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>61 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Coding2Anything" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
               </div>
             </article>
             
             <article class="briefing-item" data-category="Research">
               <div class="briefing-num">03</div>
               <div class="briefing-content">
-                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-05</span></div>
-                <h3><a href="https://huggingface.co/papers/2612.11844" target="_blank" rel="noopener noreferrer">Coding2Anything</a></h3>
-                <p class="briefing-summary">Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control.</p>
+                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-06</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.11463" target="_blank" rel="noopener noreferrer">CausalViT: A Native Causal Vision Encoder at Million-Token Scale</a></h3>
+                <p class="briefing-summary">We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics.</p>
                 
-                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.11844" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>57 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Coding2Anything" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.11463" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>59 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+CausalViT+Native+Causal+Vision+Encoder" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
               </div>
             </article>
             
@@ -286,7 +286,7 @@
                 <h3><a href="https://huggingface.co/papers/2612.15097" target="_blank" rel="noopener noreferrer">WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales</a></h3>
                 <p class="briefing-summary">In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales.</p>
                 
-                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.15097" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>39 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+WeMM-Embedding-Omni+Pushing+Embedding+Frontier+Across" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.15097" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>43 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+WeMM-Embedding-Omni+Pushing+Embedding+Frontier+Across" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
               </div>
             </article>
             
@@ -297,7 +297,7 @@
                 <h3><a href="https://news.ycombinator.com/item?id=50822944" target="_blank" rel="noopener noreferrer">Why are we taking AI executives seriously?</a></h3>
                 <p class="briefing-summary">Why when it comes to AI does it seem literally everyone is under some sort of psychosis? And not only about whether current LLMs are conscious, or figuring out things humans could never possibly figure out, or you know, fundamentally breaking the laws of physics or something.</p>
                 
-                <div class="briefing-actions"><a href="https://news.ycombinator.com/item?id=50822944" target="_blank" rel="noopener noreferrer">Read Source (news.ycombinator.com) ↗</a><span>782 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+taking+executives+seriously" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions"><a href="https://news.ycombinator.com/item?id=50822944" target="_blank" rel="noopener noreferrer">Read Source (news.ycombinator.com) ↗</a><span>803 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+taking+executives+seriously" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
               </div>
             </article>
             
@@ -308,7 +308,7 @@
                 <h3><a href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener noreferrer">Theta – A foundation model trained on neural network weights directly</a></h3>
                 <p class="briefing-summary">Engineering item from Hacker News (weightspacelabs.ai) indexed on 2026-12-09.</p>
                 
-                <div class="briefing-actions"><a href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener noreferrer">Read Source (weightspacelabs.ai) ↗</a><a href="https://news.ycombinator.com/item?id=50823377" target="_blank" rel="noopener noreferrer">HN Discussion (537 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Theta+foundation+model+trained+neural" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions"><a href="https://weightspacelabs.ai/theta/" target="_blank" rel="noopener noreferrer">Read Source (weightspacelabs.ai) ↗</a><a href="https://news.ycombinator.com/item?id=50823377" target="_blank" rel="noopener noreferrer">HN Discussion (555 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Theta+foundation+model+trained+neural" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
               </div>
             </article>
             
@@ -327,10 +327,10 @@
               <div class="briefing-num">08</div>
               <div class="briefing-content">
                 <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-08</span></div>
-                <h3><a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener noreferrer">Local LLM development is here?</a></h3>
-                <p class="briefing-summary">Engineering item from Hacker News (blog.klabbet.com) indexed on 2026-12-08.</p>
+                <h3><a href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener noreferrer">Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad</a></h3>
+                <p class="briefing-summary">Engineering item from Hacker News (web.eecs.umich.edu) indexed on 2026-12-08.</p>
                 
-                <div class="briefing-actions"><a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener noreferrer">Read Source (blog.klabbet.com) ↗</a><a href="https://news.ycombinator.com/item?id=50806994" target="_blank" rel="noopener noreferrer">HN Discussion (499 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Local+LLM+development+here" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+                <div class="briefing-actions"><a href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener noreferrer">Read Source (web.eecs.umich.edu) ↗</a><a href="https://news.ycombinator.com/item?id=50813672" target="_blank" rel="noopener noreferrer">HN Discussion (499 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+cri+chiffr+restricting+LLM+usage" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
               </div>
             </article>
             
@@ -433,12 +433,12 @@
             
             <article class="note-item">
               <div class="note-kicker">
-                <strong>Latent Space (AI Engineer Podcast)</strong>
-                <span>24m</span>
+                <strong>Practical AI Podcast</strong>
+                <span>46m</span>
               </div>
-              <h4 class="note-title"><a href="https://latent.space/p/apify" target="_blank" rel="noopener noreferrer">The State of Agentic Commerce — Jan Čurn, CEO of Apify</a></h4>
-              <p class="note-body">What if the first thing your agent buys is an API call? Say you want a list of events on Luma. Your agent finds a scraper that charges by the result.</p>
-              <div class="note-links"><a href="https://latent.space/p/apify" target="_blank" rel="noopener noreferrer">Listen Episode ↗</a></div>
+              <h4 class="note-title"><a href="https://share.transistor.fm/s/0c5ed172" target="_blank" rel="noopener noreferrer">Building Safer AI Agents: Zero Trust &amp; Risk Management</a></h4>
+              <p class="note-body">How do you bring AI agents into enterprise workflows without creating new security risks or losing control? Chris is joined by Brendon Ford, Head of Product at SuiteFiles, to discuss the challenges of integrating agentic AI into enterprise software.</p>
+              <div class="note-links"><a href="https://share.transistor.fm/s/0c5ed172" target="_blank" rel="noopener noreferrer">Listen Episode ↗</a></div>
             </article>
             </div>
       </section>
@@ -539,7 +539,7 @@
         <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
       </div>
       <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;max-width:66ch;">
-        <li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE · 7 min read)</span></li><li><a href="guide-multimodal-document-pipelines.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Multimodal &amp; Document Intelligence Pipelines: Layout-Aware Parsing, Vision-Language Models, and Visual Retrieval</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(MULTIMODAL SYSTEMS · 7 min read)</span></li><li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT · 7 min read)</span></li>
+        <li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE · 7 min read)</span></li><li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT · 7 min read)</span></li><li><a href="guide-multimodal-document-pipelines.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Multimodal &amp; Document Intelligence Pipelines: Layout-Aware Parsing, Vision-Language Models, and Visual Retrieval</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(MULTIMODAL SYSTEMS · 7 min read)</span></li>
       </ul>
     </section>
     
