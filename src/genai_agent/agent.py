@@ -33,6 +33,10 @@ Rules:
 1. NO emojis, NO marketing hype, NO filler phrases ("In the fast-paced world of AI...", "game-changing", "revolutionary").
 2. Write with high technical density, clarity, and precision.
 3. Always include clickable Markdown links `[Title](URL)` for every paper, blog post, or discussion you reference.
+4. Use proper heading structure (H1, H2, H3) for SEO and readability.
+5. Include relevant keywords naturally throughout the content.
+6. Maintain consistent technical terminology.
+7. Provide actionable insights for practitioners.
 """
 
 
