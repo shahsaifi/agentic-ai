@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Week 50 GenAI Synthesis: Frontier Labs &amp; World Models — jabi.io</title>
+  <meta name="description" content="Week 50, 2026 (Dec 7–11) GenAI synthesis: 46 items across 5 issues. Top themes: Frontier Labs &amp; Ecosystem (50%), World Models, Video &amp; 3D (17%).">
+  <link rel="canonical" href="https://jabi.io/weekly-2026-W50.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The GenAI Briefing">
+  <meta property="og:title" content="Week 50 GenAI Synthesis: Frontier Labs &amp; World Models — jabi.io">
+  <meta property="og:url" content="https://jabi.io/weekly-2026-W50.html">
+  <meta property="og:description" content="Week 50, 2026 (Dec 7–11) GenAI synthesis: 46 items across 5 issues. Top themes: Frontier Labs &amp; Ecosystem (50%), World Models, Video &amp; 3D (17%).">
+  <meta property="og:image" content="https://jabi.io/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Week 50 GenAI Synthesis: Frontier Labs &amp; World Models — jabi.io">
+  <meta name="twitter:description" content="Week 50, 2026 (Dec 7–11) GenAI synthesis: 46 items across 5 issues. Top themes: Frontier Labs &amp; Ecosystem (50%), World Models, Video &amp; 3D (17%).">
+  <meta name="twitter:image" content="https://jabi.io/assets/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Weekly GenAI Synthesis — Week 50, 2026 (Dec 7–11)","description":"Week 50, 2026 (Dec 7–11) GenAI synthesis: 46 items across 5 issues. Top themes: Frontier Labs & Ecosystem (50%), World Models, Video & 3D (17%).","url":"https://jabi.io/weekly-2026-W50.html","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","name":"The GenAI Briefing Editorial Team","url":"https://jabi.io/about.html"},"publisher":{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"},"image":"https://jabi.io/assets/logo.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://jabi.io/weekly-2026-W50.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jabi.io/"},{"@type":"ListItem","position":2,"name":"Weekly Synthesis","item":"https://jabi.io/weekly.html"},{"@type":"ListItem","position":3,"name":"Week 50, 2026","item":"https://jabi.io/weekly-2026-W50.html"}]}]}</script>
+  <meta name="google-adsense-account" content="ca-pub-4585099070726775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4585099070726775" crossorigin="anonymous"></script>
+  
+  <meta name="theme-color" id="meta-theme-color" content="#F6F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing (jabi.io)" href="https://jabi.io/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing — Weekly Synthesis (jabi.io)" href="https://jabi.io/weekly-feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=9bb9a329">
+  <script>
+    const THEME_COLORS = {
+      sage: '#F6F4EF',
+      sepia: '#F2E9D8',
+      dark: '#111214'
+    };
+
+    function applyThemeColorMeta(theme) {
+      const meta = document.getElementById('meta-theme-color');
+      if (meta && THEME_COLORS[theme]) {
+        meta.setAttribute('content', THEME_COLORS[theme]);
+      }
+    }
+
+    (function() {
+      const savedTheme = localStorage.getItem('genai_theme') || 'sage';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      applyThemeColorMeta(savedTheme);
+      const savedSize = localStorage.getItem('genai_fontsize');
+      if (savedSize) {
+        document.documentElement.style.setProperty('--base-size', savedSize + 'px');
+      }
+    })();
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('genai_theme', theme);
+      applyThemeColorMeta(theme);
+      updateControls();
+    }
+
+    function adjustFontSize(delta) {
+      const current = parseFloat(localStorage.getItem('genai_fontsize') || '16.5');
+      const next = Math.min(20, Math.max(14.5, current + delta));
+      localStorage.setItem('genai_fontsize', next);
+      document.documentElement.style.setProperty('--base-size', next + 'px');
+    }
+
+    function updateControls() {
+      const theme = document.documentElement.getAttribute('data-theme') || 'sage';
+      applyThemeColorMeta(theme);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === theme);
+      });
+    }
+
+    function filterBriefing(cat) {
+      document.querySelectorAll('[data-filter-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter-pill') === cat);
+      });
+      document.querySelectorAll('.briefing-item').forEach(item => {
+        const itemCat = item.getAttribute('data-category') || '';
+        item.style.display = (cat === 'all' || itemCat === cat) ? '' : 'none';
+      });
+    }
+
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    function handleSubscribe(event) {
+      const form = event.target;
+      const action = (form.getAttribute('action') || '').trim();
+      const input = form.querySelector('input[type="email"]');
+      const email = input ? input.value.trim() : '';
+      if (!action || action === '#' || !email.includes('@')) {
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function copyShareUrl(btn) {
+      const url = btn.getAttribute('data-copy-url') || window.location.href;
+      const done = () => {
+        const orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  </script>
+
+</head>
+<body>
+  <div class="page-wrap">
+    
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>THE GENERATIVE AI TECHNICAL BRIEFING · ISSUE 2026-12-11</div>
+        <div class="controls">
+          <span>PALETTE:</span>
+          <button class="ctrl-btn" data-theme-btn="sage" onclick="setTheme('sage')">Paper</button>
+          <button class="ctrl-btn" data-theme-btn="sepia" onclick="setTheme('sepia')">Sepia</button>
+          <button class="ctrl-btn" data-theme-btn="dark" onclick="setTheme('dark')">Ink</button>
+          <span>·</span>
+          <button class="ctrl-btn" onclick="adjustFontSize(-0.5)">A-</button>
+          <button class="ctrl-btn" onclick="adjustFontSize(0.5)">A+</button>
+        </div>
+      </div>
+      <div class="masthead-title-row">
+        <div class="masthead-title"><a href="/" style="display:inline-flex;align-items:center;gap:12px;"><img src="assets/apple-touch-icon.png" alt="jabi.io logo" width="42" height="42" style="border-radius:4px;border:1px solid var(--border);flex-shrink:0;"><span>The GenAI Briefing</span></a></div>
+        <p class="masthead-sub">Curated research papers, frontier lab engineering, tech talks, researcher threads &amp; audio briefings.</p>
+      </div>
+      <nav class="masthead-nav">
+        <div class="nav-links">
+          <a href="/" class="">Front Page</a>
+          <a href="2026-12-11.html" class="">Latest Issue (2026-12-11)</a>
+          <a href="guides.html" class="">Guides</a>
+          <a href="weekly.html" class="active">Weekly</a>
+          <a href="tech-talks.html" class="">Tech Talks Index</a>
+          <a href="podcasts.html" class="">Podcasts Index</a>
+          <a href="/#archive">Archive</a>
+          <a href="#subscribe">Subscribe</a>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">
+          JABI.IO · DAILY EDITION
+        </div>
+      </nav>
+    </header>
+    
+    <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:14px;">
+      <a href="weekly.html" style="color:var(--accent);text-decoration:none;">← ALL WEEKLY SYNTHESES</a>
+      <span> · 2026-W50 · 5 DAILY ISSUES · 46 DEDUPLICATED ITEMS · </span>
+      <a href="weekly-feed.xml" style="color:var(--accent);text-decoration:none;">Weekly RSS (weekly-feed.xml) ↗</a>
+    </div>
+    <h1 class="page-h1">Weekly GenAI Synthesis — Week 50, 2026 (Dec 7–11)</h1>
+    <div class="editorial-byline">By The GenAI Briefing Editorial Team · Published 2026-12-11 · Updated 2026-12-11</div>
+
+    <section id="editorial-analysis">
+      <div class="section-head">
+        <h2>I. Editorial Analysis</h2>
+        <span>DEC 7–11</span>
+      </div>
+      <div class="guide-article">
+        <p>Across 5 daily editions during Week 50, 2026 (Dec 7–11), The GenAI Briefing indexed 46 deduplicated technical developments. Frontier Labs &amp; Ecosystem led the weekly ledger with 23 items (50.0% share), followed by World Models, Video &amp; 3D at 8 items (17.4% share). Compared against the prior week, Frontier Labs &amp; Ecosystem expanded by +17% while Agentic Systems &amp; Tool Use contracted by -17%.</p>
+<p>The weekly source mix comprised 20 Research, 16 Engineering, 10 Lab Release. Velocity leadership was anchored by "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?" (World Models, Video &amp; 3D, 109 points, first indexed 2026-12-10) and "Understanding and Harnessing Latent Knowledge in Large Foundation Models" (Agentic Systems &amp; Tool Use, 78 points, 2026-12-11). Community signal concentrated in sharp single-day releases rather than multi-day carryovers, indicating rapid daily turnover.</p>
+<p>Entity and technical-concept tracking showed the highest recurring activity around OpenAI (5), Claude (3), Agents (2), Anthropic (2). Teams evaluating new frontier and open-weight releases should map accuracy against unit cost via cascaded routing so routine requests stay on fast, low-cost model tiers.</p>
+      </div>
+    </section>
+
+    <section id="theme-distribution">
+      <div class="section-head">
+        <h2>II. Theme Distribution &amp; Week-over-Week Shifts</h2>
+        <span>46 DEDUPLICATED ITEMS</span>
+      </div>
+      <table class="weekly-table">
+        <thead>
+          <tr>
+            <th>Engineering Cluster</th>
+            <th class="num">Items</th>
+            <th class="num">Share %</th>
+            <th class="num">Δ vs. Prior Week</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><strong>Frontier Labs &amp; Ecosystem</strong></td>
+              <td class="num">23</td>
+              <td class="num">50.0%</td>
+              <td class="num"><span class="delta-pos">+17%</span></td>
+            </tr>
+            
+            <tr>
+              <td><strong>World Models, Video &amp; 3D</strong></td>
+              <td class="num">8</td>
+              <td class="num">17.4%</td>
+              <td class="num"><span class="delta-neg">-2%</span></td>
+            </tr>
+            
+            <tr>
+              <td><strong>Agentic Systems &amp; Tool Use</strong></td>
+              <td class="num">6</td>
+              <td class="num">13.0%</td>
+              <td class="num"><span class="delta-neg">-17%</span></td>
+            </tr>
+            
+            <tr>
+              <td><strong>Inference, Quantization &amp; Architectures</strong></td>
+              <td class="num">4</td>
+              <td class="num">8.7%</td>
+              <td class="num"><span class="delta-pos">+6%</span></td>
+            </tr>
+            
+            <tr>
+              <td><strong>Coding Agents &amp; DevTools</strong></td>
+              <td class="num">3</td>
+              <td class="num">6.5%</td>
+              <td class="num"><span class="delta-neg">-4%</span></td>
+            </tr>
+            
+            <tr>
+              <td><strong>Evaluation, Benchmarks &amp; Safety</strong></td>
+              <td class="num">2</td>
+              <td class="num">4.3%</td>
+              <td class="num"><span class="delta-pos">+1%</span></td>
+            </tr>
+            
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pivotal-developments">
+      <div class="section-head">
+        <h2>III. Top 5 Pivotal Developments</h2>
+        <span>RANKED BY WEEKLY IMPACT SCORE</span>
+      </div>
+      <div class="briefing-list">
+        
+            <article class="briefing-item">
+              <div class="briefing-num">01</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">World Models, Video &amp; 3D</span><span>·</span><span>Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>Impact 5.9</span><span>·</span><span>109 pts</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.13820" target="_blank" rel="noopener noreferrer">PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?</a></h3>
+                <p class="briefing-summary">Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion.</p>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.13820" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><a href="2026-12-10.html">Daily Edition (2026-12-10) →</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item">
+              <div class="briefing-num">02</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Agentic Systems &amp; Tool Use</span><span>·</span><span>Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>Impact 5.5</span><span>·</span><span>78 pts</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.17246" target="_blank" rel="noopener noreferrer">Understanding and Harnessing Latent Knowledge in Large Foundation Models</a></h3>
+                <p class="briefing-summary">Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image.</p>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.17246" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><a href="2026-12-11.html">Daily Edition (2026-12-11) →</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item">
+              <div class="briefing-num">03</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">World Models, Video &amp; 3D</span><span>·</span><span>Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>Impact 5.4</span><span>·</span><span>74 pts</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.11222" target="_blank" rel="noopener noreferrer">Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds</a></h3>
+                <p class="briefing-summary">For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images.</p>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.11222" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><a href="2026-12-08.html">Daily Edition (2026-12-08) →</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item">
+              <div class="briefing-num">04</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">World Models, Video &amp; 3D</span><span>·</span><span>Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>Impact 5.3</span><span>·</span><span>71 pts</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.17181" target="_blank" rel="noopener noreferrer">3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</a></h3>
+                <p class="briefing-summary">Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing.</p>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.17181" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><a href="2026-12-11.html">Daily Edition (2026-12-11) →</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item">
+              <div class="briefing-num">05</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Agentic Systems &amp; Tool Use</span><span>·</span><span>Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>Impact 5.2</span><span>·</span><span>63 pts</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.05657" target="_blank" rel="noopener noreferrer">HarnessTax: How Much Does the Harness Matter for Coding Agents?</a></h3>
+                <p class="briefing-summary">Every coding agent runs a model inside a harness, yet we lack a principled understanding of what the harness adds and which of its components matter.</p>
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.05657" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><a href="2026-12-09.html">Daily Edition (2026-12-09) →</a></div>
+              </div>
+            </article>
+            
+      </div>
+    </section>
+
+    
+
+    <section id="entity-momentum">
+      <div class="section-head">
+        <h2>IV. Entity &amp; Lab Momentum</h2>
+        <span>TITLE &amp; SOURCE MENTIONS</span>
+      </div>
+      <div class="entity-ledger">
+        <span class="entity-pill">OpenAI <span class="cnt">5</span></span><span class="entity-pill">Claude <span class="cnt">3</span></span><span class="entity-pill">Agents <span class="cnt">2</span></span><span class="entity-pill">Anthropic <span class="cnt">2</span></span><span class="entity-pill">DeepMind <span class="cnt">1</span></span><span class="entity-pill">Gemini <span class="cnt">1</span></span><span class="entity-pill">Google <span class="cnt">1</span></span>
+      </div>
+    </section>
+
+    <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=Weekly%20GenAI%20Synthesis%20%E2%80%94%20Week%2050%2C%202026%20%28Dec%207%E2%80%9311%29&amp;url=https%3A%2F%2Fjabi.io%2Fweekly-2026-W50.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fweekly-2026-W50.html&amp;t=Weekly%20GenAI%20Synthesis%20%E2%80%94%20Week%2050%2C%202026%20%28Dec%207%E2%80%9311%29" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fweekly-2026-W50.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/weekly-2026-W50.html" onclick="copyShareUrl(this)">Copy Link</button></div>
+
+    <section id="related-guides">
+      <div class="section-head">
+        <h2>V. Related Evergreen Guides</h2>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 14 GUIDES →</a></span>
+      </div>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;max-width:66ch;">
+        <li><a href="guide-cascaded-model-routing.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(ECONOMICS &amp; ROUTING · 7 min read)</span></li><li><a href="guide-vllm-sglang-serving.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SERVING INFRASTRUCTURE · 8 min read)</span></li><li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE · 7 min read)</span></li>
+      </ul>
+    </section>
+
+    <nav class="weekly-nav" aria-label="Weekly synthesis navigation">
+      <div><a href="weekly-2026-W49.html">← Week 49, 2026 (Nov 30–Dec 6)</a></div>
+      <div><a href="weekly.html">All Weekly Syntheses</a></div>
+      <div><span style="color:var(--ink-muted);">Latest Qualifying Week</span></div>
+    </nav>
+
+    
+    <section id="subscribe" class="subscribe-box" aria-label="Subscribe to The GenAI Briefing">
+      <div class="subscribe-kicker">DAILY EMAIL DIGEST · JABI.IO</div>
+      <h3>Receive The GenAI Briefing by Email</h3>
+      <p class="subscribe-copy">The daily Top 10 research papers, frontier lab engineering posts, researcher threads, and tech talks—delivered every morning via Brevo. Free, zero spam, one-click unsubscribe.</p>
+      <form class="subscribe-form" action="https://f7049371.sibforms.com/serve/MUIFAMGa4ScNHHYfzkJwB-_UxsMW6jIdR5WVQJ9y88SpNwuV6yfzUzpXKCdMe8QQq23kmpFD4uWvZVdkTadNt_aLfhZQiMjl2aP2t_Aa5dwLa1usCLt_YFgEoCDAsBfqJTTRhKsN5uxNzZu9r4oLRVGmKHU0zNbjQan2XrSpZiNm8_DbWQ2dzGCpQ608_iJOXXJUm4bWEoDpWK37EQ==" method="post" target="_blank" rel="noopener noreferrer" onsubmit="return handleSubscribe(event)">
+        <input type="email" name="EMAIL" class="subscribe-input" placeholder="you@company.com" required aria-label="Email address">
+        <input type="text" name="email_address_check" value="" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit" class="subscribe-btn">Subscribe →</button>
+      </form>
+      <div class="subscribe-meta">
+        <a href="feed.xml">RSS Feed (feed.xml) ↗</a>
+        <span>·</span>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </section>
+    
+
+    <footer class="footer">
+      <div>THE GENAI BRIEFING · JABI.IO · WEEKLY SYNTHESIS (2026-W50)</div>
+      <div><a href="/">Front Page</a> · <a href="tech-talks.html">Tech Talks Index</a> · <a href="podcasts.html">Podcasts Index</a> · <a href="2026-12-11.html">Latest Issue</a> · <a href="feed.xml">RSS Feed</a> · <a href="guides.html">Guides</a> · <a href="weekly.html">Weekly</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div>
+    </footer>
+  </div>
+</body>
+</html>

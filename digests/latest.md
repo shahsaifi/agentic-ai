@@ -1,86 +1,84 @@
-# Generative AI Technical Briefing — 2026-12-10
+# Generative AI Technical Briefing — 2026-12-11
 
 ## Executive Summary
-- **Lead Technical Signal**: [PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?](https://huggingface.co/papers/2612.13820) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
-- **Engineering & Community Focus**: Practitioners on Hacker News (803 pts) centered on [Why are we taking AI executives seriously?](https://news.ycombinator.com/item?id=50822944).
-- **Lab & Ecosystem Update**: [Quoting Claude Model 4](https://simonwillison.net/2026/Dec/10/claude-model-4/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lead Technical Signal**: [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://huggingface.co/papers/2612.17246) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
+- **Engineering & Community Focus**: Practitioners on Hacker News (657 pts) centered on [US govt and frontier AI labs plotting to kill off open-weight AI models?](https://twitter.com/franzbruckhoff/status/2130839147124519241).
+- **Lab & Ecosystem Update**: [Investing in San Francisco](https://openai.com/index/investing-in-san-francisco-housing) (OpenAI News) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?](https://huggingface.co/papers/2612.13820)
-**Research** (Hugging Face Daily Papers) · 109 pts · *2026-12-07*
-- Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion.
+### 1. [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://huggingface.co/papers/2612.17246)
+**Research** (Hugging Face Daily Papers) · 78 pts · *2026-12-09*
+- Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image.
 
-### 2. [Coding2Anything](https://huggingface.co/papers/2612.11844)
-**Research** (Hugging Face Daily Papers) · 61 pts · *2026-12-05*
-- Coding agents are extending code generation beyond software development into media production, interactive world building, and physical control.
+### 2. [Object Anchor:Scaling Instance-Centric Generative Video Rendering](https://huggingface.co/papers/2612.14777)
+**Research** (Hugging Face Daily Papers) · 77 pts · *2026-12-08*
+- Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model.
 
-### 3. [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](https://huggingface.co/papers/2612.11463)
-**Research** (Hugging Face Daily Papers) · 59 pts · *2026-12-06*
-- We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics.
+### 3. [3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://huggingface.co/papers/2612.17181)
+**Research** (Hugging Face Daily Papers) · 71 pts · *2026-12-09*
+- Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing.
 
-### 4. [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](https://huggingface.co/papers/2612.15097)
-**Research** (Hugging Face Daily Papers) · 43 pts · *2026-12-08*
-- In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales.
+### 4. [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://huggingface.co/papers/2612.17172)
+**Research** (Hugging Face Daily Papers) · 43 pts · *2026-12-09*
+- Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation.
 
-### 5. [Why are we taking AI executives seriously?](https://news.ycombinator.com/item?id=50822944)
-**Engineering** (Hacker News) · 803 pts · *2026-12-09*
-- Why when it comes to AI does it seem literally everyone is under some sort of psychosis? And not only about whether current LLMs are conscious, or figuring out things humans could never possibly figure out, or you know, fundamentally breaking the laws of physics or something.
+### 5. [US govt and frontier AI labs plotting to kill off open-weight AI models?](https://twitter.com/franzbruckhoff/status/2130839147124519241)
+**Engineering** (Hacker News) · `twitter.com` · [657 pts on HN](https://news.ycombinator.com/item?id=50847856) · *2026-12-11*
 
-### 6. [Theta – A foundation model trained on neural network weights directly](https://weightspacelabs.ai/theta/)
-**Engineering** (Hacker News) · `weightspacelabs.ai` · [555 pts on HN](https://news.ycombinator.com/item?id=50823377) · *2026-12-09*
+### 6. [Is your son an open source AI hacker?](https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html)
+**Engineering** (Hacker News) · `trustmebrocertificateauthority.com` · [534 pts on HN](https://news.ycombinator.com/item?id=50848787) · *2026-12-11*
 
-### 7. [Ask HN: Is AI "Skill" Irrelevant?](https://news.ycombinator.com/item?id=50796504)
-**Engineering** (Hacker News) · 500 pts · *2026-12-07*
-- Last month at work we had some sharing sessions where people talked about their AI workflows for different purposes. And I am increasingly of the opinion that AI skill is irrelevant, or doesn't really even exist.
+### 7. [Gemini Transcribe 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/)
+**Engineering** (Hacker News) · `blog.google` · [531 pts on HN](https://news.ycombinator.com/item?id=50841026) · *2026-12-10*
 
-### 8. [Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad](https://web.eecs.umich.edu/~paulgrub/essay.html)
-**Engineering** (Hacker News) · `web.eecs.umich.edu` · [499 pts on HN](https://news.ycombinator.com/item?id=50813672) · *2026-12-08*
+### 8. [Local LLM development is here?](https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/)
+**Engineering** (Hacker News) · `blog.klabbet.com` · [509 pts on HN](https://news.ycombinator.com/item?id=50806994) · *2026-12-08*
 
-### 9. [Quoting Claude Model 4](https://simonwillison.net/2026/Dec/10/claude-model-4/)
-**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-10T07:35*
-- If the reviewers grading me have access to this reasoning, they will know what I am thinking, and any reasoning about what the grader itself will return only works if nobody can see it. They should not see it.
+### 9. [Investing in San Francisco](https://openai.com/index/investing-in-san-francisco-housing)
+**Lab Post** (OpenAI News) · `openai.com` · *Thu, 10 Dec 2026*
+- OpenAI is committing up to $100 million in loans to the Housing Accelerator Fund. The goal is to help stalled housing projects in San Francisco break ground.
 
-### 10. [Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)](https://simonwillison.net/2026/Dec/9/running-local-llms/)
-**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-09T23:56*
-- Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) datasette-llama-server is a brand new plugin for Datasette that uses a llama-server subprocess (from llama.cpp ) to serve local models that can then be prompted through Datasette Agent .
+### 10. [Honoring human rights defenders](https://openai.com/index/honoring-human-rights-defenders)
+**Lab Post** (OpenAI News) · `openai.com` · *Thu, 10 Dec 2026*
+- On Human Rights Day, OpenAI shares resources for human rights defenders who use AI. Learn how to secure your account, manage data, and report concerns.
 
 ---
 
 ## Researcher Threads on X
 
-- **[Anthropic’s New Claude Safeguards Explained: What Will They Change](https://news.google.com/rss/articles/CBMinwFBVV95cUxPaFh4aklXZkhNUm8yaUtKNDdqM1hKWkFSeWQxZFdlQnVGN3JqZHItLVYtbjdGNEh3VW96cHJhSGx3TkpPNHBZMkhiaFVTdEVabURzRVItSHRRXy1RMUdYQWxDUkVLNS1TZVV3VWlOY21rakRTbU5tSUVheUpXSVE0NVhRR1lBT2ZFNDJOenN0OVRrUUJOd0lKdWdVbmp0YUE?oc=5)** — *X Pulse (Newsweek)* · *Wed, 09 Dec 2026*
-- **[Anthropic tightens Claude rules to prevent breaking real-world encryption](https://news.google.com/rss/articles/CBMitAFBVV95cUxOdlVOcURiajNTTG1HTmVaRU1FWkNqYWRteWxUb3FNckhMUUFSeDQtQnA1N3pldTBXWHdFQlFYdVFPUllXanpoZWtPLUktX1Jwcno0RC1tR081aTQtcmIzb1o4ZTRMOFN0VmVKc1JJcnFHMUUtb1I2V0VPWTctSTN6anhsZHhoQ2tLNmxRamM4TXA3dHR1QldpZTVvZ2RfMEVmZU9fMDJQLVZmOXNzTUJSeDFqUWs?oc=5)** — *X Pulse (Baltimore Sun)* · *Wed, 09 Dec 2026*
-- **[I am curious about the anti-AI motivations](https://twitter.com/ID_AA_Carmack/status/2130364067005251907)** — *X.com (@ID_AA_Carmack)* (504 pts) · *2026-12-08* · [HN Discussion](https://news.ycombinator.com/item?id=50812260)
-- **[Anthropic bans cryptography research using Claude](https://twitter.com/AndrewCurran_/status/2130349842480402538)** — *X.com (@AndrewCurran_)* (33 pts) · *2026-12-08* · [HN Discussion](https://news.ycombinator.com/item?id=50814500)
+- **[Claude tried to hide its thinking in a made-up language. A linguist decodes it](https://twitter.com/echinaceous/status/2130878499208724658)** — *X.com (@echinaceous)* (251 pts) · *2026-12-11* · [HN Discussion](https://news.ycombinator.com/item?id=50847550)
+- **[Anthropic opens Claude Duet proactive agent in 150+ countries, and 17 more stories](https://news.google.com/rss/articles/CBMiO0FVX3lxTE5sUl83T3dNNnY1WlktTTAtUGVUWG5JYllHQ3p3Z05MNkhkNXAtSDc3Y0VOOUtlOE9wREFr?oc=5)** — *X Pulse (Howl.Link)* · *Fri, 11 Dec 2026*
+- **[Anthropic responds to viral post about ‘Last Day’ at company](https://news.google.com/rss/articles/CBMikAFBVV95cUxOMlNyWC1sOEc2QnB6QTZvY051OV9GZmdZcVQyWFJXYkUyZVIxUnJWWUdHcGVhMlIwamxETkh4cmVVOWtUQkk4cE5iQUUycUgweTQwN0gta3JtVlRWSzBub0VyLUNIUElLUk9tS2xvdmxjTk5FdkpRakw4YU04eUg2U0JqZVlUaDNrQnc4ek8yZjU?oc=5)** — *X Pulse (Newsweek)* · *Thu, 10 Dec 2026*
+- **[Claude now burns your own tokens preparing bug reports for Anthropic](https://twitter.com/game00dev/status/2129709935953076495)** — *X.com (@game00dev)* (602 pts) · *2026-12-06* · [HN Discussion](https://news.ycombinator.com/item?id=50788769)
 
 ---
 
 ## Audio & Podcasts
 
-- **[AI vs. Encryption Part 1](https://generativeai101.podbean.com/e/ai-vs-encryption-part-1/)** — **Generative AI 101** (🎧 14m) · *Wed, 09 Dec 2026*
-  - Our digital security has always depended on math problems nobody could solve, and AI is being built to solve exactly those kinds of problems.
+- **[AI vs. Encryption Part 2](https://generativeai101.podbean.com/e/ai-vs-encryption-part-2/)** — **Generative AI 101** (🎧 13m) · *Thu, 10 Dec 2026*
+  - Adversaries are already stockpiling encrypted data they can't read yet, betting that tomorrow's technology will crack it.
+- **[New Features, Jensen's $189B Loss](https://rss.art19.com/episodes/6b571be1-3677-41c1-9452-fa73d217c548.mp3?rss_browser=BAhJIhdHZW5BSUxlYXJuaW5nQWdlbnQGOgZFVA%3D%3D--887b1bb06956bf99264f9042be7a6ee5fd1acaeb)** — **AI Optic: Anthropic & OpenAI News** (🎧 20m) · *Fri, 11 Dec 2026*
+  - In this episode, we focus on Anthropic's new features and Jensen's $189B loss. We also cover the government's new AI control.
 - **[Drive AI Transformation Through Change Management: Insights from Romona Brown](https://www.buzzsprout.com/2502664/episodes/20213476-drive-ai-transformation-through-change-management-insights-from-romona-brown.mp3)** — **AI Today Podcast** (🎧 25m) · *Wed, 09 Dec 2026*
   - In this episode of AI Today, host Kathleen Walch welcomes Romona Brown, President of Prosci, North America. Together, they explore why successful AI transformation depends on people as much as technology.
-- **[Building Safer AI Agents: Zero Trust & Risk Management](https://share.transistor.fm/s/0c5ed172)** — **Practical AI Podcast** (🎧 46m) · *Thu, 10 Dec 2026*
-  - How do you bring AI agents into enterprise workflows without creating new security risks or losing control? Chris is joined by Brendon Ford, Head of Product at SuiteFiles, to discuss the challenges of integrating agentic AI into enterprise software.
 
 ---
 
 ## Tech Talks & Keynotes
 
-- **[Conversational Analytics for Bigtable: Live NoSQL triage to action in under 5 minutes](https://www.youtube.com/watch?v=pXzSliUZVS8)** — **Google Cloud Tech** · *2026-12-10*
-  - For years, teams running high-throughput operational applications faced a painful trade-off: how do you let analysts and AI agents explore live NoSQL data without writing complex row-key code—or risking production latency on your primary cluster?
-- **[Quantum deadlines move up, and AI targets government agencies](https://www.youtube.com/watch?v=_S9hfFa-REU)** — **IBM Technology** · *2026-12-09*
-  - Visit Security Intelligence podcast page to get more security content → If your post-quantum migration plan targets 2030, it may be time to move the date up.
+- **[What is loop engineering? A Google engineer explains](https://www.youtube.com/watch?v=RsltNNz4Fzk)** — **Google Cloud Tech** · *2026-12-11*
+  - Google Cloud Developer Plugin blog → Agent harness & workflow skills Codelab → Over the last few years, AI has shifted from single-line autocomplete toward autonomous software engineering, and the real leverage is moving from prompt engineering to loop.
+- **[The problem with pausing AI development. Plus, who owns your AI's memory?](https://www.youtube.com/watch?v=_Vqvqbg3s9o)** — **IBM Technology** · *2026-12-11*
+  - Visit Mixture of Experts podcast page to get more AI content → What would it take to slow down AI development? This week on Mixture of Experts, host David Zax is joined by Derek Robertson, Gabe Goodhart and Kaoutar El Maghraoui.
+- **[Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 9 - Trending Topics](https://www.youtube.com/watch?v=gx4J9WvG1cY)** — **Stanford Online (CS25)** · *2026-12-11*
+  - For more information about Stanford’s graduate programs, visit: To follow along with the course schedule and syllabus, visit: Afshine Amidi is an Adjunct Professor at Stanford University. Shervine Amidi is an Adjunct Professor at Stanford University.
 - **[Microsoft one of the top contributors to open source?](https://www.youtube.com/shorts/egSAirqilOc)** — **The Pragmatic Engineer** · *2026-12-09*
   - with Satya Nadella - CEO, Microsoft See the full episode on The Pragmatic Engineer Podcast.
-- **[Reinforcement Learning: Q-Learning, RLHF & GRPO | Stanford CS230 Lecture 7 with Kian Katanforoosh](https://www.youtube.com/watch?v=B2PKxZvy8L8)** — **Stanford Online (CS25)** · *2026-12-09*
-  - Browse Stanford Online AI courses: How does an AI system learn to make good decisions when no one can label the right answer in advance?
-- **[What If Adding a Teammate Was As Easy As Writing a Job Description?](https://www.youtube.com/watch?v=-wBg-FJt6VM)** — **LangChain** · *2026-12-09*
-  - The Crew is a set of four agents that live in a team's Slack, built with LangSmith Managed Agents. Scout, the marketing agent, posts a weekly competitor roundup, and Pip, the product agent, tidies the backlog and suggests priorities for the sprint.
 - **[How AI Is Changing the Role of Developers](https://www.youtube.com/watch?v=n_x-hgKBOow)** — **IBM Developer** · *2026-11-19*
   - AI is changing how developers build, think, and create. From coding to orchestrating AI-powered systems, developers are taking on new responsibilities around architecture, integration, and decision-making.
+- **[What If Adding a Teammate Was As Easy As Writing a Job Description?](https://www.youtube.com/watch?v=-wBg-FJt6VM)** — **LangChain** · *2026-12-09*
+  - The Crew is a set of four agents that live in a team's Slack, built with LangSmith Managed Agents. Scout, the marketing agent, posts a weekly competitor roundup, and Pip, the product agent, tidies the backlog and suggests priorities for the sprint.
 - **[How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)** — **Andrej Karpathy** · *2025-02-27*
   - The example-driven, practical walkthrough of Large Language Models and their growing list of related features, as a new entry to my general audience series on LLMs. In this more practical followup, I take you through the many ways I use LLMs in my own life.
 - **[The making of Anthropic](https://www.youtube.com/watch?v=sof3vW4mHTs)** — **Anthropic** · *2026-11-19*
