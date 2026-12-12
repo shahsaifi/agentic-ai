@@ -1798,11 +1798,17 @@ def _extract_section_markdown(markdown_text: str, section_keyword: str) -> str:
     lines = markdown_text.splitlines()
     capturing = False
     collected: List[str] = []
+    # Whole-word match (optional plural "s") so short keywords like "X" do not
+    # match inside other words, e.g. "Executive Summary".
+    keyword_re = re.compile(
+        rf"(?<![A-Za-z0-9]){re.escape(section_keyword)}s?(?![A-Za-z0-9])",
+        re.IGNORECASE,
+    )
     for line in lines:
         if line.startswith("## "):
             if capturing:
                 break
-            if section_keyword.lower() in line.lower():
+            if keyword_re.search(line[3:]):
                 capturing = True
                 continue
         elif capturing:

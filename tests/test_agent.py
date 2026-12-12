@@ -2399,3 +2399,21 @@ def test_published_docs_adsense_remediation_invariants():
 
 
 
+
+
+def test_extract_x_section_ignores_executive_summary_heading():
+    """'X' must not match the letter x inside 'Executive Summary' (regression: stale fallback tweets)."""
+    from genai_agent.notifiers.markdown_store import _extract_section_markdown, _parse_bullet_notes
+
+    md = (
+        "# Digest\n\n"
+        "## Executive Summary\n\n- Summary line.\n\n"
+        "## Researcher Threads on X\n\n"
+        "- **[Fresh thread](https://twitter.com/someone/status/1)** — *X.com (@someone)* (10 pts) · *2026-12-11*\n"
+        "  - Desc.\n\n"
+        "## Audio & Podcasts\n\n- **[Ep](https://example.com/ep)** — *Show*\n"
+    )
+    x_md = _extract_section_markdown(md, "X")
+    notes = _parse_bullet_notes(x_md, kind="x")
+    assert [n["url"] for n in notes] == ["https://twitter.com/someone/status/1"]
+    assert "Ep" in _extract_section_markdown(md, "Podcast")
