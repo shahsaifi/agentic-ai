@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jabi.io/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://jabi.io/guides.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://jabi.io/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jabi.io/guides.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jabi.io/guide-agent-harness-engineering.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://jabi.io/guide-llm-inference-quantization.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://jabi.io/guide-rag-context-engineering.html</loc><lastmod>2026-11-28</lastmod></url>
@@ -16,12 +16,12 @@
   <url><loc>https://jabi.io/guide-post-training-lora-rlvr.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://jabi.io/guide-agent-memory-architectures.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://jabi.io/guide-multimodal-document-pipelines.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://jabi.io/weekly.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://jabi.io/weekly-2026-W50.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://jabi.io/weekly.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jabi.io/weekly-2026-W50.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jabi.io/weekly-2026-W49.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://jabi.io/weekly-2026-W48.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jabi.io/weekly-2026-W47.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://jabi.io/weekly-2026-W46.html</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://jabi.io/about.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://jabi.io/faq.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://jabi.io/about.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jabi.io/faq.html</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
