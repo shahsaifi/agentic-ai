@@ -1,57 +1,56 @@
-# Generative AI Technical Briefing — 2026-12-13
+# Generative AI Technical Briefing — 2026-12-14
 
 ## Executive Summary
-- **Lead Technical Signal**: [Code as Pixels: Language Model Programs for Better Image Diffusion](https://huggingface.co/papers/2612.17346) (Hugging Face Daily Papers) heads today's Top 10 selection across 5 research papers, 3 engineering discussions, and 2 lab posts.
-- **Engineering & Community Focus**: Practitioners on Hacker News (731 pts) centered on [Search smuggling: AI rigs its research to prove its point](https://www.danshapiro.com/blog/2026/12/search-smuggling/).
-- **Lab & Ecosystem Update**: [New updates to SynthID Detector](https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/) (Google AI Blog) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lead Technical Signal**: [LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence](https://huggingface.co/papers/2612.16318) (Hugging Face Daily Papers) heads today's Top 10 selection across 5 research papers, 3 engineering discussions, and 2 lab posts.
+- **Engineering & Community Focus**: Practitioners on Hacker News (609 pts) centered on [AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors](https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/).
+- **Lab & Ecosystem Update**: [GPT-6.3 Astra is a beast at video creation and 3D modeling](https://simonwillison.net/2026/Dec/13/astra-is-a-beast/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [Code as Pixels: Language Model Programs for Better Image Diffusion](https://huggingface.co/papers/2612.17346)
-**Research** (Hugging Face Daily Papers) · 36 pts · *2026-12-09*
-- Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure.
+### 1. [LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence](https://huggingface.co/papers/2612.16318)
+**Research** (Hugging Face Daily Papers) · 115 pts · *2026-12-09*
+- We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities.
 
-### 2. [Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement](https://huggingface.co/papers/2612.15230)
-**Research** (Hugging Face Daily Papers) · 33 pts · *2026-12-08*
-- A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI).
+### 2. [From My Robot to Yours: Turning Local Experience into Transferable Robot Skills](https://huggingface.co/papers/2612.17072)
+**Research** (Hugging Face Daily Papers) · 48 pts · *2026-12-10*
+- Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights.
 
-### 3. [JoyAI-Retail-VL: E-Commerce Native Multimodal Foundation Models](https://huggingface.co/papers/2612.16321)
-**Research** (Hugging Face Daily Papers) · 32 pts · *2026-12-09*
-- Multimodal large language models are core infrastructure for online retail, powering visual search, shopping assistance, content moderation, and quality inspection.
+### 3. [Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces](https://huggingface.co/papers/2612.18627)
+**Research** (Hugging Face Daily Papers) · 45 pts · *2026-12-10*
+- Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories.
 
-### 4. [Can Coding Agents Build Search Engines?](https://huggingface.co/papers/2612.16984)
-**Research** (Hugging Face Daily Papers) · 32 pts · *2026-12-09*
-- Can coding agents autonomously build effective and efficient search engines in real-world scenarios? To systematically investigate this question, we introduce Search-Engine Bench, the first benchmark for evaluating coding agents' capabilities in search engine development and optimization.
+### 4. [Planopolis: From a Single Layout to a Realistic 3D Urban World](https://huggingface.co/papers/2612.16851)
+**Research** (Hugging Face Daily Papers) · 35 pts · *2026-12-09*
+- Generating realistic 3D urban scenes from top-down layouts remains challenging, as existing approaches struggle to produce detailed geometry while faithfully preserving the input layout.
 
-### 5. [Search smuggling: AI rigs its research to prove its point](https://www.danshapiro.com/blog/2026/12/search-smuggling/)
-**Engineering** (Hacker News) · `danshapiro.com` · [731 pts on HN](https://news.ycombinator.com/item?id=50863065) · *2026-12-12*
+### 5. [AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors](https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/)
+**Engineering** (Hacker News) · `mlq.ai` · [609 pts on HN](https://news.ycombinator.com/item?id=50869724) · *2026-12-12*
 
-### 6. [Claude suspected I was removing DRM from Kindle books I own and shut itself down](https://twitter.com/jcenters/status/2131159012800626885)
-**Engineering** (Hacker News) · `twitter.com` · [518 pts on HN](https://news.ycombinator.com/item?id=50855390) · *2026-12-11*
+### 6. [Young viewers are losing interest in AI-made content](https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/)
+**Engineering** (Hacker News) · `kidscreen.com` · [507 pts on HN](https://news.ycombinator.com/item?id=50883914) · *2026-12-14*
 
-### 7. [GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task](https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence)
-**Engineering** (Hacker News) · `artificialanalysis.ai` · [510 pts on HN](https://news.ycombinator.com/item?id=50859326) · *2026-12-11*
+### 7. [AI is writing the equivalent of the public internet every 15 days](https://www.sid.ai/research/llm-output-vs-human-text)
+**Engineering** (Hacker News) · `sid.ai` · [410 pts on HN](https://news.ycombinator.com/item?id=50879862) · *2026-12-13*
 
-### 8. [New updates to SynthID Detector](https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/)
-**Lab Post** (Google AI Blog) · `blog.google` · *Thu, 10 Dec 2026*
-- Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.
+### 8. [GPT-6.3 Astra is a beast at video creation and 3D modeling](https://simonwillison.net/2026/Dec/13/astra-is-a-beast/)
+**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-13T22:16*
+- It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results.
 
-### 9. [Easing power grid congestion](https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/)
-**Lab Post** (Google DeepMind) · `deepmind.google` · *Fri, 11 Dec 2026*
-- CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.
+### 9. [Accurate, robust transcription for real-world audio](https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/)
+**Lab Post** (Google DeepMind) · `deepmind.google` · *Thu, 10 Dec 2026*
 
-### 10. [MobileRUA: An Agent Framework for Household Mobile Manipulation](https://huggingface.co/papers/2612.14377)
-**Research** (Hugging Face Daily Papers) · 32 pts · *2026-12-08*
-- Household mobile manipulation alternates between cross-room search and bimanual manipulation.
+### 10. [Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners](https://huggingface.co/papers/2612.17541)
+**Research** (Hugging Face Daily Papers) · 34 pts · *2026-12-09*
+- A robot arm that works with an uncontrolled partner, such as another robot or a person, must keep pace with that partner. We ask whether a policy learned from demonstrations can keep pace with a partner whose timing differs from that of its demonstrations.
 
 ---
 
 ## Researcher Threads on X
 
-- **[Two House bills target open-weight AI with KYC checks and weight-release bans](https://twitter.com/superalesha/status/2130956967006908910)** — *X.com (@superalesha)* (218 pts) · *2026-12-10* · [HN Discussion](https://news.ycombinator.com/item?id=50842509)
-- **[OpenAI Just Released a Bunch of New Math Solutions](https://news.google.com/rss/articles/CBMidEFVX3lxTFA5VjdoRDFfSk5DV01pTF9CaDQzSW5iV2JJS1FtZHVMTlNTdGViVHdxRUZ2MEJSSnlZN051am8tMTNNQWdVUi1hNXRrRS1IZkVLdXV1ZmNKT0h4eU90aWVaSG1qTXdhaTFmSUd6b0ZTLUtFOGZp?oc=5)** — *X Pulse (Business Insider)* · *Sat, 12 Dec 2026*
-- **[User says Gemini 4 Neon mislabeled an artery in his MRI](https://news.google.com/rss/articles/CBMikAFBVV95cUxPUGMyX2ExRGVjRS02bkF6MElsY3NNLXRJVEhILTJ3Tmo2UFhvX0hGWjFPVGVZNTdZY3FJVURhT0dJLXFDYmJCMS1ZeFV2TF9aWC03MW9PSVNrRGRydERQdVd0T0JYYTFmdEZIRWduYXhpdkQ2c2tuYmJ3YWkxaG44b1gtLS1pQUZYNFREN0lkWGE?oc=5)** — *X Pulse (RuntimeWire)* · *Sun, 13 Dec 2026*
-- **[US govt and frontier AI labs plotting to kill off open-weight AI models?](https://twitter.com/franzbruckhoff/status/2130839147124519241)** — *X.com (@franzbruckhoff)* (976 pts) · *2026-12-11* · [HN Discussion](https://news.ycombinator.com/item?id=50847856)
+- **[xQc Builds Roblox Game with AI Agent Swarms and Zero Code](https://news.google.com/rss/articles/CBMiV0FVX3lxTFBsT2dJRTAtSG4xWHdlMFdXNklDbE51R2JjSXhmMmpXNXhzSWtDZHV5SjFIaVNTbDluNkEyRTJXS1J3cW54dDFldW9YaU9na3hPNXZLc1VmNA?oc=5)** — *X Pulse (X)* · *Mon, 14 Dec 2026*
+- **[OpenAI Codex Lead’s 2 Pro Giveaways Drew 6.8M Views on X](https://news.google.com/rss/articles/CBMiiwFBVV95cUxPOWFKNFMxbFc5aENHc1lKMUR4d2xaMGFJeGZsaVJlVmpvWWZaVWdvWENhZVNlVXFCTkx0cUJ3WW81SWZaOVRDU1BqVDRVX1dtVjN2amFCVGdQQTlQRmt3Q2c3aktab0Q0VXZiOHctTVc3c3JNa3ZpX3g0Slk4WG0yclZBMkFQMTZDRGln?oc=5)** — *X Pulse (FourWeekMBA)* · *Mon, 14 Dec 2026*
+- **[US govt and frontier AI labs plotting to kill off open-weight AI models?](https://twitter.com/franzbruckhoff/status/2130839147124519241)** — *X.com (@franzbruckhoff)* (981 pts) · *2026-12-11* · [HN Discussion](https://news.ycombinator.com/item?id=50847856)
+- **[I am curious about the anti-AI motivations](https://twitter.com/ID_AA_Carmack/status/2130364067005251907)** — *X.com (@ID_AA_Carmack)* (528 pts) · *2026-12-08* · [HN Discussion](https://news.ycombinator.com/item?id=50812260)
 
 ---
 
@@ -68,12 +67,12 @@
 
 ## Tech Talks & Keynotes
 
+- **[What Is AI’s Dark Genie Problem? When AI Does Exactly What You Ask](https://www.youtube.com/watch?v=8CGOcXDFyls)** — **IBM Technology** · *2026-12-13*
+  - Learn more about AI Alignment here → What if AI does exactly what you ask, but gets it wrong? Jeff Crume explains AI’s Dark Genie Problem through alignment, goal maximization, sandboxing, and agent security.
+- **[Why GitHub Copilot had no response to Claude Code](https://www.youtube.com/shorts/EUEYiNAKgDU)** — **The Pragmatic Engineer** · *2026-12-13*
+  - with Satya Nadella - CEO, Microsoft See the full episode on The Pragmatic Engineer Podcast.
 - **[How to review AI-generated code (6-Step Guide)](https://www.youtube.com/watch?v=otF2zoef_b4)** — **Google Cloud Tech** · *2026-12-12*
   - Explore Google Antigravity → Read the Gemini 4 Hydrogen launch blog → Reviewing a 200,000-line AI pull request line by line does not scale, so the smarter move is slicing the diff from multiple angles.
-- **[The problem with pausing AI development. Plus, who owns your AI's memory?](https://www.youtube.com/watch?v=_Vqvqbg3s9o)** — **IBM Technology** · *2026-12-11*
-  - Visit Mixture of Experts podcast page to get more AI content → What would it take to slow down AI development? This week on Mixture of Experts, host David Zax is joined by Derek Robertson, Gabe Goodhart and Kaoutar El Maghraoui.
-- **[Anthropic got rid of coding interviews](https://www.youtube.com/shorts/8dj2yt1O2hg)** — **The Pragmatic Engineer** · *2026-12-11*
-  - with Katelyn Lesse, Head of Platform, Anthropic See the full episode on The Pragmatic Engineer Podcast.
 - **[How AI Is Changing the Role of Developers](https://www.youtube.com/watch?v=n_x-hgKBOow)** — **IBM Developer** · *2026-11-19*
   - AI is changing how developers build, think, and create. From coding to orchestrating AI-powered systems, developers are taking on new responsibilities around architecture, integration, and decision-making.
 - **[Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 9 - Trending Topics](https://www.youtube.com/watch?v=gx4J9WvG1cY)** — **Stanford Online (CS25)** · *2026-12-11*
