@@ -1,57 +1,56 @@
 # Generative AI Technical Briefing — 2026-12-16
 
 ## Executive Summary
-- **Lead Technical Signal**: [OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics](https://huggingface.co/papers/2612.18501) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
-- **Engineering & Community Focus**: Practitioners on Hacker News (653 pts) centered on [Ask HN: How do you deal with AI anxiety?](https://news.ycombinator.com/item?id=50890747).
-- **Lab & Ecosystem Update**: [AI use is accelerating. So is the gap between companies.](https://openai.com/index/enterprise-ai-in-2027) (OpenAI News) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lead Technical Signal**: [360°-JEPA: Latent Prediction Is All You Need](https://huggingface.co/papers/2612.22573) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
+- **Engineering & Community Focus**: Practitioners on Hacker News (626 pts) centered on [Gemini Agent](https://gemini.google/overview/agent/).
+- **Lab & Ecosystem Update**: [Ask HN: How do I stop getting dumber](https://simonwillison.net/2026/Dec/15/hn-50906511/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics](https://huggingface.co/papers/2612.18501)
-**Research** (Hugging Face Daily Papers) · 97 pts · *2026-12-10*
-- Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown.
+### 1. [360°-JEPA: Latent Prediction Is All You Need](https://huggingface.co/papers/2612.22573)
+**Research** (Hugging Face Daily Papers) · 124 pts · *2026-12-13*
+- Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone?
 
-### 2. [ArcheOne-3D: Grounding Any 3D Object in the Wild](https://huggingface.co/papers/2612.19038)
-**Research** (Hugging Face Daily Papers) · 66 pts · *2026-12-10*
-- Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric.
+### 2. [Just-in-Time Worlds: An Agentic World Model That Grows Where You Go](https://huggingface.co/papers/2612.22951)
+**Research** (Hugging Face Daily Papers) · 52 pts · *2026-12-13*
+- We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view.
 
-### 3. [AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models](https://huggingface.co/papers/2612.21728)
-**Research** (Hugging Face Daily Papers) · 42 pts · *2026-12-13*
-- World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target.
+### 3. [HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds](https://huggingface.co/papers/2612.22396)
+**Research** (Hugging Face Daily Papers) · 49 pts · *2026-12-13*
+- Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective.
 
-### 4. [OpenOCRv2 Technical Report: Towards the 2.0 Era of Open-Source General OCR Systems](https://huggingface.co/papers/2612.19433)
-**Research** (Hugging Face Daily Papers) · 35 pts · *2026-12-10*
-- Practical optical character recognition (OCR) should return both the text in an image and its location accurately and efficiently across scenes, documents, and languages.
+### 4. [AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue](https://huggingface.co/papers/2612.11004)
+**Research** (Hugging Face Daily Papers) · 33 pts · *2026-12-14*
+- Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it.
 
-### 5. [Ask HN: How do you deal with AI anxiety?](https://news.ycombinator.com/item?id=50890747)
-**Engineering** (Hacker News) · 653 pts · *2026-12-14*
-- The last couple of years have been exhausting for me as I've been split between trying to convince myself that a big part of the AI hype is partly manufactured (a lot of astroturfing, lying by omission etc), since the investments are too big to fail and there's a lot of incentive to farm.
+### 5. [Gemini Agent](https://gemini.google/overview/agent/)
+**Engineering** (Hacker News) · `gemini.google` · [626 pts on HN](https://news.ycombinator.com/item?id=50893169) · *2026-12-14*
 
-### 6. [Gemini Agent](https://gemini.google/overview/agent/)
-**Engineering** (Hacker News) · `gemini.google` · [598 pts on HN](https://news.ycombinator.com/item?id=50893169) · *2026-12-14*
+### 6. [Go Contributions in the LLM Era](https://go.dev/blog/llm-era)
+**Engineering** (Hacker News) · `go.dev` · [436 pts on HN](https://news.ycombinator.com/item?id=50905666) · *2026-12-15*
 
-### 7. [Wait till AI turns its attention to papers in the humanities and social sciences](https://twitter.com/paulg/status/2132515722815316160)
-**Engineering** (Hacker News) · `twitter.com` · [279 pts on HN](https://news.ycombinator.com/item?id=50894420) · *2026-12-14*
+### 7. [Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+**Engineering** (Hacker News) · `blog.google` · [423 pts on HN](https://news.ycombinator.com/item?id=50911482) · *2026-12-15*
 
 ### 8. [How much water and electricity does AI use?](https://openai.com/index/how-much-water-and-electricity-does-ai-use/)
 **Engineering** (Hacker News) · `openai.com` · [268 pts on HN](https://news.ycombinator.com/item?id=50828791) · *2026-12-09*
 
-### 9. [AI use is accelerating. So is the gap between companies.](https://openai.com/index/enterprise-ai-in-2027)
-**Lab Post** (OpenAI News) · `openai.com` · *Tue, 15 Dec 2026*
-- Enterprise AI use more than doubled in 2026, and agents spread across industries. See how frontier firms work with AI and how to prepare for agentic enterprises in 2027.
+### 9. [Ask HN: How do I stop getting dumber](https://simonwillison.net/2026/Dec/15/hn-50906511/)
+**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-15T15:58*
+- My comment on Ask HN: How do I stop getting dumber — Hacker News. Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more).
 
-### 10. [OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”](https://openai.com/index/norad-tracks-santa-2026)
-**Lab Post** (OpenAI News) · `openai.com` · *Mon, 14 Dec 2026*
-- Explore three holiday activities from OpenAI and NORAD in the Holiday Workshop. Dress up an elf, design your own toy, or put your own spin on a classic holiday story.
+### 10. [How Gemini 4 is helping scientists accelerate their research](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/)
+**Lab Post** (Google AI Blog) · `blog.google` · *Tue, 15 Dec 2026*
+- Abstract 3D digital art featuring a complex composition of translucent frosted glass ribbons, blue molecular geometric lattice structures, thin gold rods, and smooth spheres arranged on a stone pedestal against a gradient blue background.
 
 ---
 
 ## Researcher Threads on X
 
-- **[Streamer xQc Live-Streams Vibe Coding Game Using AI Agent Swarms with Assistance from xAI and OpenAI Engineers](https://news.google.com/rss/articles/CBMiV0FVX3lxTE9mZEJURUFYNzVaRUJ4ZXJ4RnZ5S0tXdUo0UzMwaE9uQzJkcGo4OXplX3lPN21JMFBZRS1tb0FKSHBsTGVxRWZaMWp3cmdGRDZEMnZHTi1FQQ?oc=5)** — *X Pulse (X)* · *Tue, 15 Dec 2026*
-- **[Anthropic’s game-changing math results verified by independent mathematician](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbTZiQ3lIYVczMVBNQl9PUGJhUFVoSS1kN0Zycmx6M0s5Y1g5bUthbzRiS0pXRjZNSUhXQlRKWldUd2ZGOGhHMzUzUHdqU0NMRHZNaGQ3M0NGR1loZmNNU0Y4VEk4dnZfMk1EaVBVVTlNSEpvckdoM3ZOU0ZleWZuUlNMNXFQek5HMERnazBSRTZEVTV1WThUWDNPZHJXckRObVJ2dGI1Zy1tSGwtYzl6dzUwRlp0TG12VEZZ?oc=5)** — *X Pulse (Scientific American)* · *Mon, 14 Dec 2026*
-- **[US govt and frontier AI labs plotting to kill off open-weight AI models?](https://twitter.com/franzbruckhoff/status/2130839147124519241)** — *X.com (@franzbruckhoff)* (984 pts) · *2026-12-11* · [HN Discussion](https://news.ycombinator.com/item?id=50847856)
-- **[Two House bills target open-weight AI with KYC checks and weight-release bans](https://twitter.com/superalesha/status/2130956967006908910)** — *X.com (@superalesha)* (218 pts) · *2026-12-10* · [HN Discussion](https://news.ycombinator.com/item?id=50842509)
+- **[Wait till AI turns its attention to papers in the humanities and social sciences](https://twitter.com/paulg/status/2132515722815316160)** — *X.com (@paulg)* (329 pts) · *2026-12-14* · [HN Discussion](https://news.ycombinator.com/item?id=50894420)
+- **[The mass delusion of RSI: Betting AI progress on hill climbing to local optima](https://twitter.com/kjaved_/status/2131425163702874339)** — *X.com (@kjaved_)* (31 pts) · *2026-12-12* · [HN Discussion](https://news.ycombinator.com/item?id=50870210)
+- **[OpenAI quietly changed the name of one of its teams as RSI concerns mount](https://news.google.com/rss/articles/CBMid0FVX3lxTFBtMUNjYnhDRnBQalQ2NE1zLVh2bkJqcFZwaWtteHQyUmdvRWJsdVNrd3FwalJfMzdvV19fN0FmaEN5T2JreEkzZXdwWWpkMHZBWUZxbjZQUC15R2tyUXlBVndYdTZxWWRFTUk0aVVjZjV2UzVaNXlj?oc=5)** — *X Pulse (Business Insider)* · *Tue, 15 Dec 2026*
+- **[Google prepares Lyria 4 music model and Gemini Decision 2](https://news.google.com/rss/articles/CBMikwFBVV95cUxOTGpFQWVHa0RSX0lBR2x4cWhCelZnV3dxZk40UVA0VGhoQXFqbkhnajhSSDBvYTRBWk41dTRxekkzQUI2OTlGM1B2MXdndzA3WGxkTGpHVGFvZjlDMnkzVlhIODM1aUZVUHFDSzlpVEZiSUFIVk1yQ3ZlR0lsa0RzczJWQTdhc09uNWdoZmZ6WE13cVE?oc=5)** — *X Pulse (TestingCatalog AI News)* · *Wed, 16 Dec 2026*
 
 ---
 
@@ -68,10 +67,10 @@
 
 ## Tech Talks & Keynotes
 
-- **[Why AI agent prototypes fail in production (and how Agents CLI fixes it)](https://www.youtube.com/watch?v=sxV65DC2gdY)** — **Google Cloud Tech** · *2026-12-15*
-  - Agents CLI docs → Agents CLI GitHub → Agents CLI extensions repo → Coding assistants make it easy to spin up an AI agent prototype on a laptop—but moving that agent into governed enterprise production is where teams hit walls.
-- **[What Is AI Existential Risk? Can Today’s Safeguards Address It?](https://www.youtube.com/watch?v=K-ZKr2Icgfg)** — **IBM Technology** · *2026-12-15*
-  - Learn more about AI Safety here → What happens when advanced AI starts behaving in ways we didn’t intend? Martin Keen explores five existential AI risks, from misalignment and recursive self-improvement to deceptive alignment.
+- **[Teach Gemini how you work: Skills, memory & workflow demos](https://www.youtube.com/watch?v=8NE6HdDcyVU)** — **Google Cloud Tech** · *2026-12-15*
+  - In this Advent of Agents episode of Google Cloud Live, hosts Mollie Pettit and Luke Schlangen sit down with Dale Markowitz, Holt Skinner, Pedro Melendez, Debanshu Das, Smitha Kolan, and Annie Wang for seven live demos showing how to teach Gemini for business.
+- **[Will AI invent the next ransomware? An IBM dark web analyst weighs in](https://www.youtube.com/watch?v=WL6ADemWSUM)** — **IBM Technology** · *2026-12-16*
+  - Visit Security Intelligence podcast page to get more AI content → Why would an attacker go after your most secure system when your supplier is easier to reach?
 - **[How to Build a QA Testing Agent with LangSmith Managed Agents](https://www.youtube.com/watch?v=jqRJYfaDUGs)** — **LangChain** · *2026-12-14*
   - Ishaan Lal, Education Engineer at LangChain, built Quinn, a QA engineer agent, with Managed Agents in about ten minutes. His team's homemade Tetris game gets a preview link on every pull request, but nobody clicks it, so bugs turn up after they ship.
 - **[Why GitHub Copilot had no response to Claude Code](https://www.youtube.com/shorts/EUEYiNAKgDU)** — **The Pragmatic Engineer** · *2026-12-13*
