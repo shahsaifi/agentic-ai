@@ -1,85 +1,86 @@
-# Generative AI Technical Briefing — 2026-12-16
+# Generative AI Technical Briefing — 2026-12-17
 
 ## Executive Summary
-- **Lead Technical Signal**: [360°-JEPA: Latent Prediction Is All You Need](https://huggingface.co/papers/2612.22573) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
-- **Engineering & Community Focus**: Practitioners on Hacker News (626 pts) centered on [Gemini Agent](https://gemini.google/overview/agent/).
-- **Lab & Ecosystem Update**: [Ask HN: How do I stop getting dumber](https://simonwillison.net/2026/Dec/15/hn-50906511/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lead Technical Signal**: [InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry](https://huggingface.co/papers/2612.21257) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
+- **Engineering & Community Focus**: Practitioners on Hacker News (1013 pts) centered on [I don't want your goddamn Claude output](https://news.ycombinator.com/item?id=50927814).
+- **Lab & Ecosystem Update**: [xkcd 3338: Internet Friends](https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [360°-JEPA: Latent Prediction Is All You Need](https://huggingface.co/papers/2612.22573)
-**Research** (Hugging Face Daily Papers) · 124 pts · *2026-12-13*
-- Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone?
+### 1. [InnovatorVL-v2: A Multimodal Large Language Model for Scientific Discovery and Industry](https://huggingface.co/papers/2612.21257)
+**Research** (Hugging Face Daily Papers) · 37 pts · *2026-12-13*
+- We introduce InnovatorVL-v2, a dense 9B-parameter multimodal model built on Qwen3.5-9B-Base that strengthens both general and scientific understanding through a training pipeline centred on systematic curation of public multimodal corpora.
 
-### 2. [Just-in-Time Worlds: An Agentic World Model That Grows Where You Go](https://huggingface.co/papers/2612.22951)
-**Research** (Hugging Face Daily Papers) · 52 pts · *2026-12-13*
-- We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view.
+### 2. [Sage Evolve: A Self-Evolving Framework Driven by Blackbox Dynamic Observation](https://huggingface.co/papers/2612.24800)
+**Research** (Hugging Face Daily Papers) · 36 pts · *2026-12-14*
+- Sustaining self-evolving post-training hinges less on training execution than on whether evaluation continuously surfaces genuine capability gaps, as static, exposed benchmarks saturate quickly and invite overfitting or rubric gaming.
 
-### 3. [HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds](https://huggingface.co/papers/2612.22396)
-**Research** (Hugging Face Daily Papers) · 49 pts · *2026-12-13*
-- Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective.
+### 3. [Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation](https://huggingface.co/papers/2612.13532)
+**Research** (Hugging Face Daily Papers) · 28 pts · *2026-12-07*
+- We introduce TouchAtlas, a large-scale vision-tactile-language-action dataset of 32,081 multimodal trajectories across 105 tasks and 26 contact behaviors, capturing diverse within-task strategies, shared contact behaviors under different task constraints, and outcomes spanning success, recovery.
 
-### 4. [AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue](https://huggingface.co/papers/2612.11004)
-**Research** (Hugging Face Daily Papers) · 33 pts · *2026-12-14*
-- Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it.
+### 4. [Finding scientific opportunities for artificial intelligence](https://huggingface.co/papers/2612.23625)
+**Research** (Hugging Face Daily Papers) · 22 pts · *2026-12-14*
+- Artificial intelligence (AI) has advanced science largely by addressing predefined tasks, yet identifying where AI could further advance scientific knowledge remains challenging. We developed AI Science Navigator to identify research opportunities in the scientific literature.
 
-### 5. [Gemini Agent](https://gemini.google/overview/agent/)
-**Engineering** (Hacker News) · `gemini.google` · [626 pts on HN](https://news.ycombinator.com/item?id=50893169) · *2026-12-14*
+### 5. [I don't want your goddamn Claude output](https://news.ycombinator.com/item?id=50927814)
+**Engineering** (Hacker News) · 1013 pts · *2026-12-16*
+- Jesus H Christ the number of people bombarding me with walls of text generated by their Claude is burying me alive. No, the fact that you were able to string together a sentence or two and send it as a prompt does not make you an expert or useful at anything.
 
-### 6. [Go Contributions in the LLM Era](https://go.dev/blog/llm-era)
-**Engineering** (Hacker News) · `go.dev` · [436 pts on HN](https://news.ycombinator.com/item?id=50905666) · *2026-12-15*
+### 6. [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
+**Engineering** (Hacker News) · `blog.google` · [647 pts on HN](https://news.ycombinator.com/item?id=50921547) · *2026-12-16*
 
-### 7. [Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
-**Engineering** (Hacker News) · `blog.google` · [423 pts on HN](https://news.ycombinator.com/item?id=50911482) · *2026-12-15*
+### 7. [Google to pay $1B, let schools opt out of AI mode in FTC settlement](https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/)
+**Engineering** (Hacker News) · `reuters.com` · [564 pts on HN](https://news.ycombinator.com/item?id=50921426) · *2026-12-16*
 
-### 8. [How much water and electricity does AI use?](https://openai.com/index/how-much-water-and-electricity-does-ai-use/)
-**Engineering** (Hacker News) · `openai.com` · [268 pts on HN](https://news.ycombinator.com/item?id=50828791) · *2026-12-09*
+### 8. [10 years after "stop training radiologists", AI fails 81-93% of full CT reports](https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/)
+**Engineering** (Hacker News) · `radaibench.org` · [560 pts on HN](https://news.ycombinator.com/item?id=50917761) · *2026-12-16*
 
-### 9. [Ask HN: How do I stop getting dumber](https://simonwillison.net/2026/Dec/15/hn-50906511/)
-**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-15T15:58*
-- My comment on Ask HN: How do I stop getting dumber — Hacker News. Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more).
+### 9. [xkcd 3338: Internet Friends](https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/)
+**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-16T22:17*
+- xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history , xkcd , ai , generative-ai , llms
 
-### 10. [How Gemini 4 is helping scientists accelerate their research](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/)
-**Lab Post** (Google AI Blog) · `blog.google` · *Tue, 15 Dec 2026*
-- Abstract 3D digital art featuring a complex composition of translucent frosted glass ribbons, blue molecular geometric lattice structures, thin gold rods, and smooth spheres arranged on a stone pedestal against a gradient blue background.
+### 10. [How Deutsche Telekom turns conversation into connection](https://openai.com/business/customer-stories/deutsche-telekom-iaw)
+**Lab Post** (OpenAI News) · `openai.com` · *Wed, 16 Dec 2026*
+- Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.
 
 ---
 
 ## Researcher Threads on X
 
-- **[Wait till AI turns its attention to papers in the humanities and social sciences](https://twitter.com/paulg/status/2132515722815316160)** — *X.com (@paulg)* (329 pts) · *2026-12-14* · [HN Discussion](https://news.ycombinator.com/item?id=50894420)
-- **[The mass delusion of RSI: Betting AI progress on hill climbing to local optima](https://twitter.com/kjaved_/status/2131425163702874339)** — *X.com (@kjaved_)* (31 pts) · *2026-12-12* · [HN Discussion](https://news.ycombinator.com/item?id=50870210)
-- **[OpenAI quietly changed the name of one of its teams as RSI concerns mount](https://news.google.com/rss/articles/CBMid0FVX3lxTFBtMUNjYnhDRnBQalQ2NE1zLVh2bkJqcFZwaWtteHQyUmdvRWJsdVNrd3FwalJfMzdvV19fN0FmaEN5T2JreEkzZXdwWWpkMHZBWUZxbjZQUC15R2tyUXlBVndYdTZxWWRFTUk0aVVjZjV2UzVaNXlj?oc=5)** — *X Pulse (Business Insider)* · *Tue, 15 Dec 2026*
-- **[Google prepares Lyria 4 music model and Gemini Decision 2](https://news.google.com/rss/articles/CBMikwFBVV95cUxOTGpFQWVHa0RSX0lBR2x4cWhCelZnV3dxZk40UVA0VGhoQXFqbkhnajhSSDBvYTRBWk41dTRxekkzQUI2OTlGM1B2MXdndzA3WGxkTGpHVGFvZjlDMnkzVlhIODM1aUZVUHFDSzlpVEZiSUFIVk1yQ3ZlR0lsa0RzczJWQTdhc09uNWdoZmZ6WE13cVE?oc=5)** — *X Pulse (TestingCatalog AI News)* · *Wed, 16 Dec 2026*
+- **[New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index](https://twitter.com/ArtificialAnlys/status/2133008110524805444)** — *X.com (@ArtificialAnlys)* (115 pts) · *2026-12-16* · [HN Discussion](https://news.ycombinator.com/item?id=50916885)
+- **[GPT 6.3 Astra can reconstruct shredded documents](https://twitter.com/thijs/status/2132926162313920640)** — *X.com (@thijs)* (26 pts) · *2026-12-15* · [HN Discussion](https://news.ycombinator.com/item?id=50910824)
+- **[Claude customer alleges Anthropic cut account, denied refund, then asked to train on his data](https://news.google.com/rss/articles/CBMisAFBVV95cUxPWl9nS1ByTER3YXlqdXhxN0VrX0tXcV9odHNGU3BhdTVhcTZ2SDBDSVc0X08td1dSSUFiamxJUG9sazZUd3hhcExZRXo3d2dvQWFfSXRKd1JhSWNlSW5EN201bDZ6U0M0YTJtVFlkRXk1NVhSTGF5SjZFc25MRGZoRHBQaTFmamlTMG8yOUZ3ODY2cmVKUUZlOThpbm9pV2ZHQkY4dWlUYnlwbDBMZzNQcQ?oc=5)** — *X Pulse (RuntimeWire)* · *Wed, 16 Dec 2026*
+- **[Claude suspected I was removing DRM from Kindle books I own and shut itself down](https://twitter.com/jcenters/status/2131159012800626885)** — *X.com (@jcenters)* (532 pts) · *2026-12-11* · [HN Discussion](https://news.ycombinator.com/item?id=50855390)
 
 ---
 
 ## Audio & Podcasts
 
-- **[The Cost of AI](https://generativeai101.podbean.com/e/the-cost-of-ai/)** — **Generative AI 101** (🎧 14m) · *Tue, 15 Dec 2026*
-  - Behind every effortless AI interaction is a power bill, a water bill, and a room full of investors asking when it all turns a profit.
+- **[Your Agentic Coworker & You](https://generativeai101.podbean.com/e/your-agentic-coworker-you/)** — **Generative AI 101** (🎧 12m) · *Wed, 16 Dec 2026*
+  - AI agents now come with their own email addresses, calendars, and job assignments, and host Emily Laird examines what happens when software stops being a tool and starts being a coworker.
+- **[How Self-Improving AI Bends the Cost-Quality Curve with Carlos Guestrin - #789](https://twimlai.com/podcast/twimlai/self-improving-ai-bends-cost-quality-curve)** — **The TWIML AI Podcast** (🎧 1h 13m) · *Wed, 16 Dec 2026*
+  - When agent costs climb, the disciplined move is to set a quality bar in your evals and find the cheapest model that clears it. Carlos Guestrin, Stanford professor and creator of XGBoost, argues you can go further and specialize the system to your task.
 - **[AI Hustle: Is US Job Losses Due to AI?](https://rss.com/podcasts/ai-optic/3421293)** — **AI Optic: Anthropic & OpenAI News** (🎧 13m) · *Mon, 14 Dec 2026*
   - In this episode, we examine concerns about AI-driven job losses in the US. Listen to the AI Hustle podcast for more.
-- **[Drive AI Transformation Through Change Management: Insights from Romona Brown](https://www.buzzsprout.com/2502664/episodes/20213476-drive-ai-transformation-through-change-management-insights-from-romona-brown.mp3)** — **AI Today Podcast** (🎧 25m) · *Wed, 09 Dec 2026*
-  - In this episode of AI Today, host Kathleen Walch welcomes Romona Brown, President of Prosci, North America. Together, they explore why successful AI transformation depends on people as much as technology.
 
 ---
 
 ## Tech Talks & Keynotes
 
-- **[Teach Gemini how you work: Skills, memory & workflow demos](https://www.youtube.com/watch?v=8NE6HdDcyVU)** — **Google Cloud Tech** · *2026-12-15*
-  - In this Advent of Agents episode of Google Cloud Live, hosts Mollie Pettit and Luke Schlangen sit down with Dale Markowitz, Holt Skinner, Pedro Melendez, Debanshu Das, Smitha Kolan, and Annie Wang for seven live demos showing how to teach Gemini for business.
-- **[Will AI invent the next ransomware? An IBM dark web analyst weighs in](https://www.youtube.com/watch?v=WL6ADemWSUM)** — **IBM Technology** · *2026-12-16*
-  - Visit Security Intelligence podcast page to get more AI content → Why would an attacker go after your most secure system when your supplier is easier to reach?
-- **[How to Build a QA Testing Agent with LangSmith Managed Agents](https://www.youtube.com/watch?v=jqRJYfaDUGs)** — **LangChain** · *2026-12-14*
-  - Ishaan Lal, Education Engineer at LangChain, built Quinn, a QA engineer agent, with Managed Agents in about ten minutes. His team's homemade Tetris game gets a preview link on every pull request, but nobody clicks it, so bugs turn up after they ship.
-- **[Why GitHub Copilot had no response to Claude Code](https://www.youtube.com/shorts/EUEYiNAKgDU)** — **The Pragmatic Engineer** · *2026-12-13*
-  - with Satya Nadella - CEO, Microsoft See the full episode on The Pragmatic Engineer Podcast.
+- **[DevFest 12 hour live stream](https://www.youtube.com/watch?v=jqU62d1ldPs)** — **Google Cloud Tech** · *2026-12-16*
+  - Join us for a DevFest online in a 12 hour livestream showcasing some of the best content from around the globe!
+- **[AI-Powered Phishing Explained](https://www.youtube.com/shorts/Nw1gbMhA894)** — **IBM Technology** · *2026-12-16*
+  - AI is making phishing attacks harder to spot. Learn why humans remain the weakest link and how AI changes everything about cybersecurity threats. AI news moves fast.
+- **[Building AI agents with Angie Jones](https://www.youtube.com/watch?v=ASQOSHacnS8)** — **The Pragmatic Engineer** · *2026-12-16*
+  - Almost all engineers at Block used AI – but it didn’t make shipping to production faster. How come?
+- **[raven-1: A Model for Evaluating Agent Trajectories](https://www.youtube.com/watch?v=65RiSOu0ZX0)** — **LangChain** · *2026-12-16*
+  - raven-1 is a Trajectory Model from LangChain, a new type of model designed specifically to evaluate agent trajectories.
 - **[How AI Is Changing the Role of Developers](https://www.youtube.com/watch?v=n_x-hgKBOow)** — **IBM Developer** · *2026-11-19*
   - AI is changing how developers build, think, and create. From coding to orchestrating AI-powered systems, developers are taking on new responsibilities around architecture, integration, and decision-making.
 - **[Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 9 - Trending Topics](https://www.youtube.com/watch?v=gx4J9WvG1cY)** — **Stanford Online (CS25)** · *2026-12-11*
   - For more information about Stanford’s graduate programs, visit: To follow along with the course schedule and syllabus, visit: Afshine Amidi is an Adjunct Professor at Stanford University. Shervine Amidi is an Adjunct Professor at Stanford University.
 - **[How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)** — **Andrej Karpathy** · *2025-02-27*
   - The example-driven, practical walkthrough of Large Language Models and their growing list of related features, as a new entry to my general audience series on LLMs. In this more practical followup, I take you through the many ways I use LLMs in my own life.
-- **[What could AI help us discover?](https://www.youtube.com/watch?v=eog15BLdmh4)** — **Anthropic** · *2026-12-11*
-  - Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. What do you want to know about AI? Send your questions to podcast@anthropic.com.
+- **[What could AI help us discover?](https://www.youtube.com/shorts/1I5ty4lQl2c)** — **Anthropic** · *2026-12-16*
+  - Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. Listen to Inside Anthropic wherever you get your podcasts.
