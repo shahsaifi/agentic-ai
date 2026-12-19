@@ -3176,24 +3176,29 @@ def _render_guide_article_html(guide: Dict[str, Any], latest_date: str) -> str:
     guide_url = f"{SITE_URL}/{filename}"
     pub_date = guide.get("published_at") or guide["updated_at"]
     upd_date = guide["updated_at"]
+    guide_keywords = [str(k).strip() for k in (guide.get("keywords") or []) if str(k).strip()]
+    tech_article_node: Dict[str, Any] = {
+        "@type": "TechArticle",
+        "headline": guide["title"],
+        "description": guide["description"],
+        "url": guide_url,
+        "datePublished": pub_date,
+        "dateModified": upd_date,
+        "author": _schema_editorial_team(),
+        "publisher": _schema_organization(),
+        "image": f"{SITE_URL}/assets/logo.png",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": guide_url,
+        },
+    }
+    if guide_keywords:
+        tech_article_node["keywords"] = ", ".join(guide_keywords)
+
     guide_jsonld = {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "TechArticle",
-                "headline": guide["title"],
-                "description": guide["description"],
-                "url": guide_url,
-                "datePublished": pub_date,
-                "dateModified": upd_date,
-                "author": _schema_editorial_team(),
-                "publisher": _schema_organization(),
-                "image": f"{SITE_URL}/assets/logo.png",
-                "mainEntityOfPage": {
-                    "@type": "WebPage",
-                    "@id": guide_url,
-                },
-            },
+            tech_article_node,
             _schema_breadcrumbs([
                 ("Home", f"{SITE_URL}/"),
                 ("Guides", f"{SITE_URL}/guides.html"),

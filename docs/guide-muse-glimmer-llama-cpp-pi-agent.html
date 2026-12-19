@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to Run Muse-Glimmer-1.5-30B with llama.cpp — The GenAI Briefing</title>
+  <meta name="description" content="Run meta-models/Muse-Glimmer-1.5-30B locally with llama.cpp, GGUF quants, DFlash speculative decoding, vision mmproj, and the Pi coding agent on Mac or GPU.">
+  <link rel="canonical" href="https://jabi.io/guide-muse-glimmer-llama-cpp-pi-agent.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The GenAI Briefing">
+  <meta property="og:title" content="How to Run Muse-Glimmer-1.5-30B with llama.cpp — The GenAI Briefing">
+  <meta property="og:url" content="https://jabi.io/guide-muse-glimmer-llama-cpp-pi-agent.html">
+  <meta property="og:description" content="Run meta-models/Muse-Glimmer-1.5-30B locally with llama.cpp, GGUF quants, DFlash speculative decoding, vision mmproj, and the Pi coding agent on Mac or GPU.">
+  <meta property="og:image" content="https://jabi.io/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Run Muse-Glimmer-1.5-30B with llama.cpp — The GenAI Briefing">
+  <meta name="twitter:description" content="Run meta-models/Muse-Glimmer-1.5-30B locally with llama.cpp, GGUF quants, DFlash speculative decoding, vision mmproj, and the Pi coding agent on Mac or GPU.">
+  <meta name="twitter:image" content="https://jabi.io/assets/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to Run Muse-Glimmer-1.5-30B with llama.cpp: Pi Coding Agent Setup, DFlash Speculative Decoding, and Use Cases","description":"Run meta-models/Muse-Glimmer-1.5-30B locally with llama.cpp, GGUF quants, DFlash speculative decoding, vision mmproj, and the Pi coding agent on Mac or GPU.","url":"https://jabi.io/guide-muse-glimmer-llama-cpp-pi-agent.html","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"The GenAI Briefing Editorial Team","url":"https://jabi.io/about.html"},"publisher":{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"},"image":"https://jabi.io/assets/logo.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://jabi.io/guide-muse-glimmer-llama-cpp-pi-agent.html"},"keywords":"meta-models/Muse-Glimmer-1.5-30B, Muse-Glimmer-1.5-30B, Muse-Glimmer-1.5-30B GGUF, run Muse-Glimmer-1.5-30B locally, Muse-Glimmer-1.5-30B llama.cpp, Muse-Glimmer-1.5-30B DFlash, llama.cpp speculative decoding, llama.cpp mmproj vision, Pi coding agent local LLM, Meta Muse Glimmer 30B, local multimodal coding agent, llama-server router mode, Apple Silicon local LLM, 24GB GPU 30B LLM, Unsloth Muse-Glimmer GGUF"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jabi.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://jabi.io/guides.html"},{"@type":"ListItem","position":3,"name":"How to Run Muse-Glimmer-1.5-30B with llama.cpp: Pi Coding Agent Setup, DFlash Speculative Decoding, and Use Cases","item":"https://jabi.io/guide-muse-glimmer-llama-cpp-pi-agent.html"}]}]}</script>
+  <meta name="google-adsense-account" content="ca-pub-4585099070726775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4585099070726775" crossorigin="anonymous"></script>
+  
+  <meta name="theme-color" id="meta-theme-color" content="#F6F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing (jabi.io)" href="https://jabi.io/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing — Weekly Synthesis (jabi.io)" href="https://jabi.io/weekly-feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=9bb9a329">
+  <script>
+    const THEME_COLORS = {
+      sage: '#F6F4EF',
+      sepia: '#F2E9D8',
+      dark: '#111214'
+    };
+
+    function applyThemeColorMeta(theme) {
+      const meta = document.getElementById('meta-theme-color');
+      if (meta && THEME_COLORS[theme]) {
+        meta.setAttribute('content', THEME_COLORS[theme]);
+      }
+    }
+
+    (function() {
+      const savedTheme = localStorage.getItem('genai_theme') || 'sage';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      applyThemeColorMeta(savedTheme);
+      const savedSize = localStorage.getItem('genai_fontsize');
+      if (savedSize) {
+        document.documentElement.style.setProperty('--base-size', savedSize + 'px');
+      }
+    })();
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('genai_theme', theme);
+      applyThemeColorMeta(theme);
+      updateControls();
+    }
+
+    function adjustFontSize(delta) {
+      const current = parseFloat(localStorage.getItem('genai_fontsize') || '16.5');
+      const next = Math.min(20, Math.max(14.5, current + delta));
+      localStorage.setItem('genai_fontsize', next);
+      document.documentElement.style.setProperty('--base-size', next + 'px');
+    }
+
+    function updateControls() {
+      const theme = document.documentElement.getAttribute('data-theme') || 'sage';
+      applyThemeColorMeta(theme);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === theme);
+      });
+    }
+
+    function filterBriefing(cat) {
+      document.querySelectorAll('[data-filter-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter-pill') === cat);
+      });
+      document.querySelectorAll('.briefing-item').forEach(item => {
+        const itemCat = item.getAttribute('data-category') || '';
+        item.style.display = (cat === 'all' || itemCat === cat) ? '' : 'none';
+      });
+    }
+
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    function handleSubscribe(event) {
+      const form = event.target;
+      const action = (form.getAttribute('action') || '').trim();
+      const input = form.querySelector('input[type="email"]');
+      const email = input ? input.value.trim() : '';
+      if (!action || action === '#' || !email.includes('@')) {
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function copyShareUrl(btn) {
+      const url = btn.getAttribute('data-copy-url') || window.location.href;
+      const done = () => {
+        const orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  </script>
+
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <div class="page-wrap">
+    
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>THE GENERATIVE AI TECHNICAL BRIEFING · ISSUE 2026-12-19</div>
+        <div class="controls">
+          <span>PALETTE:</span>
+          <button class="ctrl-btn" data-theme-btn="sage" onclick="setTheme('sage')">Paper</button>
+          <button class="ctrl-btn" data-theme-btn="sepia" onclick="setTheme('sepia')">Sepia</button>
+          <button class="ctrl-btn" data-theme-btn="dark" onclick="setTheme('dark')">Ink</button>
+          <span>·</span>
+          <button class="ctrl-btn" onclick="adjustFontSize(-0.5)">A-</button>
+          <button class="ctrl-btn" onclick="adjustFontSize(0.5)">A+</button>
+        </div>
+      </div>
+      <div class="masthead-title-row">
+        <div class="masthead-title"><a href="/" style="display:inline-flex;align-items:center;gap:12px;"><img src="assets/apple-touch-icon.png" alt="jabi.io logo" width="42" height="42" style="border-radius:4px;border:1px solid var(--border);flex-shrink:0;"><span>The GenAI Briefing</span></a></div>
+        <p class="masthead-sub">Curated research papers, frontier lab engineering, tech talks, researcher threads &amp; audio briefings.</p>
+      </div>
+      <nav class="masthead-nav">
+        <div class="nav-links">
+          <a href="/" class="">Front Page</a>
+          <a href="2026-12-19.html" class="">Latest Issue (2026-12-19)</a>
+          <a href="guides.html" class="active">Guides</a>
+          <a href="weekly.html" class="">Weekly</a>
+          <a href="tech-talks.html" class="">Tech Talks Index</a>
+          <a href="podcasts.html" class="">Podcasts Index</a>
+          <a href="/#archive">Archive</a>
+          <a href="#subscribe">Subscribe</a>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">
+          JABI.IO · DAILY EDITION
+        </div>
+      </nav>
+    </header>
+    
+    <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
+      <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
+      <span> · Inference &amp; Serving · LOCAL INFERENCE · 10 min read · 1,898 WORDS · UPDATED 2026-12-19</span>
+    </div>
+    <article class="guide-article">
+      <h1>How to Run Muse-Glimmer-1.5-30B with llama.cpp: Pi Coding Agent Setup, DFlash Speculative Decoding, and Use Cases</h1>
+      <div class="editorial-byline">By The GenAI Briefing Editorial Team · Published 2026-12-19 · Updated 2026-12-19</div>
+      <p class="guide-subtitle">Step-by-step local setup for Meta&#x27;s meta-models/Muse-Glimmer-1.5-30B GGUF with llama.cpp, DFlash speculative decoding, and vision mmproj—wired into the Pi coding agent with four real-world workflows.</p>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#why-muse-glimmer-1-5-30b-stands-out-for-local-coding-agents">Why Muse-Glimmer-1.5-30B Stands Out for Local Coding Agents</a></li><li><a href="#hardware-requirements-and-gguf-quantization-budget-16gb-64gb">Hardware Requirements and GGUF Quantization Budget (16GB–64GB)</a></li><li><a href="#installing-llama-cpp-and-the-pi-coding-agent">Installing llama.cpp and the Pi Coding Agent</a></li><li><a href="#downloading-muse-glimmer-1-5-30b-gguf-mmproj-and-dflash-weights">Downloading Muse-Glimmer-1.5-30B GGUF, mmproj, and DFlash Weights</a></li><li><a href="#serving-muse-glimmer-1-5-30b-with-llama-cpp-and-dflash">Serving Muse-Glimmer-1.5-30B with llama.cpp and DFlash</a></li><li><a href="#configuring-muse-glimmer-1-5-30b-in-the-pi-coding-agent">Configuring Muse-Glimmer-1.5-30B in the Pi Coding Agent</a></li><li><a href="#four-real-world-use-cases-for-muse-glimmer-1-5-30b-and-pi">Four Real-World Use Cases for Muse-Glimmer-1.5-30B and Pi</a></li><li><a href="#troubleshooting-muse-glimmer-1-5-30b-in-llama-cpp-and-pi">Troubleshooting Muse-Glimmer-1.5-30B in llama.cpp and Pi</a></li></ol></nav>
+      <h2 id="why-muse-glimmer-1-5-30b-stands-out-for-local-coding-agents">Why Muse-Glimmer-1.5-30B Stands Out for Local Coding Agents</h2>
+<p>Most local coding setups today lean on mixture-of-experts (MoE) models such as Qwen4-35B-A3B because activating only 3B parameters per token keeps decode fast on unified memory. Meta Superintelligence Labs' <code>meta-models/Muse-Glimmer-1.5-30B</code> (Apache 2.0) takes a different architectural bet: a ~29.6B-parameter dense causal language model paired with an integrated ~1.8B ViT-G/14 perception encoder (<code>mmproj</code>) and a native 1M+ token context window.</p>
+<p>Three properties make it compelling inside a local coding agent like Pi:</p>
+<ol>
+<li><strong>Native multimodal vision and video</strong>: Because the perception encoder is trained alongside the backbone rather than bolted on afterward, you can hand the agent UI screenshots, architecture diagrams, terminal captures, or build-failure graphs in the same session where it reads and edits source files.</li>
+<li><strong>DFlash block-diffusion speculative decoding</strong>: Dense 30B models read all ~30B weights per generated token, making raw autoregressive decode memory-bandwidth bound. Meta ships a companion <code>dflash</code> drafter model that proposes blocks of tokens in a single forward pass for parallel verification by the 30B backbone, recovering interactive token-per-second speeds without changing the output distribution.</li>
+<li><strong>Terminal and multi-step tool reliability</strong>: Muse-Glimmer-1.5-30B is tuned specifically for long-horizon agent trajectories and terminal coding harnesses, holding schema discipline across deep tool-call loops where smaller dense models drift.</li>
+</ol>
+<h2 id="hardware-requirements-and-gguf-quantization-budget-16gb-64gb">Hardware Requirements and GGUF Quantization Budget (16GB–64GB)</h2>
+<p>A dense 30B model has a slightly smaller total weight footprint than a 35B MoE at the same bit width, so 4-bit builds fit comfortably on a 24GB discrete GPU (such as an RTX 4090) or a 32GB–36GB Apple Silicon Mac. However, you need to budget for three separate artifacts if you enable everything: the main GGUF weights, the optional vision projector (<code>mmproj</code>, roughly 1.2–1.8GB), and the optional <code>dflash</code> drafter (~1–2GB).</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Quant (<code>Muse-Glimmer-1.5-30B</code>)</th>
+<th style="text-align: left;">Approx. Weights</th>
+<th style="text-align: left;">Recommended Hardware</th>
+<th style="text-align: left;">Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>UD-IQ2_XXS / IQ3_XS</strong></td>
+<td style="text-align: left;">~10–13GB</td>
+<td style="text-align: left;">16GB VRAM/RAM (8k–16k ctx)</td>
+<td style="text-align: left;">Tight budgets; expect weaker JSON tool accuracy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>INT4-Q4_K / IQ4_XS</strong></td>
+<td style="text-align: left;">~15.7–17GB</td>
+<td style="text-align: left;">24GB GPU or 32GB Mac (32k–64k ctx)</td>
+<td style="text-align: left;">Recommended default with <code>mmproj</code> + <code>dflash</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>UD-Q4_K_XL / Q4_K_M</strong></td>
+<td style="text-align: left;">~18–19GB</td>
+<td style="text-align: left;">24GB GPU (modest ctx) or 32–36GB Mac</td>
+<td style="text-align: left;">Strong tool calling and reasoning fidelity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Q6_K / Q8_0</strong></td>
+<td style="text-align: left;">~24–31GB</td>
+<td style="text-align: left;">48GB–64GB+ unified memory or dual GPU</td>
+<td style="text-align: left;">Maximum fidelity and 128k+ context</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before downloading, inspect the exact file sizes in either Meta's official GGUF repository (<code>meta-models/Muse-Glimmer-1.5-30B-GGUF</code>) or Unsloth's dynamic-quant mirror (<code>unsloth/Muse-Glimmer-1.5-30B-GGUF</code>):</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">python3 -c '
+import urllib.request, json
+repo = &quot;meta-models/Muse-Glimmer-1.5-30B-GGUF&quot;
+data = json.loads(urllib.request.urlopen(f&quot;https://huggingface.co/api/models/{repo}?blobs=true&quot;).read())
+for s in data.get(&quot;siblings&quot;, []):
+    fn = s[&quot;rfilename&quot;]
+    if fn.endswith(&quot;.gguf&quot;):
+        size = s.get(&quot;size&quot;, 0) / 1024**3
+        print(f&quot;{size:6.2f} GiB  {fn}&quot;)
+'
+</code></pre></div>
+<p>On a 32GB Apple Silicon Mac, keep the combined weights + <code>mmproj</code> + <code>dflash</code> under ~20GB so Metal's ~22–24GB wired memory budget still leaves room for an 8-bit KV cache and macOS itself. If you only need text-based coding, omitting <code>mmproj</code> immediately frees over a gigabyte for context.</p>
+<h2 id="installing-llama-cpp-and-the-pi-coding-agent">Installing llama.cpp and the Pi Coding Agent</h2>
+<p>Because Muse-Glimmer-1.5 uses a newer architecture and DFlash speculative decoding support, an outdated <code>llama.cpp</code> binary will fail on load with an unknown architecture error (<code>'muse-glimmer'</code>). Install or update to a current build first:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash"># Official llama.app CLI + background router service (macOS / Linux)
+curl -LsSf https://llama.app/install.sh | sh
+llama --version
+</code></pre></div>
+<p>If you prefer Homebrew (<code>brew install llama.cpp &amp;&amp; brew upgrade llama.cpp</code>) or a CMake source build (<code>cmake -B build -DGGML_METAL=ON</code> on macOS, or <code>-DGGML_CUDA=ON</code> on NVIDIA GPUs), those builds expose the lower-level <code>llama-server</code> and <code>llama-cli</code> binaries directly. Make sure your build includes both <code>muse-glimmer</code> architecture support and DFlash (<code>--spec-type draft-dflash</code>).</p>
+<p>If you have not installed the Pi coding agent yet, install it with the pinned official installer:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">curl -fsSL https://pi.dev/install.sh | sh
+pi --version
+</code></pre></div>
+<h2 id="downloading-muse-glimmer-1-5-30b-gguf-mmproj-and-dflash-weights">Downloading Muse-Glimmer-1.5-30B GGUF, mmproj, and DFlash Weights</h2>
+<p>With the <code>llama</code> CLI, pull the 4-bit GGUF directly into <code>~/.cache/huggingface/hub/</code> so router mode discovers both the language weights and the <code>mmproj</code> vision sidecar automatically:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash"># Official Meta GGUF (includes mmproj by default)
+llama download -hf meta-models/Muse-Glimmer-1.5-30B-GGUF:Q4_K
+
+# Or Unsloth dynamic quant (text-only: add --no-mmproj to save ~1.5GB RAM)
+llama download -hf unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL
+</code></pre></div>
+<p>If you plan to run <code>llama-server</code> directly with DFlash speculative decoding, download the three matching artifacts into a local <code>models/glimmer/</code> folder (using <code>hf download</code> or <code>huggingface-cli download</code>):</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">mkdir -p models/glimmer
+hf download meta-models/Muse-Glimmer-1.5-30B-GGUF \
+  Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  mmproj-Muse-Glimmer-1.5-30B-INT4.gguf \
+  dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  --local-dir models/glimmer
+</code></pre></div>
+<p>Always pair the main GGUF and the <code>dflash</code> drafter from the same release family. Mismatched tokenizers or chat templates cause speculative verification to reject draft blocks and erase the speedup.</p>
+<h2 id="serving-muse-glimmer-1-5-30b-with-llama-cpp-and-dflash">Serving Muse-Glimmer-1.5-30B with llama.cpp and DFlash</h2>
+<p>You have two ways to serve the model depending on whether you want Pi's multi-model router catalog or a dedicated single-model server with DFlash enabled.</p>
+<h3>Option A: Router Mode for Pi (Recommended for Daily Switching)</h3>
+<p>Router mode lets you keep both <code>qwen4-35b-a3b</code> and <code>muse-glimmer-1.5-30b</code> configured in <code>~/.pi/agent/llama-models.ini</code> and switch between them with <code>/model</code> while <code>--models-max 1</code> guarantees only one 30B-class model occupies memory at a time:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">llama service start \
+  --host 127.0.0.1 \
+  --port 9931 \
+  --models-max 1 \
+  --models-preset ~/.pi/agent/llama-models.ini
+</code></pre></div>
+<h3>Option B: Direct <code>llama-server</code> with DFlash Speculative Decoding</h3>
+<p>When you want maximum single-model throughput using the DFlash drafter and full vision support, launch <code>llama-server</code> directly on <code>127.0.0.1</code>:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">llama-server \
+  -m models/glimmer/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  --mmproj models/glimmer/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf \
+  --spec-draft-model models/glimmer/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \
+  --spec-type draft-dflash \
+  --alias muse-glimmer-1.5-30b \
+  --jinja \
+  -ngl 999 \
+  --n-gpu-layers-draft 999 \
+  -fa on \
+  -np 1 \
+  -c 65536 \
+  -ctk q8_0 \
+  -ctv q8_0 \
+  --temp 1.0 \
+  --top-p 0.95 \
+  --top-k 64 \
+  --host 127.0.0.1 \
+  --port 9931
+</code></pre></div>
+<p>Notice the sampling defaults: unlike Qwen MoE models that often run at <code>temp = 0.6</code>, Meta recommends <code>temp = 1.0</code>, <code>top-p = 0.95</code>, and <code>top-k = 64</code> for Muse-Glimmer-1.5-30B. Keep <code>--host 127.0.0.1</code> so the inference endpoint is never exposed to the LAN without <code>--api-key</code>. Verify the server before touching Pi:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">curl http://127.0.0.1:9931/health
+curl http://127.0.0.1:9931/v1/models
+</code></pre></div>
+<h2 id="configuring-muse-glimmer-1-5-30b-in-the-pi-coding-agent">Configuring Muse-Glimmer-1.5-30B in the Pi Coding Agent</h2>
+<p>Add a <code>[muse-glimmer-1.5-30b]</code> section to <code>~/.pi/agent/llama-models.ini</code> so Pi sees a clean short model name, locks in Meta's sampling parameters, enables Jinja tool parsing, and quantizes the KV cache to 8-bit:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-ini">[*]
+dedup-cache-models = true
+
+[muse-glimmer-1.5-30b]
+hf-repo = meta-models/Muse-Glimmer-1.5-30B-GGUF:Q4_K
+ctx-size = 65536
+parallel = 1
+flash-attn = on
+cache-type-k = q8_0
+cache-type-v = q8_0
+jinja = true
+temp = 1.0
+top-p = 0.95
+top-k = 64
+</code></pre></div>
+<p>Restart the router with <code>llama service restart</code> so it loads the updated preset. Point Pi at the local endpoint (either interactively via <code>/login llama.cpp</code> → <code>http://127.0.0.1:9931</code>, or via <code>LLAMA_BASE_URL=http://127.0.0.1:9931</code>) and set the default model in <code>~/.pi/agent/settings.json</code>:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-json">{
+  &quot;defaultProvider&quot;: &quot;llama.cpp&quot;,
+  &quot;defaultModel&quot;: &quot;muse-glimmer-1.5-30b&quot;
+}
+</code></pre></div>
+<p>Load the model once via <code>/llama</code> so Pi queries <code>/props</code> and discovers its reasoning-effort levels (<code>high</code> and <code>xhigh</code> work best for multi-file coding and debugging) and image input support. Then verify generation and tool calling end to end:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash"># 1. Plain generation check
+pi --print --no-session --model llama.cpp/muse-glimmer-1.5-30b \
+  &quot;Reply with exactly: Ready!&quot;
+
+# 2. Tool-calling check (verifies Jinja template + JSON arguments)
+pi --print --no-session --model llama.cpp/muse-glimmer-1.5-30b --tools read \
+  &quot;Read ~/.pi/agent/settings.json using the read tool and report defaultModel.&quot;
+</code></pre></div>
+<p>Run <code>pi --list-models</code> to confirm that <code>muse-glimmer-1.5-30b</code> reports your configured context window, vision capability (when <code>mmproj</code> is loaded), and reasoning controls.</p>
+<h2 id="four-real-world-use-cases-for-muse-glimmer-1-5-30b-and-pi">Four Real-World Use Cases for Muse-Glimmer-1.5-30B and Pi</h2>
+<p>Once the local loop is verified, Muse-Glimmer-1.5-30B's combination of native vision, long context, and strong terminal tool use unlocks four concrete daily workflows where keeping everything on-device pays off immediately.</p>
+<h3>1. Multimodal UI and Layout Debugging</h3>
+<p>Because <code>mmproj</code> feeds images directly into the same context as your repository files, you can capture a broken mobile Safari screenshot or overlapping CSS grid and ask Pi to inspect both the rendered pixels and the stylesheet in one pass:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">pi --model llama.cpp/muse-glimmer-1.5-30b \
+  &quot;Inspect screenshot-mobile-overflow.png alongside docs/assets/style.css. Identify why the table overflows the 66ch column on 390px viewports and patch the CSS rule.&quot;
+</code></pre></div>
+<p>The model reads the screenshot to spot the visual defect, uses Pi's <code>read</code> and <code>edit</code> tools to locate and fix the exact media query or wrapper class, and avoids uploading internal product UI mockups to third-party APIs.</p>
+<h3>2. Long-Context Codebase Audits and Cross-File Refactors</h3>
+<p>With 64k–128k local context (and 8-bit KV cache + prefix caching), you can keep an entire service's contracts, tests, and call sites resident in a single session instead of fragmenting the refactor across disconnected prompts:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">pi --model llama.cpp/muse-glimmer-1.5-30b --thinking high \
+  &quot;Audit all callers of rebuild_docs_site across src/ and tests/. List every implicit coupling to cwd or relative paths, then propose a minimal patch and update the unit tests.&quot;
+</code></pre></div>
+<p>Because Pi resends the stable prefix on each turn, llama.cpp reuses the KV cache for the repository context and only computes prefill on the new tool output—keeping turn-to-turn latency low even on large files.</p>
+<h3>3. Private Terminal Incident Triage and Log Analysis</h3>
+<p>Production stack traces, <code>.env</code>-adjacent deployment manifests, and internal Kubernetes or CI logs often cannot leave your laptop. Pairing Pi's shell and file-read tools with Muse-Glimmer-1.5-30B gives you a local incident responder:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">pi --model llama.cpp/muse-glimmer-1.5-30b --thinking high \
+  &quot;Read logs/ci-failure.log and pyproject.toml. Isolate the failing test, run pytest on just that test to reproduce locally, and explain the root cause before editing anything.&quot;
+</code></pre></div>
+<p>Separating diagnosis from editing ("explain the root cause before editing anything") keeps the agent disciplined and prevents speculative patches when debugging flaky builds or dependency conflicts.</p>
+<h3>4. Automated Pre-Commit Security and Diff Reviews</h3>
+<p>With DFlash speculative decoding enabled, a dense 30B model is fast enough to act as a local pre-commit reviewer on every feature branch:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">pi --print --no-session --model llama.cpp/muse-glimmer-1.5-30b --tools bash,read \
+  &quot;Run git diff --staged and review it for hardcoded credentials, missing rel=noopener on target=_blank links, unescaped HTML, and missing unit tests. Output a concise pass/fail checklist.&quot;
+</code></pre></div>
+<p>Running this in <code>--print --no-session</code> mode makes it easy to wire into a local shell alias or pre-push check with zero per-token API cost.</p>
+<h2 id="troubleshooting-muse-glimmer-1-5-30b-in-llama-cpp-and-pi">Troubleshooting Muse-Glimmer-1.5-30B in llama.cpp and Pi</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Likely Cause</th>
+<th style="text-align: left;">Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>unknown model architecture: 'muse-glimmer'</code></td>
+<td style="text-align: left;">Older <code>llama.cpp</code> build predates Glimmer support</td>
+<td style="text-align: left;">Re-run the <code>llama.app</code> installer or rebuild <code>llama.cpp</code> from latest <code>main</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Slow decode (~4–6 tok/s) on 32GB Mac</td>
+<td style="text-align: left;">Dense 30B running without DFlash or spilling to swap</td>
+<td style="text-align: left;">Enable <code>--spec-type draft-dflash</code>, verify <code>memory_pressure</code> is green, or drop to <code>Q4_K</code> / <code>IQ4_XS</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Images ignored or rejected in Pi</td>
+<td style="text-align: left;"><code>mmproj</code> not loaded or downloaded with <code>--no-mmproj</code></td>
+<td style="text-align: left;">Re-download without <code>--no-mmproj</code> (or pass <code>--mmproj</code> to <code>llama-server</code>) and check <code>pi --list-models</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tool calls print raw JSON/XML instead of executing</td>
+<td style="text-align: left;">Jinja chat-template parsing disabled</td>
+<td style="text-align: left;">Set <code>jinja = true</code> in <code>llama-models.ini</code> (or <code>--jinja</code> on <code>llama-server</code>) and restart</td>
+</tr>
+<tr>
+<td style="text-align: left;">Out-of-memory error when enabling <code>mmproj</code> + <code>dflash</code> + 64k ctx</td>
+<td style="text-align: left;">Combined footprint exceeds Metal's ~22–24GB wired limit</td>
+<td style="text-align: left;">Lower <code>ctx-size</code> to <code>32768</code>, keep <code>cache-type-k/v = q8_0</code>, or drop <code>mmproj</code> for text-only sessions</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you run both <code>qwen4-35b-a3b</code> and <code>muse-glimmer-1.5-30b</code> on the same machine, treat them as complementary tools inside Pi's <code>/model</code> picker: use Qwen4-35B-A3B when you want the highest raw MoE decode speed for rapid iteration, and switch to Muse-Glimmer-1.5-30B when you need native vision input, deep terminal tool-calling reliability, or Apache 2.0-licensed long-context reasoning.</p>
+      <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=How%20to%20Run%20Muse-Glimmer-1.5-30B%20with%20llama.cpp%3A%20Pi%20Coding%20Agent%20Setup%2C%20DFlash%20Speculative%20Decoding%2C%20and%20Use%20Cases&amp;url=https%3A%2F%2Fjabi.io%2Fguide-muse-glimmer-llama-cpp-pi-agent.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-muse-glimmer-llama-cpp-pi-agent.html&amp;t=How%20to%20Run%20Muse-Glimmer-1.5-30B%20with%20llama.cpp%3A%20Pi%20Coding%20Agent%20Setup%2C%20DFlash%20Speculative%20Decoding%2C%20and%20Use%20Cases" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-muse-glimmer-llama-cpp-pi-agent.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-muse-glimmer-llama-cpp-pi-agent.html" onclick="copyShareUrl(this)">Copy Link</button></div>
+    </article>
+
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-llama-cpp-apple-silicon-agents.html">← 15. How to Run llama.cpp on a Mac mini M6 (32GB)</a></div><div><a href="guides.html">All 16 Guides</a></div><div><span style="color:var(--ink-muted);">End of Series →</span></div></nav>
+
+    
+
+    <section aria-label="Related Engineering Guides">
+      <div class="section-head">
+        <h2>Related Engineering Guides</h2>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 16 GUIDES →</a></span>
+      </div>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>15 · Inference &amp; Serving</span><span class="muted">· 11 min read</span></div><div class="related-guide-title"><a href="guide-llama-cpp-apple-silicon-agents.html">How to Run llama.cpp on a Mac mini M6 (32GB): Local LLMs with the Pi Coding Agent</a></div><p class="related-guide-sub">A step-by-step Apple Silicon setup for running Qwen4-35B-A3B on 32GB of unified memory: install llama.cpp and the Pi coding agent, choose and download a quantized GGUF, serve it in router mode, and wire it into Pi&#x27;s config.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>09 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-vllm-sglang-serving.html">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a></div><p class="related-guide-sub">Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>07 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-prompt-caching-prefix-reuse.html">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a></div><p class="related-guide-sub">How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>05 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-cascaded-model-routing.html">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a></div><p class="related-guide-sub">Architectural patterns for combining fast small models, calibrated uncertainty triggers, and frontier escalation to cut inference spend by 60–80%.</p></li>
+      </ul>
+    </section>
+
+    
+    <section id="subscribe" class="subscribe-box" aria-label="Subscribe to The GenAI Briefing">
+      <div class="subscribe-kicker">DAILY EMAIL DIGEST · JABI.IO</div>
+      <h3>Receive The GenAI Briefing by Email</h3>
+      <p class="subscribe-copy">The daily Top 10 research papers, frontier lab engineering posts, researcher threads, and tech talks—delivered every morning via Brevo. Free, zero spam, one-click unsubscribe.</p>
+      <form class="subscribe-form" action="https://f7049371.sibforms.com/serve/MUIFAMGa4ScNHHYfzkJwB-_UxsMW6jIdR5WVQJ9y88SpNwuV6yfzUzpXKCdMe8QQq23kmpFD4uWvZVdkTadNt_aLfhZQiMjl2aP2t_Aa5dwLa1usCLt_YFgEoCDAsBfqJTTRhKsN5uxNzZu9r4oLRVGmKHU0zNbjQan2XrSpZiNm8_DbWQ2dzGCpQ608_iJOXXJUm4bWEoDpWK37EQ==" method="post" target="_blank" rel="noopener noreferrer" onsubmit="return handleSubscribe(event)">
+        <input type="email" name="EMAIL" class="subscribe-input" placeholder="you@company.com" required aria-label="Email address">
+        <input type="text" name="email_address_check" value="" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit" class="subscribe-btn">Subscribe →</button>
+      </form>
+      <div class="subscribe-meta">
+        <a href="feed.xml">RSS Feed (feed.xml) ↗</a>
+        <span>·</span>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </section>
+    
+
+    <footer class="footer">
+      <div>THE GENAI BRIEFING · JABI.IO · ENGINEERING GUIDES</div>
+      <div><a href="/">Front Page</a> · <a href="tech-talks.html">Tech Talks Index</a> · <a href="podcasts.html">Podcasts Index</a> · <a href="2026-12-19.html">Latest Issue</a> · <a href="feed.xml">RSS Feed</a> · <a href="guides.html">Guides</a> · <a href="weekly.html">Weekly</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div>
+    </footer>
+  </div>
+</body>
+</html>
