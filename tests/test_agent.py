@@ -657,6 +657,7 @@ def test_adsense_prerequisites_crawlability_and_trust_pages(tmp_path: Path, monk
         "https://jabi.io/guide-post-training-lora-rlvr.html",
         "https://jabi.io/guide-agent-memory-architectures.html",
         "https://jabi.io/guide-multimodal-document-pipelines.html",
+        "https://jabi.io/guide-llama-cpp-apple-silicon-agents.html",
     ):
         assert expected in locs, f"sitemap.xml missing {expected}"
     for excluded in (
@@ -933,6 +934,7 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
         "guide-post-training-lora-rlvr.html",
         "guide-agent-memory-architectures.html",
         "guide-multimodal-document-pipelines.html",
+        "guide-llama-cpp-apple-silicon-agents.html",
     )
     new_guides = {
         "guide-multi-agent-orchestration.html",
@@ -940,6 +942,7 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
         "guide-post-training-lora-rlvr.html",
         "guide-agent-memory-architectures.html",
         "guide-multimodal-document-pipelines.html",
+        "guide-llama-cpp-apple-silicon-agents.html",
     }
 
     md = (
@@ -969,7 +972,7 @@ def test_evergreen_guides_generation_and_standards(tmp_path: Path):
     sec5 = index_html.split('id="guides"', 1)[1].split("</section>", 1)[0]
     sec5_guide_links = set(re.findall(r'href="(guide-[^"]+\.html)"', sec5))
     assert len(sec5_guide_links) == 6, f"index.html #guides must be capped at 6 unique guides, found {len(sec5_guide_links)}"
-    assert "ALL 14 GUIDES" in sec5 and 'href="guides.html"' in sec5
+    assert "ALL 15 GUIDES" in sec5 and 'href="guides.html"' in sec5
 
     sitemap_root = ET.fromstring((docs_dir / "sitemap.xml").read_text(encoding="utf-8"))
     sitemap_locs = {el.text for el in sitemap_root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
@@ -1643,7 +1646,14 @@ def test_published_docs_weekly_synthesis_integrity():
     css_text = (repo_docs / "assets" / "style.css").read_text(encoding="utf-8")
     assert "max-width: 66ch;" in css_text
 
-    expected_weeks = ("weekly-2026-W46.html", "weekly-2026-W47.html", "weekly-2026-W48.html", "weekly-2026-W49.html")
+    expected_weeks = (
+        "weekly-2026-W46.html",
+        "weekly-2026-W47.html",
+        "weekly-2026-W48.html",
+        "weekly-2026-W49.html",
+        "weekly-2026-W50.html",
+        "weekly-2026-W51.html",
+    )
     for wf in expected_weeks:
         path = repo_docs / wf
         assert path.exists(), f"Missing qualifying weekly page docs/{wf}"
@@ -1714,10 +1724,11 @@ def test_published_docs_weekly_synthesis_integrity():
         assert f'href="{wf}"' in wi_text, f"weekly.html missing link to {wf}"
     assert "weekly-2026-W45.html" not in wi_text
 
-    # docs/index.html links to latest weekly synthesis (weekly-2026-W49.html) and weekly.html
+    # docs/index.html links to latest weekly synthesis and weekly.html
+    latest_week_file = sorted(p.name for p in repo_docs.glob("weekly-2026-*.html"))[-1]
     index_text = (repo_docs / "index.html").read_text(encoding="utf-8")
     assert 'href="weekly.html"' in index_text, "index.html missing href=\"weekly.html\""
-    assert 'href="weekly-2026-W49.html"' in index_text, "index.html missing href=\"weekly-2026-W49.html\""
+    assert f'href="{latest_week_file}"' in index_text, f"index.html missing href=\"{latest_week_file}\""
 
     # docs/sitemap.xml valid XML and includes weekly.html + W46/W47/W48 (excludes W45)
     sitemap_root = ET.fromstring((repo_docs / "sitemap.xml").read_text(encoding="utf-8"))
@@ -1746,6 +1757,7 @@ def test_load_evergreen_guides_from_content_markdown():
         "guide-post-training-lora-rlvr",
         "guide-agent-memory-architectures",
         "guide-multimodal-document-pipelines",
+        "guide-llama-cpp-apple-silicon-agents",
     ]
     valid_tracks = {
         "Agents & Security",
@@ -1755,9 +1767,9 @@ def test_load_evergreen_guides_from_content_markdown():
     }
 
     guides = load_evergreen_guides()
-    assert len(guides) == 14
-    assert len(EVERGREEN_GUIDES) == 14
-    assert [g["order"] for g in guides] == list(range(1, 15))
+    assert len(guides) == 15
+    assert len(EVERGREEN_GUIDES) == 15
+    assert [g["order"] for g in guides] == list(range(1, 16))
     assert [g["slug"] for g in guides] == expected_slugs
 
     for guide in guides:
@@ -1877,6 +1889,7 @@ def test_published_docs_evergreen_guides_integrity():
         "guide-post-training-lora-rlvr.html",
         "guide-agent-memory-architectures.html",
         "guide-multimodal-document-pipelines.html",
+        "guide-llama-cpp-apple-silicon-agents.html",
     )
     new_guides = {
         "guide-multi-agent-orchestration.html",
@@ -1884,6 +1897,7 @@ def test_published_docs_evergreen_guides_integrity():
         "guide-post-training-lora-rlvr.html",
         "guide-agent-memory-architectures.html",
         "guide-multimodal-document-pipelines.html",
+        "guide-llama-cpp-apple-silicon-agents.html",
     }
 
     guides_hub = repo_docs / "guides.html"
@@ -1949,8 +1963,8 @@ def test_share_and_cite_bar_on_guides_and_weekly_pages():
 
     guide_pages = sorted(p.name for p in repo_docs.glob("guide-*.html"))
     weekly_pages = sorted(p.name for p in repo_docs.glob("weekly-2026-*.html"))
-    assert len(guide_pages) == 14, f"Expected 14 guide pages, found {len(guide_pages)}"
-    assert len(weekly_pages) == 4, f"Expected 4 weekly pages, found {len(weekly_pages)}"
+    assert len(guide_pages) == 15, f"Expected 15 guide pages, found {len(guide_pages)}"
+    assert len(weekly_pages) >= 6, f"Expected at least 6 weekly pages, found {len(weekly_pages)}"
 
     share_link_re = re.compile(r'<a\s+class="share-link"\s+([^>]+)>')
     for page_name in guide_pages + weekly_pages:
@@ -2001,10 +2015,8 @@ def test_weekly_rss_feed_xml_and_head_autodiscovery():
 
     items = channel.findall("item")
     expected_links = [
-        "https://jabi.io/weekly-2026-W49.html",
-        "https://jabi.io/weekly-2026-W48.html",
-        "https://jabi.io/weekly-2026-W47.html",
-        "https://jabi.io/weekly-2026-W46.html",
+        f"https://jabi.io/{p.name}"
+        for p in sorted(repo_docs.glob("weekly-2026-*.html"), reverse=True)
     ]
     actual_links = [item.findtext("link") for item in items]
     assert actual_links == expected_links, f"Unexpected weekly-feed.xml items: {actual_links}"
@@ -2042,7 +2054,7 @@ def test_format_guide_teaser_all_evergreen_guides():
         "\uFE0F"
         "]"
     )
-    assert len(EVERGREEN_GUIDES) == 14
+    assert len(EVERGREEN_GUIDES) == 15
 
     for guide in EVERGREEN_GUIDES:
         teaser = format_guide_teaser(guide)
@@ -2074,12 +2086,12 @@ def test_guides_ux_features_and_adsense_safety(tmp_path: Path, monkeypatch):
     save_markdown_digest(md, tmp_path / "digests", timestamp=datetime(2026, 12, 2, 9, 0), docs_dir=docs_dir)
 
     guides = load_evergreen_guides()
-    assert len(guides) == 14
+    assert len(guides) == 15
 
     # 1. Track filter pills & data-track attributes on guides.html
     gi_html = (docs_dir / "guides.html").read_text(encoding="utf-8")
     assert 'data-track-pill="all"' in gi_html
-    assert "All (14)</button>" in gi_html
+    assert "All (15)</button>" in gi_html
     for track_name in (
         "Agents &amp; Security",
         "Inference &amp; Serving",
@@ -2088,14 +2100,14 @@ def test_guides_ux_features_and_adsense_safety(tmp_path: Path, monkeypatch):
     ):
         assert f'data-track-pill="{track_name}"' in gi_html, f"guides.html missing pill for {track_name}"
     data_tracks = re.findall(r'class="guide-card"\s+data-track="([^"]+)"', gi_html)
-    assert len(data_tracks) == 14, f"Expected 14 guide cards with data-track, found {len(data_tracks)}"
+    assert len(data_tracks) == 15, f"Expected 15 guide cards with data-track, found {len(data_tracks)}"
 
-    # 2. Front Page #guides capped at 6 unique guides + ALL 14 GUIDES link
+    # 2. Front Page #guides capped at 6 unique guides + ALL 15 GUIDES link
     index_html = (docs_dir / "index.html").read_text(encoding="utf-8")
     sec5 = index_html.split('id="guides"', 1)[1].split("</section>", 1)[0]
     sec5_links = set(re.findall(r'href="(guide-[^"]+\.html)"', sec5))
     assert len(sec5_links) == 6, f"Expected 6 curated guides in #guides, found {len(sec5_links)}"
-    assert "ALL 14 GUIDES" in sec5 and 'href="guides.html"' in sec5
+    assert "ALL 15 GUIDES" in sec5 and 'href="guides.html"' in sec5
 
     # 3. Per-guide UX features: TOC + anchors, Related Guides (<= 4), Prev/Next nav,
     #    code-block-wrap + Copy, table-scroll, zero raw LaTeX, reading-progress bar, and 1 AdSense slot
@@ -2105,6 +2117,7 @@ def test_guides_ux_features_and_adsense_safety(tmp_path: Path, monkeypatch):
         "guide-post-training-lora-rlvr.html",
         "guide-agent-memory-architectures.html",
         "guide-multimodal-document-pipelines.html",
+        "guide-llama-cpp-apple-silicon-agents.html",
     }
     for g in guides:
         fname = f"{g['slug']}.html"
@@ -2133,10 +2146,10 @@ def test_guides_ux_features_and_adsense_safety(tmp_path: Path, monkeypatch):
         # Prev/Next .weekly-nav bar
         m_nav = re.search(r'<nav class="weekly-nav"[^>]*>(.*?)</nav>', body, flags=re.S)
         assert m_nav, f"{fname} missing .weekly-nav"
-        assert "All 14 Guides" in m_nav.group(1)
+        assert "All 15 Guides" in m_nav.group(1)
         if g["order"] == 1:
             assert "Start of Series" in m_nav.group(1)
-        elif g["order"] == 14:
+        elif g["order"] == 15:
             assert "End of Series" in m_nav.group(1)
         else:
             nav_guide_links = re.findall(r'href="(guide-[^"]+\.html)"', m_nav.group(1))
@@ -2355,7 +2368,13 @@ def test_published_docs_adsense_remediation_invariants():
         for m in re.finditer(r'<p class="briefing-summary">(.*?)</p>', text, flags=re.S):
             assert m.group(1).strip(), f"{name} contains blank .briefing-summary"
 
-    assert len(adsense_pages) == 21, f"Expected 21 AdSense-allowlisted pages, found {len(adsense_pages)}"
+    expected_guide_count = len(list(repo_docs.glob("guide-*.html")))
+    expected_weekly_count = len(list(repo_docs.glob("weekly-2026-*.html")))
+    expected_adsense_count = 3 + expected_guide_count + expected_weekly_count
+    assert expected_guide_count == 15, f"Expected 15 guides, found {expected_guide_count}"
+    assert len(adsense_pages) == expected_adsense_count, (
+        f"Expected {expected_adsense_count} AdSense-allowlisted pages, found {len(adsense_pages)}"
+    )
 
     # 2. Homepage external link budget (< 35) and zero external links in #archive
     index_text = (repo_docs / "index.html").read_text(encoding="utf-8")
@@ -2365,10 +2384,13 @@ def test_published_docs_adsense_remediation_invariants():
     archive_sec = index_text.split('id="archive"', 1)[1].split("</section>", 1)[0]
     assert not re.findall(r'href="https?://', archive_sec), "index.html #archive must have zero external links"
 
-    # 3. Strict docs/sitemap.xml allowlist (23 URLs, zero daily/directory/legal URLs)
+    # 3. Strict docs/sitemap.xml allowlist (zero daily/directory/legal URLs)
     sitemap_root = ET.fromstring((repo_docs / "sitemap.xml").read_text(encoding="utf-8"))
     locs = [el.text for el in sitemap_root.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    assert len(locs) == 23, f"Expected 23 URLs in docs/sitemap.xml, found {len(locs)}"
+    expected_sitemap_count = expected_adsense_count + 2  # + about.html, faq.html
+    assert len(locs) == expected_sitemap_count, (
+        f"Expected {expected_sitemap_count} URLs in docs/sitemap.xml, found {len(locs)}"
+    )
     assert len(locs) == len(set(locs)), "docs/sitemap.xml has duplicate URLs"
     for loc in locs:
         assert not re.search(r"/\d{4}-\d{2}-\d{2}\.html$", loc), f"Daily URL leaked into sitemap.xml: {loc}"
