@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How to Run llama.cpp on a Mac mini M6 (32GB) — The GenAI Briefing</title>
+  <meta name="description" content="Learn how to run llama.cpp on a Mac mini M6 with 32GB RAM: install the Pi coding agent, download a Qwen4-35B-A3B GGUF, serve it in router mode, and wire it into Pi&#x27;s config on Apple Silicon.">
+  <link rel="canonical" href="https://jabi.io/guide-llama-cpp-apple-silicon-agents.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The GenAI Briefing">
+  <meta property="og:title" content="How to Run llama.cpp on a Mac mini M6 (32GB) — The GenAI Briefing">
+  <meta property="og:url" content="https://jabi.io/guide-llama-cpp-apple-silicon-agents.html">
+  <meta property="og:description" content="Learn how to run llama.cpp on a Mac mini M6 with 32GB RAM: install the Pi coding agent, download a Qwen4-35B-A3B GGUF, serve it in router mode, and wire it into Pi&#x27;s config on Apple Silicon.">
+  <meta property="og:image" content="https://jabi.io/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Run llama.cpp on a Mac mini M6 (32GB) — The GenAI Briefing">
+  <meta name="twitter:description" content="Learn how to run llama.cpp on a Mac mini M6 with 32GB RAM: install the Pi coding agent, download a Qwen4-35B-A3B GGUF, serve it in router mode, and wire it into Pi&#x27;s config on Apple Silicon.">
+  <meta name="twitter:image" content="https://jabi.io/assets/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to Run llama.cpp on a Mac mini M6 (32GB): Local LLMs with the Pi Coding Agent","description":"Learn how to run llama.cpp on a Mac mini M6 with 32GB RAM: install the Pi coding agent, download a Qwen4-35B-A3B GGUF, serve it in router mode, and wire it into Pi's config on Apple Silicon.","url":"https://jabi.io/guide-llama-cpp-apple-silicon-agents.html","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Organization","name":"The GenAI Briefing Editorial Team","url":"https://jabi.io/about.html"},"publisher":{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"},"image":"https://jabi.io/assets/logo.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://jabi.io/guide-llama-cpp-apple-silicon-agents.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jabi.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://jabi.io/guides.html"},{"@type":"ListItem","position":3,"name":"How to Run llama.cpp on a Mac mini M6 (32GB): Local LLMs with the Pi Coding Agent","item":"https://jabi.io/guide-llama-cpp-apple-silicon-agents.html"}]}]}</script>
+  <meta name="google-adsense-account" content="ca-pub-4585099070726775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4585099070726775" crossorigin="anonymous"></script>
+  
+  <meta name="theme-color" id="meta-theme-color" content="#F6F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing (jabi.io)" href="https://jabi.io/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing — Weekly Synthesis (jabi.io)" href="https://jabi.io/weekly-feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=9bb9a329">
+  <script>
+    const THEME_COLORS = {
+      sage: '#F6F4EF',
+      sepia: '#F2E9D8',
+      dark: '#111214'
+    };
+
+    function applyThemeColorMeta(theme) {
+      const meta = document.getElementById('meta-theme-color');
+      if (meta && THEME_COLORS[theme]) {
+        meta.setAttribute('content', THEME_COLORS[theme]);
+      }
+    }
+
+    (function() {
+      const savedTheme = localStorage.getItem('genai_theme') || 'sage';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      applyThemeColorMeta(savedTheme);
+      const savedSize = localStorage.getItem('genai_fontsize');
+      if (savedSize) {
+        document.documentElement.style.setProperty('--base-size', savedSize + 'px');
+      }
+    })();
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('genai_theme', theme);
+      applyThemeColorMeta(theme);
+      updateControls();
+    }
+
+    function adjustFontSize(delta) {
+      const current = parseFloat(localStorage.getItem('genai_fontsize') || '16.5');
+      const next = Math.min(20, Math.max(14.5, current + delta));
+      localStorage.setItem('genai_fontsize', next);
+      document.documentElement.style.setProperty('--base-size', next + 'px');
+    }
+
+    function updateControls() {
+      const theme = document.documentElement.getAttribute('data-theme') || 'sage';
+      applyThemeColorMeta(theme);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === theme);
+      });
+    }
+
+    function filterBriefing(cat) {
+      document.querySelectorAll('[data-filter-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter-pill') === cat);
+      });
+      document.querySelectorAll('.briefing-item').forEach(item => {
+        const itemCat = item.getAttribute('data-category') || '';
+        item.style.display = (cat === 'all' || itemCat === cat) ? '' : 'none';
+      });
+    }
+
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    function handleSubscribe(event) {
+      const form = event.target;
+      const action = (form.getAttribute('action') || '').trim();
+      const input = form.querySelector('input[type="email"]');
+      const email = input ? input.value.trim() : '';
+      if (!action || action === '#' || !email.includes('@')) {
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function copyShareUrl(btn) {
+      const url = btn.getAttribute('data-copy-url') || window.location.href;
+      const done = () => {
+        const orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  </script>
+
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <div class="page-wrap">
+    
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>THE GENERATIVE AI TECHNICAL BRIEFING · ISSUE 2026-12-19</div>
+        <div class="controls">
+          <span>PALETTE:</span>
+          <button class="ctrl-btn" data-theme-btn="sage" onclick="setTheme('sage')">Paper</button>
+          <button class="ctrl-btn" data-theme-btn="sepia" onclick="setTheme('sepia')">Sepia</button>
+          <button class="ctrl-btn" data-theme-btn="dark" onclick="setTheme('dark')">Ink</button>
+          <span>·</span>
+          <button class="ctrl-btn" onclick="adjustFontSize(-0.5)">A-</button>
+          <button class="ctrl-btn" onclick="adjustFontSize(0.5)">A+</button>
+        </div>
+      </div>
+      <div class="masthead-title-row">
+        <div class="masthead-title"><a href="/" style="display:inline-flex;align-items:center;gap:12px;"><img src="assets/apple-touch-icon.png" alt="jabi.io logo" width="42" height="42" style="border-radius:4px;border:1px solid var(--border);flex-shrink:0;"><span>The GenAI Briefing</span></a></div>
+        <p class="masthead-sub">Curated research papers, frontier lab engineering, tech talks, researcher threads &amp; audio briefings.</p>
+      </div>
+      <nav class="masthead-nav">
+        <div class="nav-links">
+          <a href="/" class="">Front Page</a>
+          <a href="2026-12-19.html" class="">Latest Issue (2026-12-19)</a>
+          <a href="guides.html" class="active">Guides</a>
+          <a href="weekly.html" class="">Weekly</a>
+          <a href="tech-talks.html" class="">Tech Talks Index</a>
+          <a href="podcasts.html" class="">Podcasts Index</a>
+          <a href="/#archive">Archive</a>
+          <a href="#subscribe">Subscribe</a>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">
+          JABI.IO · DAILY EDITION
+        </div>
+      </nav>
+    </header>
+    
+    <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
+      <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
+      <span> · Inference &amp; Serving · LOCAL INFERENCE · 11 min read · 2,349 WORDS · UPDATED 2026-12-19</span>
+    </div>
+    <article class="guide-article">
+      <h1>How to Run llama.cpp on a Mac mini M6 (32GB): Local LLMs with the Pi Coding Agent</h1>
+      <div class="editorial-byline">By The GenAI Briefing Editorial Team · Published 2026-12-19 · Updated 2026-12-19</div>
+      <p class="guide-subtitle">A step-by-step Apple Silicon setup for running Qwen4-35B-A3B on 32GB of unified memory: install llama.cpp and the Pi coding agent, choose and download a quantized GGUF, serve it in router mode, and wire it into Pi&#x27;s config.</p>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#why-a-32gb-mac-mini-is-a-viable-agent-workstation">Why a 32GB Mac mini Is a Viable Agent Workstation</a></li><li><a href="#installing-llama-cpp-on-macos">Installing llama.cpp on macOS</a></li><li><a href="#installing-the-pi-coding-agent">Installing the Pi Coding Agent</a></li><li><a href="#budgeting-32gb-quantization-and-the-wired-memory-limit">Budgeting 32GB: Quantization and the Wired Memory Limit</a></li><li><a href="#downloading-a-model-with-llama-cpp">Downloading a Model with llama.cpp</a></li><li><a href="#serving-the-model-in-router-mode">Serving the Model in Router Mode</a></li><li><a href="#wiring-pi-to-the-local-router">Wiring Pi to the Local Router</a></li><li><a href="#verifying-the-stack-end-to-end">Verifying the Stack End to End</a></li><li><a href="#tuning-for-agentic-workloads">Tuning for Agentic Workloads</a></li><li><a href="#troubleshooting-the-32gb-ceiling">Troubleshooting the 32GB Ceiling</a></li></ol></nav>
+      <h2 id="why-a-32gb-mac-mini-is-a-viable-agent-workstation">Why a 32GB Mac mini Is a Viable Agent Workstation</h2>
+<p>Apple Silicon's unified memory architecture collapses the classic separation between system RAM and VRAM. The GPU and CPU address the same physical pool, so a model that would not fit in a discrete GPU's memory can run entirely on-device, with no PCIe transfer penalty between host and accelerator. The practical constraint is not compute but the memory ceiling: on a 32GB machine, the operating system, the agent harness, browser tabs, and build tools all draw from the same pool as the model weights and KV cache.</p>
+<p>The architectural trend that makes this budget workable is the mixture-of-experts (MoE). A model such as Qwen4-35B-A3B carries roughly 35 billion total parameters but activates only about 3 billion per token. Memory footprint scales with total parameters; per-token compute and decode bandwidth scale with active parameters. The result is a model that loads like a dense 35B but decodes at speeds closer to a dense 3B: because each generated token reads only the active experts from memory, throughput lands in the tens of tokens per second on Apple Silicon's memory bandwidth, which is fast enough for interactive agent loops rather than batch processing.</p>
+<p>For coding agents specifically, the workload profile matters. Agent harnesses resend a large system prompt, tool schemas, and conversation history on every turn, making them latency-sensitive on time-to-first-token and highly dependent on prompt caching. A local 32GB setup is not a compromise against cloud frontier models for exploratory work, refactoring, and tool-use experiments; it is a private, zero-cost-per-token environment where context never leaves the machine.</p>
+<h2 id="installing-llama-cpp-on-macos">Installing llama.cpp on macOS</h2>
+<p>The fastest path on macOS is the Llama desktop app, which installs a system-tray service and keeps the router running in the background. For a command-line-only setup, the official one-line installer works on any Apple Silicon Mac:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">curl -LsSf https://llama.app/install.sh | sh
+llama --version
+</code></pre></div>
+<p>Both paths build against the Metal backend by default, which is what you want on M-series hardware: Metal kernels handle the matrix multiplications on the GPU without any CUDA dependency. If you prefer Homebrew (<code>brew install llama.cpp</code>) or a source build (<code>cmake -B build -DGGML_METAL=ON</code>), Metal is also enabled by default on macOS, though those installs expose the lower-level <code>llama-server</code> and <code>llama-cli</code> binaries rather than the <code>llama</code> service wrapper used below. Keep llama.cpp current, because brand-new model families often need the latest build for architecture and chat-template support: re-run the <code>llama.app</code> installer (or update via the desktop app), or run <code>brew update &amp;&amp; brew upgrade llama.cpp</code> if you installed with Homebrew.</p>
+<h2 id="installing-the-pi-coding-agent">Installing the Pi Coding Agent</h2>
+<p>Pi is the agent harness that will drive the local model. Install it with the official installer, which pins all dependencies and updates itself with <code>pi update</code>:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">curl -fsSL https://pi.dev/install.sh | sh
+pi --version
+</code></pre></div>
+<p>If you prefer npm, install the package globally. This requires Node.js 22.19 or newer and does not pin transitive dependencies:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+</code></pre></div>
+<p>Pi keeps user-level configuration in <code>~/.pi/agent/</code>, which is where the llama.cpp model preset and the default-model setting live later in this guide. Nix users can install from the flake with <code>nix profile add github:earendil-works/pi/stable</code>. Verify the install with <code>pi --version</code>, then move on to picking a model that fits your memory budget.</p>
+<h2 id="budgeting-32gb-quantization-and-the-wired-memory-limit">Budgeting 32GB: Quantization and the Wired Memory Limit</h2>
+<p>The first decision is quantization. On a 32GB Apple Silicon Mac, Metal comfortably wires roughly 22–24GB for GPU work, so you want active model weights under about 19–20GB to leave headroom for the KV cache, compute buffers, and macOS itself. The trade-off table below reflects what matters for agent workloads, where structured tool calls and JSON schema compliance are more sensitive than perplexity:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Quant (35B-A3B)</th>
+<th style="text-align: left;">Approx. Weights</th>
+<th style="text-align: left;">Fit on 32GB</th>
+<th style="text-align: left;">Agent Suitability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>UD-IQ4_XS / IQ4_XS / Q4_0</strong></td>
+<td style="text-align: left;">~17–19GB</td>
+<td style="text-align: left;">Sweet spot; headroom for long context</td>
+<td style="text-align: left;">Recommended default for daily coding</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Q4_K_M</strong></td>
+<td style="text-align: left;">~20GB</td>
+<td style="text-align: left;">Comfortable with moderate context</td>
+<td style="text-align: left;">Stable tool calling</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>UD-Q4_K_XL / Q5_K_M</strong></td>
+<td style="text-align: left;">~21–23GB</td>
+<td style="text-align: left;">Tight; keep context modest</td>
+<td style="text-align: left;">Better fidelity, less headroom</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Q6_K / Q8_0</strong></td>
+<td style="text-align: left;">~28GB+</td>
+<td style="text-align: left;">Not viable alongside an OS</td>
+<td style="text-align: left;">Avoid on 32GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unsloth publishes Dynamic quants (<code>UD-*</code>) that mix quantization levels per layer, and for a model like Qwen4-35B-A3B the <code>UD-IQ4_XS</code> build is usually the best daily driver. Before downloading, inspect the exact GGUF sizes on Hugging Face so you pick a quant that fits rather than guessing from a model card:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">python3 -c '
+import urllib.request, json
+repo = &quot;unsloth/Qwen4-35B-A3B-GGUF&quot;  # change this to the repo you want
+data = json.loads(urllib.request.urlopen(f&quot;https://huggingface.co/api/models/{repo}?blobs=true&quot;).read())
+for s in data.get(&quot;siblings&quot;, []):
+    fn = s[&quot;rfilename&quot;]
+    if fn.endswith(&quot;.gguf&quot;):
+        size = s.get(&quot;size&quot;, 0) / 1024**3
+        print(f&quot;{size:6.2f} GiB  {fn}&quot;)
+'
+</code></pre></div>
+<p>Watch for multi-shard models, vision projectors (<code>mmproj-*.gguf</code>, roughly 0.8–1.5GB), and SSD-backed lookup shards such as Qwen4's Engram table. Only the active transformer weights plus <code>mmproj</code> count against the Metal budget; a large lookup shard that lives on disk does not.</p>
+<p>The second constraint is macOS's GPU wired memory limit. By default the system caps the memory the GPU can wire at roughly two-thirds to three-quarters of physical RAM, about 21–24GB on a 32GB machine (check your current value with <code>sysctl iogpu.wired_limit_mb</code>). A 20GB model plus KV cache can brush against that ceiling. If loads fail or the system starts swapping, pin the limit deliberately at 24GB rather than shrinking the model first:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">sudo sysctl iogpu.wired_limit_mb=24576
+</code></pre></div>
+<p>Note that <code>sysctl</code> overrides reset on reboot on macOS, so re-apply it after restarting (or configure a LaunchDaemon if you need it permanently).</p>
+<p>The third consumer is the KV cache, which scales linearly with context length. Quantizing the cache to 8-bit (<code>cache-type-k = q8_0</code>, <code>cache-type-v = q8_0</code>) roughly halves its footprint with negligible quality loss, which is what lets a 32GB machine hold a 64k context. For agent loops, 32k–64k context is usually sufficient because prefix caching reuses the system prompt and tool schemas across turns; reserve maximum context for long-document work and accept the memory cost.</p>
+<h2 id="downloading-a-model-with-llama-cpp">Downloading a Model with llama.cpp</h2>
+<p>Use <code>llama download</code> so the GGUF lands directly in <code>~/.cache/huggingface/hub/</code>, where the router discovers it automatically, including multi-shard files and vision <code>mmproj</code> sidecars:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">llama download -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS
+</code></pre></div>
+<p>The <code>-hf</code> flag takes <code>owner/repo[:quant]</code>; the quant is case-insensitive and defaults to <code>Q4_K_M</code> if you omit it. Two flags are worth knowing: <code>--no-mmproj</code> skips the vision projector to save roughly 0.8–1.5GB of RAM when you do not need image input, and <code>--hf-token</code> (or the <code>HF_TOKEN</code> environment variable) authenticates gated or private repositories.</p>
+<p>You can also download from inside Pi without touching a terminal: run <code>/llama</code>, choose <strong>Download model…</strong>, search Hugging Face (or paste an exact <code>owner/repo:quant</code>), and pick a quantization. Pi warns before downloading gated repositories and links to their access page. Because the llama.cpp server performs the download, its process must also have <code>HF_TOKEN</code> when the selected repository requires access.</p>
+<h2 id="serving-the-model-in-router-mode">Serving the Model in Router Mode</h2>
+<p>llama.cpp's router mode discovers multiple GGUF models and loads or unloads them on demand, which is the configuration Pi expects. Start it without a <code>--model</code>, <code>-m</code>, or <code>-hf</code> flag; passing a model switches the server to single-model mode and breaks Pi's model catalog.</p>
+<p>First, create the preset file at <code>~/.pi/agent/llama-models.ini</code> so the router has tuned context, KV cache, template, and sampling settings ready on startup (and hides duplicate raw Hugging Face cache entries):</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-ini">[*]
+dedup-cache-models = true
+
+[qwen4-35b-a3b]
+hf-repo = unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS
+ctx-size = 65536
+parallel = 1
+flash-attn = on
+cache-type-k = q8_0
+cache-type-v = q8_0
+ctx-checkpoints = 32
+jinja = true
+temp = 0.6
+top-p = 0.95
+top-k = 20
+</code></pre></div>
+<p>Each key earns its place. <code>ctx-size = 65536</code> sets a 64k window, and <code>parallel = 1</code> dedicates that whole window to your Pi session instead of splitting it across slots. <code>flash-attn = on</code> with <code>cache-type-k/v = q8_0</code> roughly halves KV cache RAM. <code>ctx-checkpoints = 32</code> enables fast prompt-cache rewinding on hybrid linear-attention models such as the Qwen4 family. <code>jinja = true</code> enables native Jinja chat-template parsing for structured tool calls. <code>dedup-cache-models = true</code> under <code>[*]</code> stops the router from listing the raw Hugging Face cache copy of a preset model a second time. Always double-check the model's Hugging Face README for its author-recommended <code>temp</code>, <code>top-p</code>, <code>top-k</code>, and <code>min-p</code>; the values above are a sensible starting point for a Qwen MoE, not a universal constant.</p>
+<p>Now start the router as a background service pointing at that preset file:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">llama service start \
+  --host 127.0.0.1 \
+  --port 9931 \
+  --models-max 1 \
+  --models-preset ~/.pi/agent/llama-models.ini
+</code></pre></div>
+<p><code>--models-max 1</code> is the important flag on a 32GB machine: it guarantees only one model is resident, so selecting a different model cleanly evicts the previous one instead of competing for the wired memory limit. Manage the service with <code>llama service status</code> and <code>llama service restart</code> (run <code>llama service restart</code> whenever you add or edit a section in <code>llama-models.ini</code>). If you would rather run in the foreground for debugging, <code>llama serve</code> accepts the same flags; <code>-ngl all</code> offloads every layer to the Metal GPU.</p>
+<p>Verify the router is reachable before wiring anything to it:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">curl http://127.0.0.1:9931/health
+curl http://127.0.0.1:9931/v1/models
+</code></pre></div>
+<p>Keep the server bound to <code>127.0.0.1</code>. If other devices on the LAN need access, add <code>--api-key</code> and a matching key on the client side rather than exposing an unauthenticated inference endpoint.</p>
+<h2 id="wiring-pi-to-the-local-router">Wiring Pi to the Local Router</h2>
+<p>Pi supports the llama.cpp router natively. Inside a Pi session, run <code>/login llama.cpp</code> and enter the router URL, defaulting to <code>http://127.0.0.1:9931</code>, plus the API key if you set one. The same configuration works headlessly through environment variables:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">export LLAMA_BASE_URL=http://127.0.0.1:9931
+export LLAMA_API_KEY=optional-secret
+pi
+</code></pre></div>
+<p>Make the local model your default by editing <code>~/.pi/agent/settings.json</code>:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-json">{
+  &quot;defaultProvider&quot;: &quot;llama.cpp&quot;,
+  &quot;defaultModel&quot;: &quot;qwen4-35b-a3b&quot;
+}
+</code></pre></div>
+<p>From there, <code>/model</code> selects the active model for the session, and <code>/llama</code> manages the router's catalog: load or unload models, or use <strong>Download model…</strong> to pull a new repository and quantization directly. Models labeled <code>preset</code> come from your preset file, <code>models-dir</code> from a custom directory, and <code>hf cache</code> from Hugging Face downloads. If the model's chat template reports reasoning effort levels, <code>/thinking</code> exposes them; a Qwen-class model typically offers low, medium, and high, which Pi passes to the server as <code>reasoning_effort</code>.</p>
+<h2 id="verifying-the-stack-end-to-end">Verifying the Stack End to End</h2>
+<p>One detail trips up every new setup: Pi discovers a model's thinking levels from llama.cpp's <code>/props</code> endpoint only after the model has been loaded at least once. Until then, <code>/thinking</code> may report nothing for a brand-new model. Load it once through <code>/llama</code> (or a warm-up request) so Pi learns its reasoning controls, then validate both plain generation and tool calling, because broken Jinja templates usually surface first on tool calls:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash"># Quick generation check
+pi --print --no-session --model llama.cpp/qwen4-35b-a3b --thinking off \
+  &quot;Reply with exactly: Ready!&quot;
+
+# Tool-calling check
+pi --print --no-session --model llama.cpp/qwen4-35b-a3b --tools read \
+  &quot;Read ~/.pi/agent/settings.json using the read tool and state defaultModel.&quot;
+</code></pre></div>
+<p>Run <code>pi --list-models</code> to inspect the discovered context window, thinking support, and image capabilities for every model the router exposes. This is exactly the configuration the agent behind this publication runs on: provider <code>llama.cpp</code>, model <code>qwen4-35b-a3b</code>, served locally through the router. The same setup reproduces on any Apple Silicon machine with enough unified memory for the chosen quant.</p>
+<h2 id="tuning-for-agentic-workloads">Tuning for Agentic Workloads</h2>
+<p>Three adjustments separate a working local agent from a comfortable one:</p>
+<ul>
+<li><strong>Keep the context window tight</strong>: Agent turns resend the full transcript, and an oversized <code>ctx-size</code> silently inflates KV cache residency; 32k–64k with prefix caching and 8-bit KV covers most coding loops.</li>
+<li><strong>Run one model at a time</strong>: With <code>--models-max 1</code>, selecting a different model in <code>/model</code> cleanly evicts the previous one instead of competing for the wired memory limit.</li>
+<li><strong>Monitor memory pressure, not free RAM</strong>: macOS memory pressure (visible in Activity Monitor or via <code>memory_pressure</code>) is the honest signal. Sustained yellow or red pressure means the KV cache or a second process is overcommitting—drop context, unload models, or step down a quant tier before the system starts swapping to disk.</li>
+</ul>
+<p>Finally, validate tool-calling reliability on your actual workload. Perplexity benchmarks mask the failure mode that matters most locally: a quantization artifact that flips a JSON delimiter or hallucinates a tool parameter. Run the model through your real agent harness for a session before trusting it with unattended work.</p>
+<h2 id="troubleshooting-the-32gb-ceiling">Troubleshooting the 32GB Ceiling</h2>
+<p>Work through the budget in order when something breaks. The table below covers the failures this setup actually hits:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Likely Cause</th>
+<th style="text-align: left;">Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Model fails to load, or the Mac stutters and swaps</td>
+<td style="text-align: left;">Weights plus KV cache exceed the ~22–24GB Metal budget</td>
+<td style="text-align: left;">Lower <code>ctx-size</code>, drop a quant tier, or re-download with <code>--no-mmproj</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Unknown model architecture error on load</td>
+<td style="text-align: left;">Model uses a new architecture not in your build</td>
+<td style="text-align: left;">Re-run the <code>llama.app</code> installer (or <code>brew update &amp;&amp; brew upgrade llama.cpp</code> on Homebrew), then restart the service</td>
+</tr>
+<tr>
+<td style="text-align: left;">Model appears twice in <code>/model</code></td>
+<td style="text-align: left;">Cache entry not deduplicated against the preset</td>
+<td style="text-align: left;">Set <code>dedup-cache-models = true</code> under <code>[*]</code> and match the <code>hf-repo</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/thinking</code> shows no levels</td>
+<td style="text-align: left;">Model not loaded since its preset was added</td>
+<td style="text-align: left;">Load it once via <code>/llama</code> so Pi reads its <code>/props</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tool calls print raw XML/JSON instead of running</td>
+<td style="text-align: left;">Chat-template parser mismatch or old llama.cpp</td>
+<td style="text-align: left;">Set <code>jinja = true</code> under the model's section in <code>llama-models.ini</code>, upgrade llama.cpp, and check the model's README</td>
+</tr>
+</tbody>
+</table></div>
+<p>If <code>/llama</code> shows no models at all, check <code>--models-dir</code>, the Hugging Face cache layout, and whether the server actually started in router mode; a server launched with <code>--model</code> is in single-model mode and will not expose a catalog. If Pi cannot reach the router, confirm the URL and API key against <code>curl http://127.0.0.1:9931/health</code>. And if context overflow errors appear mid-session, Pi's compaction handles them, but a <code>ctx-size</code> below the model's practical minimum will keep triggering it; raise the cap and accept the memory trade instead.</p>
+      <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=How%20to%20Run%20llama.cpp%20on%20a%20Mac%20mini%20M6%20%2832GB%29%3A%20Local%20LLMs%20with%20the%20Pi%20Coding%20Agent&amp;url=https%3A%2F%2Fjabi.io%2Fguide-llama-cpp-apple-silicon-agents.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-llama-cpp-apple-silicon-agents.html&amp;t=How%20to%20Run%20llama.cpp%20on%20a%20Mac%20mini%20M6%20%2832GB%29%3A%20Local%20LLMs%20with%20the%20Pi%20Coding%20Agent" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-llama-cpp-apple-silicon-agents.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-llama-cpp-apple-silicon-agents.html" onclick="copyShareUrl(this)">Copy Link</button></div>
+    </article>
+
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-multimodal-document-pipelines.html">← 14. Multimodal &amp; Document Intelligence Pipelines</a></div><div><a href="guides.html">All 15 Guides</a></div><div><span style="color:var(--ink-muted);">End of Series →</span></div></nav>
+
+    
+
+    <section aria-label="Related Engineering Guides">
+      <div class="section-head">
+        <h2>Related Engineering Guides</h2>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 15 GUIDES →</a></span>
+      </div>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>02 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-llm-inference-quantization.html">Production LLM Inference &amp; Quantization: KV-Cache Economics, Low-Bit Calibration, and Decoding Latency</a></div><p class="related-guide-sub">A systems breakdown of memory-bandwidth bottlenecks, continuous batching, low-bit quantization failure modes, and speculative decoding for production serving.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>09 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-vllm-sglang-serving.html">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a></div><p class="related-guide-sub">Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>07 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-prompt-caching-prefix-reuse.html">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a></div><p class="related-guide-sub">How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>05 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-cascaded-model-routing.html">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a></div><p class="related-guide-sub">Architectural patterns for combining fast small models, calibrated uncertainty triggers, and frontier escalation to cut inference spend by 60–80%.</p></li>
+      </ul>
+    </section>
+
+    
+    <section id="subscribe" class="subscribe-box" aria-label="Subscribe to The GenAI Briefing">
+      <div class="subscribe-kicker">DAILY EMAIL DIGEST · JABI.IO</div>
+      <h3>Receive The GenAI Briefing by Email</h3>
+      <p class="subscribe-copy">The daily Top 10 research papers, frontier lab engineering posts, researcher threads, and tech talks—delivered every morning via Brevo. Free, zero spam, one-click unsubscribe.</p>
+      <form class="subscribe-form" action="https://f7049371.sibforms.com/serve/MUIFAMGa4ScNHHYfzkJwB-_UxsMW6jIdR5WVQJ9y88SpNwuV6yfzUzpXKCdMe8QQq23kmpFD4uWvZVdkTadNt_aLfhZQiMjl2aP2t_Aa5dwLa1usCLt_YFgEoCDAsBfqJTTRhKsN5uxNzZu9r4oLRVGmKHU0zNbjQan2XrSpZiNm8_DbWQ2dzGCpQ608_iJOXXJUm4bWEoDpWK37EQ==" method="post" target="_blank" rel="noopener noreferrer" onsubmit="return handleSubscribe(event)">
+        <input type="email" name="EMAIL" class="subscribe-input" placeholder="you@company.com" required aria-label="Email address">
+        <input type="text" name="email_address_check" value="" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit" class="subscribe-btn">Subscribe →</button>
+      </form>
+      <div class="subscribe-meta">
+        <a href="feed.xml">RSS Feed (feed.xml) ↗</a>
+        <span>·</span>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </section>
+    
+
+    <footer class="footer">
+      <div>THE GENAI BRIEFING · JABI.IO · ENGINEERING GUIDES</div>
+      <div><a href="/">Front Page</a> · <a href="tech-talks.html">Tech Talks Index</a> · <a href="podcasts.html">Podcasts Index</a> · <a href="2026-12-19.html">Latest Issue</a> · <a href="feed.xml">RSS Feed</a> · <a href="guides.html">Guides</a> · <a href="weekly.html">Weekly</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div>
+    </footer>
+  </div>
+</body>
+</html>

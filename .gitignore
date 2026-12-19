@@ -20,3 +20,4 @@ build/
 
 # Local agent config, skills & checkpoints (local only, never commit)
 .agents/
+.aider*
