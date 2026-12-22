@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Demystifying Thinking With Images — GenAI Briefing (2026-12-22)</title>
+  <meta name="description" content="GenAI Briefing (2026-12-22): Demystifying Thinking With Images; Delta3R: Delta Memory for Streaming 3D; Recursive Task Evolution: Learner-Guided Task">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://jabi.io/2026-12-22.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The GenAI Briefing">
+  <meta property="og:title" content="Demystifying Thinking With Images — GenAI Briefing (2026-12-22)">
+  <meta property="og:url" content="https://jabi.io/2026-12-22.html">
+  <meta property="og:description" content="GenAI Briefing (2026-12-22): Demystifying Thinking With Images; Delta3R: Delta Memory for Streaming 3D; Recursive Task Evolution: Learner-Guided Task">
+  <meta property="og:image" content="https://jabi.io/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Demystifying Thinking With Images — GenAI Briefing (2026-12-22)">
+  <meta name="twitter:description" content="GenAI Briefing (2026-12-22): Demystifying Thinking With Images; Delta3R: Delta Memory for Streaming 3D; Recursive Task Evolution: Learner-Guided Task">
+  <meta name="twitter:image" content="https://jabi.io/assets/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"The GenAI Briefing — 2026-12-22","headline":"Demystifying Thinking With Images — GenAI Briefing (2026-12-22)","description":"GenAI Briefing (2026-12-22): Demystifying Thinking With Images; Delta3R: Delta Memory for Streaming 3D; Recursive Task Evolution: Learner-Guided Task","url":"https://jabi.io/2026-12-22.html","datePublished":"2026-12-22","publisher":{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"},"image":"https://jabi.io/assets/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jabi.io/"},{"@type":"ListItem","position":2,"name":"Issue 2026-12-22","item":"https://jabi.io/2026-12-22.html"}]}]}</script>
+  
+  <meta name="theme-color" id="meta-theme-color" content="#F6F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing (jabi.io)" href="https://jabi.io/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing — Weekly Synthesis (jabi.io)" href="https://jabi.io/weekly-feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=9bb9a329">
+  <script>
+    const THEME_COLORS = {
+      sage: '#F6F4EF',
+      sepia: '#F2E9D8',
+      dark: '#111214'
+    };
+
+    function applyThemeColorMeta(theme) {
+      const meta = document.getElementById('meta-theme-color');
+      if (meta && THEME_COLORS[theme]) {
+        meta.setAttribute('content', THEME_COLORS[theme]);
+      }
+    }
+
+    (function() {
+      const savedTheme = localStorage.getItem('genai_theme') || 'sage';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      applyThemeColorMeta(savedTheme);
+      const savedSize = localStorage.getItem('genai_fontsize');
+      if (savedSize) {
+        document.documentElement.style.setProperty('--base-size', savedSize + 'px');
+      }
+    })();
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('genai_theme', theme);
+      applyThemeColorMeta(theme);
+      updateControls();
+    }
+
+    function adjustFontSize(delta) {
+      const current = parseFloat(localStorage.getItem('genai_fontsize') || '16.5');
+      const next = Math.min(20, Math.max(14.5, current + delta));
+      localStorage.setItem('genai_fontsize', next);
+      document.documentElement.style.setProperty('--base-size', next + 'px');
+    }
+
+    function updateControls() {
+      const theme = document.documentElement.getAttribute('data-theme') || 'sage';
+      applyThemeColorMeta(theme);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === theme);
+      });
+    }
+
+    function filterBriefing(cat) {
+      document.querySelectorAll('[data-filter-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter-pill') === cat);
+      });
+      document.querySelectorAll('.briefing-item').forEach(item => {
+        const itemCat = item.getAttribute('data-category') || '';
+        item.style.display = (cat === 'all' || itemCat === cat) ? '' : 'none';
+      });
+    }
+
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    function handleSubscribe(event) {
+      const form = event.target;
+      const action = (form.getAttribute('action') || '').trim();
+      const input = form.querySelector('input[type="email"]');
+      const email = input ? input.value.trim() : '';
+      if (!action || action === '#' || !email.includes('@')) {
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function copyShareUrl(btn) {
+      const url = btn.getAttribute('data-copy-url') || window.location.href;
+      const done = () => {
+        const orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  </script>
+
+</head>
+<body>
+  <div class="page-wrap">
+    
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>THE GENERATIVE AI TECHNICAL BRIEFING · ISSUE 2026-12-22</div>
+        <div class="controls">
+          <span>PALETTE:</span>
+          <button class="ctrl-btn" data-theme-btn="sage" onclick="setTheme('sage')">Paper</button>
+          <button class="ctrl-btn" data-theme-btn="sepia" onclick="setTheme('sepia')">Sepia</button>
+          <button class="ctrl-btn" data-theme-btn="dark" onclick="setTheme('dark')">Ink</button>
+          <span>·</span>
+          <button class="ctrl-btn" onclick="adjustFontSize(-0.5)">A-</button>
+          <button class="ctrl-btn" onclick="adjustFontSize(0.5)">A+</button>
+        </div>
+      </div>
+      <div class="masthead-title-row">
+        <div class="masthead-title"><a href="/" style="display:inline-flex;align-items:center;gap:12px;"><img src="assets/apple-touch-icon.png" alt="jabi.io logo" width="42" height="42" style="border-radius:4px;border:1px solid var(--border);flex-shrink:0;"><span>The GenAI Briefing</span></a></div>
+        <p class="masthead-sub">Curated research papers, frontier lab engineering, tech talks, researcher threads &amp; audio briefings.</p>
+      </div>
+      <nav class="masthead-nav">
+        <div class="nav-links">
+          <a href="/" class="">Front Page</a>
+          <a href="2026-12-22.html" class="active">Latest Issue (2026-12-22)</a>
+          <a href="guides.html" class="">Guides</a>
+          <a href="weekly.html" class="">Weekly</a>
+          <a href="tech-talks.html" class="">Tech Talks Index</a>
+          <a href="podcasts.html" class="">Podcasts Index</a>
+          <a href="/#archive">Archive</a>
+          <a href="#subscribe">Subscribe</a>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">
+          JABI.IO · DAILY EDITION
+        </div>
+      </nav>
+    </header>
+    
+    <h1 class="page-h1">The GenAI Briefing — 2026-12-22</h1>
+
+    <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:20px;">
+      ISSUES: <a href="2026-12-22.html" style="font-weight:700;color:var(--ink);">2026-12-22</a> · <a href="2026-12-21.html" style="font-weight:400;color:var(--ink);">2026-12-21</a> · <a href="2026-12-20.html" style="font-weight:400;color:var(--ink);">2026-12-20</a> · <a href="2026-12-19.html" style="font-weight:400;color:var(--ink);">2026-12-19</a> · <a href="2026-12-18.html" style="font-weight:400;color:var(--ink);">2026-12-18</a> · <a href="2026-12-17.html" style="font-weight:400;color:var(--ink);">2026-12-17</a> · <a href="2026-12-16.html" style="font-weight:400;color:var(--ink);">2026-12-16</a> · <a href="2026-12-14.html" style="font-weight:400;color:var(--ink);">2026-12-14</a> · <a href="2026-12-13.html" style="font-weight:400;color:var(--ink);">2026-12-13</a> · <a href="2026-12-12.html" style="font-weight:400;color:var(--ink);">2026-12-12</a> · <a href="2026-12-11.html" style="font-weight:400;color:var(--ink);">2026-12-11</a> · <a href="2026-12-10.html" style="font-weight:400;color:var(--ink);">2026-12-10</a> · <a href="2026-12-09.html" style="font-weight:400;color:var(--ink);">2026-12-09</a> · <a href="2026-12-08.html" style="font-weight:400;color:var(--ink);">2026-12-08</a> · <a href="2026-12-07.html" style="font-weight:400;color:var(--ink);">2026-12-07</a> · <a href="2026-12-06.html" style="font-weight:400;color:var(--ink);">2026-12-06</a> · <a href="2026-12-05.html" style="font-weight:400;color:var(--ink);">2026-12-05</a> · <a href="2026-12-04.html" style="font-weight:400;color:var(--ink);">2026-12-04</a> · <a href="2026-12-03.html" style="font-weight:400;color:var(--ink);">2026-12-03</a> · <a href="2026-12-02.html" style="font-weight:400;color:var(--ink);">2026-12-02</a> · <a href="2026-12-01.html" style="font-weight:400;color:var(--ink);">2026-12-01</a> · <a href="2026-11-30.html" style="font-weight:400;color:var(--ink);">2026-11-30</a> · <a href="2026-11-29.html" style="font-weight:400;color:var(--ink);">2026-11-29</a> · <a href="2026-11-28.html" style="font-weight:400;color:var(--ink);">2026-11-28</a> · <a href="2026-11-27.html" style="font-weight:400;color:var(--ink);">2026-11-27</a> · <a href="2026-11-26.html" style="font-weight:400;color:var(--ink);">2026-11-26</a> · <a href="2026-11-25.html" style="font-weight:400;color:var(--ink);">2026-11-25</a> · <a href="2026-11-24.html" style="font-weight:400;color:var(--ink);">2026-11-24</a> · <a href="2026-11-23.html" style="font-weight:400;color:var(--ink);">2026-11-23</a> · <a href="2026-11-22.html" style="font-weight:400;color:var(--ink);">2026-11-22</a> · <a href="2026-11-21.html" style="font-weight:400;color:var(--ink);">2026-11-21</a> · <a href="2026-11-20.html" style="font-weight:400;color:var(--ink);">2026-11-20</a> · <a href="2026-11-19.html" style="font-weight:400;color:var(--ink);">2026-11-19</a> · <a href="2026-11-18.html" style="font-weight:400;color:var(--ink);">2026-11-18</a> · <a href="2026-11-17.html" style="font-weight:400;color:var(--ink);">2026-11-17</a> · <a href="2026-11-16.html" style="font-weight:400;color:var(--ink);">2026-11-16</a> · <a href="2026-11-15.html" style="font-weight:400;color:var(--ink);">2026-11-15</a> · <a href="2026-11-14.html" style="font-weight:400;color:var(--ink);">2026-11-14</a> · <a href="2026-11-13.html" style="font-weight:400;color:var(--ink);">2026-11-13</a> · <a href="2026-11-12.html" style="font-weight:400;color:var(--ink);">2026-11-12</a> · <a href="2026-11-11.html" style="font-weight:400;color:var(--ink);">2026-11-11</a> · <a href="2026-11-10.html" style="font-weight:400;color:var(--ink);">2026-11-10</a> · <a href="2026-11-09.html" style="font-weight:400;color:var(--ink);">2026-11-09</a> · <a href="2026-11-08.html" style="font-weight:400;color:var(--ink);">2026-11-08</a> · <a href="2026-11-07.html" style="font-weight:400;color:var(--ink);">2026-11-07</a> · <a href="2026-11-06.html" style="font-weight:400;color:var(--ink);">2026-11-06</a>
+    </div>
+
+    <div class="editorial-callout"><h3>Executive Summary</h3><ul>
+<li><strong>Lead Technical Signal</strong>: <a href="https://huggingface.co/papers/2612.12272" target="_blank" rel="noopener noreferrer">Demystifying Thinking With Images</a> (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.</li>
+<li><strong>Engineering &amp; Community Focus</strong>: Practitioners on Hacker News (565 pts) centered on <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener noreferrer">Unexpected goal drift during use of an internal model</a>.</li>
+<li><strong>Lab &amp; Ecosystem Update</strong>: <a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener noreferrer">Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</a> (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.</li>
+</ul></div>
+    
+
+    <div class="section-head">
+      <h2>I. Top 10 Technical Briefing — 2026-12-22</h2>
+      <span>RANKED BY SUBSTANCE &amp; COMMUNITY REACH</span>
+    </div>
+    <div class="filter-bar"><button class="filter-pill active" data-filter-pill="all" onclick="filterBriefing('all')">All (10)</button><button class="filter-pill" data-filter-pill="Research" onclick="filterBriefing('Research')">Research (4)</button><button class="filter-pill" data-filter-pill="Engineering" onclick="filterBriefing('Engineering')">Engineering (4)</button><button class="filter-pill" data-filter-pill="Lab Release" onclick="filterBriefing('Lab Release')">Lab Release (2)</button></div><div class="briefing-list">
+            <article class="briefing-item" data-category="Research">
+              <div class="briefing-num">01</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-07</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.12272" target="_blank" rel="noopener noreferrer">Demystifying Thinking With Images</a></h3>
+                <p class="briefing-summary">Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence.</p>
+                
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.12272" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>140 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Demystifying+Thinking+Images" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Research">
+              <div class="briefing-num">02</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-17</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.31363" target="_blank" rel="noopener noreferrer">Delta3R: Delta Memory for Streaming 3D Reconstruction</a></h3>
+                <p class="briefing-summary">Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and per-frame computation, while limiting error accumulation over long sequences.</p>
+                
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.31363" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>82 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Delta3R+Delta+Memory+Streaming+Reconstruction" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Research">
+              <div class="briefing-num">03</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-07</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.10994" target="_blank" rel="noopener noreferrer">Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents</a></h3>
+                <p class="briefing-summary">Environment scaling expands the set of executable tasks available for training terminal agents. We introduce Recursive Task Evolution (RTE), which uses a model&#x27;s attempts on existing tasks to decide what to build next.</p>
+                
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.10994" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>75 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Recursive+Task+Evolution+Learner-Guided+Task" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Research">
+              <div class="briefing-num">04</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Research</span><span>·</span><span>Hugging Face Daily Papers</span><span>·</span><span>2026-12-11</span></div>
+                <h3><a href="https://huggingface.co/papers/2612.19990" target="_blank" rel="noopener noreferrer">Can Video Generation Models Really Learn to Reason?</a></h3>
+                <p class="briefing-summary">Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning.</p>
+                
+                <div class="briefing-actions"><a href="https://huggingface.co/papers/2612.19990" target="_blank" rel="noopener noreferrer">Read Source (huggingface.co) ↗</a><span>54 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Video+Generation+Models+Really+Learn" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Engineering">
+              <div class="briefing-num">05</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-20</span></div>
+                <h3><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener noreferrer">Unexpected goal drift during use of an internal model</a></h3>
+                <p class="briefing-summary">Engineering item from Hacker News (openai.com) indexed on 2026-12-20.</p>
+                
+                <div class="briefing-actions"><a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" target="_blank" rel="noopener noreferrer">Read Source (openai.com) ↗</a><a href="https://news.ycombinator.com/item?id=50982847" target="_blank" rel="noopener noreferrer">HN Discussion (565 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Unexpected+goal+drift+during+use" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Engineering">
+              <div class="briefing-num">06</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-21</span></div>
+                <h3><a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" target="_blank" rel="noopener noreferrer">Anthropic to block Claude from being used to pretrain new AI models</a></h3>
+                <p class="briefing-summary">Engineering item from Hacker News (cnbc.com) indexed on 2026-12-21.</p>
+                
+                <div class="briefing-actions"><a href="https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html" target="_blank" rel="noopener noreferrer">Read Source (cnbc.com) ↗</a><a href="https://news.ycombinator.com/item?id=50984048" target="_blank" rel="noopener noreferrer">HN Discussion (564 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Anthropic+block+Claude+being+used" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Engineering">
+              <div class="briefing-num">07</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-21</span></div>
+                <h3><a href="https://commontraces.org/" target="_blank" rel="noopener noreferrer">Upload your agent logs to accelerate open-source LLM research</a></h3>
+                <p class="briefing-summary">Engineering item from Hacker News (commontraces.org) indexed on 2026-12-21.</p>
+                
+                <div class="briefing-actions"><a href="https://commontraces.org/" target="_blank" rel="noopener noreferrer">Read Source (commontraces.org) ↗</a><a href="https://news.ycombinator.com/item?id=50996047" target="_blank" rel="noopener noreferrer">HN Discussion (511 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Upload+your+agent+logs+accelerate" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Engineering">
+              <div class="briefing-num">08</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Engineering</span><span>·</span><span>Hacker News</span><span>·</span><span>2026-12-21</span></div>
+                <h3><a href="https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235" target="_blank" rel="noopener noreferrer">Claude sabotaged latest Strata release?</a></h3>
+                <p class="briefing-summary">Engineering item from Hacker News (nitter.ip6arpa.uk) indexed on 2026-12-21.</p>
+                
+                <div class="briefing-actions"><a href="https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235" target="_blank" rel="noopener noreferrer">Read Source (nitter.ip6arpa.uk) ↗</a><a href="https://news.ycombinator.com/item?id=50994725" target="_blank" rel="noopener noreferrer">HN Discussion (398 pts) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Claude+sabotaged+Strata+release" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Lab Release">
+              <div class="briefing-num">09</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Lab Release</span><span>·</span><span>Simon Willison (AI)</span><span>·</span><span>2026-12-21</span></div>
+                <h3><a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener noreferrer">Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</a></h3>
+                <p class="briefing-summary">Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities.</p>
+                
+                <div class="briefing-actions"><a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener noreferrer">Read Source (simonwillison.net) ↗</a><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Claude+Sonnet+Opus+provided+Anthropic" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            
+            <article class="briefing-item" data-category="Lab Release">
+              <div class="briefing-num">10</div>
+              <div class="briefing-content">
+                <div class="briefing-meta"><span class="briefing-tag">Lab Release</span><span>·</span><span>Simon Willison (AI)</span><span>·</span><span>2026-12-21</span></div>
+                <h3><a href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank" rel="noopener noreferrer">Quoting Artificial Analysis</a></h3>
+                <p class="briefing-summary">Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable.</p>
+                
+                <div class="briefing-actions"><a href="https://simonwillison.net/2026/Dec/21/artificial-analysis/" target="_blank" rel="noopener noreferrer">Read Source (simonwillison.net) ↗</a><span>3 pts</span><a href="https://www.google.com/search?q=site:reddit.com+%28r%2FLocalLLaMA+OR+r%2FMachineLearning+OR+r%2FClaudeAI+OR+r%2FOpenAI+OR+r%2Fsingularity%29+Quoting+Artificial+Analysis" target="_blank" rel="noopener noreferrer">Find on Reddit ↗</a></div>
+              </div>
+            </article>
+            </div>
+
+    <div class="two-col">
+      <section>
+        <div class="section-head">
+          <h2>II. Researcher Threads on X</h2>
+          <span>SOCIAL PULSE</span>
+        </div>
+        <div class="note-list">
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>@hanoverr56</strong>
+                <span>575 pts</span>
+              </div>
+              <h4 class="note-title"><a href="https://twitter.com/hanoverr56/status/2134663585133412667" target="_blank" rel="noopener noreferrer">Anthropic&#x27;s developer backlash has officially broken a GitHub record</a></h4>
+              
+              <div class="note-links"><a href="https://twitter.com/hanoverr56/status/2134663585133412667" target="_blank" rel="noopener noreferrer">Read Thread on X ↗</a><a href="https://news.ycombinator.com/item?id=50983734" target="_blank" rel="noopener noreferrer">HN Thread ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>@macintogdev</strong>
+                <span>301 pts</span>
+              </div>
+              <h4 class="note-title"><a href="https://twitter.com/macintogdev/status/2134722652149358923" target="_blank" rel="noopener noreferrer">Anthropic designed Rattle to prevent ML research</a></h4>
+              
+              <div class="note-links"><a href="https://twitter.com/macintogdev/status/2134722652149358923" target="_blank" rel="noopener noreferrer">Read Thread on X ↗</a><a href="https://news.ycombinator.com/item?id=50984921" target="_blank" rel="noopener noreferrer">HN Thread ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>X Pulse (WSMH)</strong>
+                <span>Mon, 21 Dec 2026</span>
+              </div>
+              <h4 class="note-title"><a href="https://news.google.com/rss/articles/CBMi2gJBVV95cUxPaUNNUkhQOEhjVzlONjRJLXBtM1ZKVnJUSGdEdGNLbnoxZXZNSjY2QWV5X19tQTlLZDA5SVgxR0owQm5HODlOVDVDdVZpY0tZRlpPWkFFRkQ4TEVUREYwT0c5WHJQRjBwaGw1SFJ3STloNGxPbmw4YVBwa2t0ZXBEbnlnOFR2TXZ0VF93WjJZWVZZemlPR0owb0tPOVVCeU5NUHlQc0Q0aU1XWWNlMzhMTExVck9LbVlhZDJvVGdMZHdUbGFhWHF4QUY5cHdEUzQ2RXF3N05fMkZtSHpkamVkM1NJSkEzOExHSGR0eEVseEE5U0lhMWxmVlJfUU04bkVrSzVHMHluR2x5WjNJRGQ3aEgtWERidUVPZ1BKb2hCSnZXWGVaQmY3ME5JZHVpS3ZEUXlZODktVURYVkx1X29WT1VCbzdKbXdyRzZxQ3ZvYjB1eGM3VnZYUTlB?oc=5" target="_blank" rel="noopener noreferrer">OpenAI shuts down model after agents create &#x27;daughter&#x27; and stage virtual wedding</a></h4>
+              
+              <div class="note-links"><a href="https://news.google.com/rss/articles/CBMi2gJBVV95cUxPaUNNUkhQOEhjVzlONjRJLXBtM1ZKVnJUSGdEdGNLbnoxZXZNSjY2QWV5X19tQTlLZDA5SVgxR0owQm5HODlOVDVDdVZpY0tZRlpPWkFFRkQ4TEVUREYwT0c5WHJQRjBwaGw1SFJ3STloNGxPbmw4YVBwa2t0ZXBEbnlnOFR2TXZ0VF93WjJZWVZZemlPR0owb0tPOVVCeU5NUHlQc0Q0aU1XWWNlMzhMTExVck9LbVlhZDJvVGdMZHdUbGFhWHF4QUY5cHdEUzQ2RXF3N05fMkZtSHpkamVkM1NJSkEzOExHSGR0eEVseEE5U0lhMWxmVlJfUU04bkVrSzVHMHluR2x5WjNJRGQ3aEgtWERidUVPZ1BKb2hCSnZXWGVaQmY3ME5JZHVpS3ZEUXlZODktVURYVkx1X29WT1VCbzdKbXdyRzZxQ3ZvYjB1eGM3VnZYUTlB?oc=5" target="_blank" rel="noopener noreferrer">Read Thread on X ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>X Pulse (RuntimeWire)</strong>
+                <span>Mon, 21 Dec 2026</span>
+              </div>
+              <h4 class="note-title"><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTFBJX2ZzREpKZUlFMUJrTjNLSDUwTTNzb1ZNZE1OWW92VU1EWUJ3cjhMUkRHc2ZGM3FHTVhEM2ZyZ29fLWMxbFdxSGdLbU15aEdCaGdpdnZzczlPM1g2aGxRX2hfNDh1aU1oOVFKbGJSRDhqRTg5dDFzQw?oc=5" target="_blank" rel="noopener noreferrer">OpenAI rolls out GPT-6.2 Cyber for firmware patching to select security teams</a></h4>
+              
+              <div class="note-links"><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTFBJX2ZzREpKZUlFMUJrTjNLSDUwTTNzb1ZNZE1OWW92VU1EWUJ3cjhMUkRHc2ZGM3FHTVhEM2ZyZ29fLWMxbFdxSGdLbU15aEdCaGdpdnZzczlPM1g2aGxRX2hfNDh1aU1oOVFKbGJSRDhqRTg5dDFzQw?oc=5" target="_blank" rel="noopener noreferrer">Read Thread on X ↗</a></div>
+            </article>
+            </div>
+      </section>
+      <section>
+        <div class="section-head">
+          <h2>III. Audio &amp; Podcast Briefings</h2>
+          <span><a href="podcasts.html" style="color:var(--accent);text-decoration:none;">ALL SHOWS →</a></span>
+        </div>
+        <div class="note-list">
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>Generative AI 101</strong>
+                <span>10m</span>
+              </div>
+              <h4 class="note-title"><a href="https://generativeai101.podbean.com/e/2027-predictions-part-1-smarter-machines-shakier-funding/" target="_blank" rel="noopener noreferrer">2027 Predictions Part 1: Smarter Machines, Shakier Funding</a></h4>
+              <p class="note-body">AI is moving out of the chat box and into the lab, the factory floor, and the org chart, but the money underneath it is shakier than the headlines admit.</p>
+              <div class="note-links"><a href="https://generativeai101.podbean.com/e/2027-predictions-part-1-smarter-machines-shakier-funding/" target="_blank" rel="noopener noreferrer">Listen Episode ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>Latent Space (AI Engineer Podcast)</strong>
+                <span>1h 8m</span>
+              </div>
+              <h4 class="note-title"><a href="https://latent.space/p/yc-ai" target="_blank" rel="noopener noreferrer">How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed</a></h4>
+              <p class="note-body">The latest Forward Deployed podcast, hosted by Basil Chatha. We love this episode because it tells the story of Y Combinator’s controversial AI-native reinvention from the inside.</p>
+              <div class="note-links"><a href="https://latent.space/p/yc-ai" target="_blank" rel="noopener noreferrer">Listen Episode ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>AI Optic: Anthropic &amp; OpenAI News</strong>
+                <span>18m</span>
+              </div>
+              <h4 class="note-title"><a href="https://rss.com/podcasts/ai-optic/3445820" target="_blank" rel="noopener noreferrer">Grok Model Update</a></h4>
+              <p class="note-body">In this episode, we explore the topic of a Grok model update. We consider what a model update can mean for Grok without assuming specific changes.</p>
+              <div class="note-links"><a href="https://rss.com/podcasts/ai-optic/3445820" target="_blank" rel="noopener noreferrer">Listen Episode ↗</a></div>
+            </article>
+            </div>
+      </section>
+    </div>
+
+    <section id="tech-talks">
+      <div class="section-head">
+        <h2>IV. Tech Talks &amp; Keynotes</h2>
+        <span><a href="tech-talks.html" style="color:var(--accent);text-decoration:none;">ALL CHANNELS →</a></span>
+      </div>
+      <div class="note-list">
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>Google Cloud Tech</strong>
+                <span>2026-12-21</span>
+              </div>
+              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=_1PG1s-ZGVM" target="_blank" rel="noopener noreferrer">We spent an entire workday without leaving the Gemini agent</a></h4>
+              <p class="note-body">Learn more about Gemini for business → Can you get a full day of real work done without ever leaving Gemini? Luke Schlangen and Mollie Pettit put the Gemini agent to the test. Every second spent outside Gemini goes on the clock.</p>
+              <div class="note-links"><a href="https://www.youtube.com/watch?v=_1PG1s-ZGVM" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>IBM Technology</strong>
+                <span>2026-12-21</span>
+              </div>
+              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=2esNdX4-djY" target="_blank" rel="noopener noreferrer">AI Trends 2027: What&#x27;s Next for AI Agents &amp; Agentic AI?</a></h4>
+              <p class="note-body">Learn more about AI Agents here → What&#x27;s next for AI in 2027? Martin Keen and Aaron Baughman explore eight AI predictions spanning AI-native architecture, continual learning, long-horizon agents, and autonomous scientific discovery.</p>
+              <div class="note-links"><a href="https://www.youtube.com/watch?v=2esNdX4-djY" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>The Pragmatic Engineer</strong>
+                <span>2026-12-21</span>
+              </div>
+              <h4 class="note-title"><a href="https://www.youtube.com/shorts/5Jw0WFsRhqg" target="_blank" rel="noopener noreferrer">Why attackers want to steal AI keys</a></h4>
+              <p class="note-body">with Jake Cooper, Founder and CEO, Railway See the full episode on The Pragmatic Engineer Podcast.</p>
+              <div class="note-links"><a href="https://www.youtube.com/shorts/5Jw0WFsRhqg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>Stanford Online (CS25)</strong>
+                <span>2026-12-21</span>
+              </div>
+              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=2h8Fy23XQv0" target="_blank" rel="noopener noreferrer">What Should You Study as AI Moves Fast? Advice from Afshine &amp; Shervine Amidi at Stanford</a></h4>
+              <p class="note-body">Browse Stanford&#x27;s online computational and mathematical engineering graduate courses: What should you study when AI is moving so quickly?</p>
+              <div class="note-links"><a href="https://www.youtube.com/watch?v=2h8Fy23XQv0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>IBM Developer</strong>
+                <span>2026-12-19</span>
+              </div>
+              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=sTW8i9ZE360" target="_blank" rel="noopener noreferrer">How to Improve AI Coding Agent Accuracy with Reranking</a></h4>
+              <p class="note-body">Want to try for yourself? Find the code here → &amp; to follow along! Why do AI coding agents sometimes retrieve incorrect results?</p>
+              <div class="note-links"><a href="https://www.youtube.com/watch?v=sTW8i9ZE360" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>LangChain</strong>
+                <span>2026-12-18</span>
+              </div>
+              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=uAgMfRIM4Wg" target="_blank" rel="noopener noreferrer">What Is An Agent Benchmark?</a></h4>
+              <p class="note-body">An agent benchmark is a fixed set of tasks you run your agent on, and because the tasks stay the same, its score lets you compare models or versions of your agent.</p>
+              <div class="note-links"><a href="https://www.youtube.com/watch?v=uAgMfRIM4Wg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>Andrej Karpathy</strong>
+                <span>2025-02-27</span>
+              </div>
+              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=EWvNQjAaOHw" target="_blank" rel="noopener noreferrer">How I use LLMs</a></h4>
+              <p class="note-body">The example-driven, practical walkthrough of Large Language Models and their growing list of related features, as a new entry to my general audience series on LLMs. In this more practical followup, I take you through the many ways I use LLMs in my own life.</p>
+              <div class="note-links"><a href="https://www.youtube.com/watch?v=EWvNQjAaOHw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+            </article>
+            
+            <article class="note-item">
+              <div class="note-kicker">
+                <strong>Anthropic</strong>
+                <span>2026-12-17</span>
+              </div>
+              <h4 class="note-title"><a href="https://www.youtube.com/watch?v=mY9lemOtqmU" target="_blank" rel="noopener noreferrer">The latest from our biology team</a></h4>
+              <p class="note-body">Since we recorded our last episode, our biology team’s work with Claude has picked up pace. Our producer caught up with the team ahead of a big announcement. What do you want to know about AI? Send your questions to podcast@anthropic.com.</p>
+              <div class="note-links"><a href="https://www.youtube.com/watch?v=mY9lemOtqmU" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+            </article>
+            </div>
+    </section>
+
+    
+    <section id="evergreen-guides" aria-label="Evergreen Engineering Guides">
+      <div class="section-head">
+        <h2>V. Evergreen Engineering Guides</h2>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 16 GUIDES →</a></span>
+      </div>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-family:var(--font-serif);font-size:0.98rem;max-width:66ch;">
+        <li><a href="guide-rag-context-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Context Engineering Beyond Naive RAG: Hybrid Retrieval, Reranking, and Long-Context Hygiene</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(RETRIEVAL &amp; CONTEXT · 7 min read)</span></li><li><a href="guide-agent-harness-engineering.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(SYSTEMS ARCHITECTURE · 7 min read)</span></li><li><a href="guide-llm-evaluation-benchmarks.html" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Evaluating Generative AI Systems in Production: Programmatic Graders, Judge Calibration, and Regression Harnesses</a> <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">(EVALUATION &amp; QUALITY · 7 min read)</span></li>
+      </ul>
+    </section>
+    
+
+    
+    <section id="subscribe" class="subscribe-box" aria-label="Subscribe to The GenAI Briefing">
+      <div class="subscribe-kicker">DAILY EMAIL DIGEST · JABI.IO</div>
+      <h3>Receive The GenAI Briefing by Email</h3>
+      <p class="subscribe-copy">The daily Top 10 research papers, frontier lab engineering posts, researcher threads, and tech talks—delivered every morning via Brevo. Free, zero spam, one-click unsubscribe.</p>
+      <form class="subscribe-form" action="https://f7049371.sibforms.com/serve/MUIFAMGa4ScNHHYfzkJwB-_UxsMW6jIdR5WVQJ9y88SpNwuV6yfzUzpXKCdMe8QQq23kmpFD4uWvZVdkTadNt_aLfhZQiMjl2aP2t_Aa5dwLa1usCLt_YFgEoCDAsBfqJTTRhKsN5uxNzZu9r4oLRVGmKHU0zNbjQan2XrSpZiNm8_DbWQ2dzGCpQ608_iJOXXJUm4bWEoDpWK37EQ==" method="post" target="_blank" rel="noopener noreferrer" onsubmit="return handleSubscribe(event)">
+        <input type="email" name="EMAIL" class="subscribe-input" placeholder="you@company.com" required aria-label="Email address">
+        <input type="text" name="email_address_check" value="" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit" class="subscribe-btn">Subscribe →</button>
+      </form>
+      <div class="subscribe-meta">
+        <a href="feed.xml">RSS Feed (feed.xml) ↗</a>
+        <span>·</span>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </section>
+    
+
+    <footer class="footer">
+      <div>THE GENAI BRIEFING · JABI.IO · ISSUE 2026-12-22</div>
+      <div><a href="/">Front Page</a> · <a href="tech-talks.html">Tech Talks Index</a> · <a href="podcasts.html">Podcasts Index</a> · <a href="feed.xml">RSS Feed</a> · <a href="guides.html">Guides</a> · <a href="weekly.html">Weekly</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div>
+    </footer>
+  </div>
+</body>
+</html>
