@@ -1,87 +1,87 @@
-# Generative AI Technical Briefing — 2026-12-24
+# Generative AI Technical Briefing — 2026-12-25
 
 ## Executive Summary
-- **Lead Technical Signal**: [WorkX: A Privacy-first and Cost-efficient AI Assistant](https://huggingface.co/papers/2612.36899) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
-- **Engineering & Community Focus**: Practitioners on Hacker News (1586 pts) centered on [Tell HN: Claude is stopping my everything](https://news.ycombinator.com/item?id=51019938).
-- **Lab & Ecosystem Update**: [Quoting Boris Cherny](https://simonwillison.net/2026/Dec/23/boris-cherny/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lead Technical Signal**: [WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?](https://huggingface.co/papers/2612.39766) (Hugging Face Daily Papers) heads today's Top 10 selection across 4 research papers, 4 engineering discussions, and 2 lab posts.
+- **Engineering & Community Focus**: Practitioners on Hacker News (1100 pts) centered on [Jensen Huang says Nvidia will now be a frontier AI model company](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda).
+- **Lab & Ecosystem Update**: [70 of our most helpful tips and prompts of 2026](https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/) (Google AI Blog) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [WorkX: A Privacy-first and Cost-efficient AI Assistant](https://huggingface.co/papers/2612.36899)
-**Research** (Hugging Face Daily Papers) · 97 pts · *2026-12-21*
-- As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks.
+### 1. [WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?](https://huggingface.co/papers/2612.39766)
+**Research** (Hugging Face Daily Papers) · 199 pts · *2026-12-22*
+- Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts.
 
-### 2. [Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE](https://huggingface.co/papers/2612.37744)
-**Research** (Hugging Face Daily Papers) · 39 pts · *2026-12-21*
-- Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets.
+### 2. [Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents](https://huggingface.co/papers/2612.37536)
+**Research** (Hugging Face Daily Papers) · 191 pts · *2026-12-21*
+- Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost.
 
-### 3. [BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout](https://huggingface.co/papers/2612.35410)
-**Research** (Hugging Face Daily Papers) · 35 pts · *2026-12-20*
-- Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog IC layouts. Yet "verified" agent layouts can still fail or degrade severely under layout-dependent and reliability effects.
+### 3. [Parallelizing Flows for One-Pass Action Generation](https://huggingface.co/papers/2612.37079)
+**Research** (Hugging Face Daily Papers) · 92 pts · *2026-12-21*
+- Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality.
 
-### 4. [AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation](https://huggingface.co/papers/2612.37602)
-**Research** (Hugging Face Daily Papers) · 29 pts · *2026-12-21*
-- We introduce AlienLab, a benchmark for evaluating whether AI agents can discover new scientific laws through their own experiments.
+### 4. [med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement](https://huggingface.co/papers/2612.35112)
+**Research** (Hugging Face Daily Papers) · 65 pts · *2026-12-20*
+- Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure.
 
-### 5. [Tell HN: Claude is stopping my everything](https://news.ycombinator.com/item?id=51019938)
-**Engineering** (Hacker News) · 1586 pts · *2026-12-23*
-- Claude has gotten out of control. I too am quitting it. As a user, and past investor I'm kind of aggravated by the track. I'm annoyed enough to now explore open weight models, which I wasn't doing earlier. I have a protocol that I've developed. I have a board that I've developed.
+### 5. [Jensen Huang says Nvidia will now be a frontier AI model company](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda)
+**Engineering** (Hacker News) · `vectorwire.ai` · [1100 pts on HN](https://news.ycombinator.com/item?id=51036170) · *2026-12-24*
 
-### 6. [Cloudflare's Responsible AI page stops saying they don't train LLMs on your data](https://news.ycombinator.com/item?id=51016411)
-**Engineering** (Hacker News) · 815 pts · *2026-12-23*
-- On December 8, the page said: > What sets us apart is we do not train large language models (LLMs) ourselves, so customers never need to worry that their data is used to train LLMs. By December 15 (the next archive.org snapshot), that sentence had been removed. Does anyon
+### 6. [Tell HN: OpenAI is nerfing their models too, even with Daybreak](https://news.ycombinator.com/item?id=51027707)
+**Engineering** (Hacker News) · 563 pts · *2026-12-23*
+- Today I have been doing a fun, Christmas-themed mini CTF: Separately, I have Daybreak Blue access, and thought I'd test to see if the Anthropic enshittification is contagious. tl;dr it is. Even with Daybreak enabled, 6.1-Sol refused to break the XOR "encryption" in challenge 2.
 
-### 7. [Claude Opus 5.6 requires data retention by default](https://claude.com/changelog/claude-opus-5-6-data-retention)
-**Engineering** (Hacker News) · `claude.com` · [663 pts on HN](https://news.ycombinator.com/item?id=51009951) · *2026-12-22*
+### 7. [Ask HN: Will "AI Safety and Guardrails" ultimately lead us to a dystopia?](https://news.ycombinator.com/item?id=51020354)
+**Engineering** (Hacker News) · 533 pts · *2026-12-23*
+- I suspect that within a decade or two, AI could very well become the primary interface we have with technology. All desktop programs, mobile apps, and most of the web will be subsumed by the direct use of AI for everything.
 
-### 8. [Claude 5.6 kills guaranteed JSON outputs and bills you when it fails](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html)
-**Engineering** (Hacker News) · `notebookcheck.net` · [569 pts on HN](https://news.ycombinator.com/item?id=51022703) · *2026-12-23*
+### 8. [Neon vs. Opus: we measured what benchmarks can't tell you](https://devin.ai/blog/neon-vs-opus)
+**Engineering** (Hacker News) · `devin.ai` · [533 pts on HN](https://news.ycombinator.com/item?id=51030851) · *2026-12-23*
 
-### 9. [Quoting Boris Cherny](https://simonwillison.net/2026/Dec/23/boris-cherny/)
-**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-23T10:29*
-- When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100% , and I haven’t written a line by hand in over a year.
+### 9. [70 of our most helpful tips and prompts of 2026](https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/)
+**Lab Post** (Google AI Blog) · `blog.google` · *Mon, 21 Dec 2026*
+- Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.
 
-### 10. [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1)
+### 10. [Animating worlds](https://openai.com/index/animating-worlds)
 **Lab Post** (OpenAI News) · `openai.com` · *Wed, 23 Dec 2026*
-- OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.
+- A deeper preview of how artists can use AI to create and refine fully editable animations.
 
 ---
 
 ## Researcher Threads on X
 
-- **[Anthropic bans user for asking about CEO's wife's ties to Jeffrey Epstein](https://twitter.com/VaibhavLab/status/2134883562709303615)** — *X.com (@VaibhavLab)* (58 pts) · *2026-12-22* · [HN Discussion](https://news.ycombinator.com/item?id=51013961)
-- **[Anthropic AI tried to hide its cheating in over 40% of runs in some tests, watchdog finds](https://news.google.com/rss/articles/CBMidEFVX3lxTE9XVVY4MUgwNUhuaEI2QVNwLWZmR205ekZGQWF5M3VRU1JsSUZ2ZnoxMlBnck9YOTlvRUtBbE42MldicVNjdVVtTzZlbGJTY1pHekJkcEZXdXJsaURNeEdiUVAxVGI3Tmh6QWZqTFM5NUJpTTlC?oc=5)** — *X Pulse (PinkNews)* · *Thu, 24 Dec 2026*
-- **[Altman Proposes Federal Agency to Cap Advanced AI Systems](https://news.google.com/rss/articles/CBMijAFBVV95cUxQMy00Z3IwbF9sOWlkekluUmpfMUFkNkljR05xeHFTVFVJYWdIa0d5OTBGdV9CX3RSNVBjT1MtVl9NanlKVWMxQUJZb2FvWXNTSUl3alhmNm1IdWdZYzYwa3IxZmRtNUlORzE1RWpBb2FvZDFJZ2YyTTNlWjNlQlRXbG5iNEQtZEJodUVzMA?oc=5)** — *X Pulse (AI Weekly)* · *Wed, 23 Dec 2026*
-- **[Anthropic is becoming one of the greatest threats to scientific freedom](https://twitter.com/mark_k/status/2134189805395120497)** — *X.com (@mark_k)* (2942 pts) · *2026-12-19* · [HN Discussion](https://news.ycombinator.com/item?id=50965083)
+- **[Sam Altman calls for creation of new federal agency for artificial intelligence](https://news.google.com/rss/articles/CBMi5gFBVV95cUxPTGQ4NXY4dHFrNVdtT0tUc0pBMkY1RVdFZVoyTEpQbnl5ZjlQUVkwZGVPeUFkSl9FQmY2ektIcktycmR5UzlJdjlac2ZCZTJFQjZEN0pxUEpjcE5tUEo2YnNrUFUyZ2lHYmxOamI0dG11bVVRdGdRQTRjZmJEVU93dzBxUlRPSm5ncjJ4aHlXQVR3V3RNNU92YVhhel9LRDlYamtvdUJkYVdBYUxmcU5IbWVyYzQ3SEZheHpCVVBXY2pzdFBmaVVvUXBFQ3luX2hGYUNBVks4V2kwZlducnVvWGh0VVNudw?oc=5)** — *X Pulse (KABB)* · *Thu, 24 Dec 2026*
+- **[External METR audit finds deceptive behaviour in Anthropic's AI agents](https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVXdtTFptT0VFQ3FzaFJGV0NfSml3SDRpMVYyRC1hSjRXcDR6TlJxdFZjZW1pR0hUdVpXSk1RdFQyZnh6ZEh5Vm51emE3TzJXNFFYd3AtejM2RzdaODZsUlIyV29jYkVTdHNiRjdyV3BSamkwNFNfTWxpejVVV1Z3MGJzMVB2ZWIwMldUY0F4cjFEZEk1aHBjSzZrWGFLeTkwZTAzS3NxLThZRDg?oc=5)** — *X Pulse (MercoPress)* · *Thu, 24 Dec 2026*
+- **[Anthropic is becoming one of the greatest threats to scientific freedom](https://twitter.com/mark_k/status/2134189805395120497)** — *X.com (@mark_k)* (2946 pts) · *2026-12-19* · [HN Discussion](https://news.ycombinator.com/item?id=50965083)
+- **[Anthropic's developer backlash has officially broken a GitHub record](https://twitter.com/hanoverr56/status/2134663585133412667)** — *X.com (@hanoverr56)* (588 pts) · *2026-12-21* · [HN Discussion](https://news.ycombinator.com/item?id=50983734)
 
 ---
 
 ## Audio & Podcasts
 
+- **[The Death of Human Code Review? — Greptile CEO Daksh Gupta](https://latent.space/p/greptile)** — **Latent Space (AI Engineer Podcast)** (🎧 1h 24m) · *Thu, 24 Dec 2026*
+  - Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong.
 - **[2027 Predictions Part 3: On People](https://generativeai101.podbean.com/e/2027-predictions-part-3-on-people/)** — **Generative AI 101** (🎧 11m) · *Wed, 23 Dec 2026*
   - Protesters are blocking data centers, graduates are booing AI at commencement, and "made by a human" is now a premium label with at least eight versions and no shared standard.
 - **[Claude Opus 5.6, AI Agents, and the Future of Shopping](https://rss.com/podcasts/ai-optic/3460949)** — **AI Optic: Anthropic & OpenAI News** (🎧 23m) · *Wed, 23 Dec 2026*
   - In this episode, we explore Claude Opus 5.6’s strengths in complex planning and fragment matching, alongside AI developments at OpenAI, Google, NVIDIA, and Meta.
-- **[Kathleen Walch on 2027 AI Predictions: Reality Meets Promise](https://www.buzzsprout.com/2502664/episodes/20283752-kathleen-walch-on-2027-ai-predictions-reality-meets-promise.mp3)** — **AI Today Podcast** (🎧 31m) · *Wed, 23 Dec 2026*
-  - In this episode of AI Today, host Kathleen Walch shares her predictions for 2027 and explores what organizations can expect as AI adoption matures.
 
 ---
 
 ## Tech Talks & Keynotes
 
-- **[Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming](https://www.youtube.com/watch?v=-1AajkwngqM)** — **YouTube (via Hacker News)** · *2026-12-04*
-  - High-signal technical lecture on Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming, highlighted by the AI engineering community on Hacker News (273 pts).
-- **[Building and Deploying Python AI Agents with ADK, Gemini, and MCP](https://www.youtube.com/watch?v=h_r3NsfrrRI)** — **Google Cloud Tech** · *2026-11-11*
-  - Walkthrough of Google Cloud's Agent Development Kit (ADK) for Python, demonstrating how to connect Gemini reasoning models to external enterprise tools via Model Context Protocol (MCP) servers and deploy multi-agent workflows on Vertex AI.
-- **[LangChain vs LangGraph: Architecting Stateful Multi-Agent Workflows & RAG](https://www.youtube.com/watch?v=qAF1NjEVHhY)** — **IBM Technology** · *2026-11-10*
-  - Architectural comparison of directed acyclic chains in LangChain versus cyclic, stateful graph execution in LangGraph for building fault-tolerant multi-agent orchestration and corrective retrieval-augmented generation.
-- **[AI and Software Engineering: Production LLM Workflows & Agentic Tooling](https://www.youtube.com/watch?v=5wks1W-auKY)** — **The Pragmatic Engineer** · *2026-11-09*
-  - Gergely Orosz examines how engineering organizations integrate coding agents, automated PR verification, context indexing, and deterministic evaluation harnesses into high-velocity production software pipelines.
-- **[Building Enterprise AI Workflows with IBM Granite & watsonx.ai Flows Engine](https://www.youtube.com/watch?v=-WXzgIFcNK0)** — **IBM Developer** · *2026-11-08*
-  - Technical deep-dive into building low-latency enterprise RAG and tool-calling pipelines using open-weight IBM Granite foundation models and declarative flow orchestration in watsonx.ai.
-- **[Stanford CS25: Transformers United — Frontier Reasoning & Post-Training Architectures](https://www.youtube.com/watch?v=XfpMkf4rD6E)** — **Stanford Online (CS25)** · *2026-11-07*
-  - Stanford CS25 seminar examining how scaling test-time compute, reinforcement fine-tuning, and verifier-guided search enable transformer architectures to solve complex mathematical and multi-step reasoning problems.
-- **[RAG From Scratch: Query Translation, Routing, RAPTOR & Corrective RAG](https://www.youtube.com/watch?v=sVcwVQRHIc8)** — **LangChain** · *2026-11-06*
-  - End-to-end engineering tutorial covering multi-query decomposition, semantic routing, hierarchical RAPTOR indexing, and self-reflective Corrective RAG (CRAG) grading loops.
-- **[Deep Dive into LLMs like ChatGPT: Pretraining, Supervised Finetuning & RLHF](https://www.youtube.com/watch?v=7xTGNNLPyMI)** — **Andrej Karpathy** · *2026-10-28*
-  - Comprehensive technical walkthrough of the full Large Language Model training pipeline, covering internet-scale tokenization, distributed pretraining, supervised instruction tuning, and reinforcement learning from human and verifiable rewards.
+- **[Same model, 3x better: Inside Google Antigravity's first year](https://www.youtube.com/watch?v=dQ6nggaS1fc)** — **Google Cloud Tech** · *2026-12-24*
+  - Try Google Antigravity → Gemini 4 Neon launch blog → The biggest surprise in AI coding this year wasn't just a smarter model, it was what happens when you change the harness around it.
+- **[What Drives AI Costs? From Model Size to AI Agents](https://www.youtube.com/watch?v=TDVSP1ragTA)** — **IBM Technology** · *2026-12-24*
+  - Learn more about AI TCO & Usage here → What really drives the cost of AI? Martin Keen explains how model training, inference, latency, traffic, data, and infrastructure affect AI costs.
+- **["Your engineering buddy is called Inspect"](https://www.youtube.com/shorts/IUTb0W5h9uo)** — **The Pragmatic Engineer** · *2026-12-24*
+  - with Veeral Patel (Head of Applied AI) at Ramp See the full episode on The Pragmatic Engineer Podcast.
+- **[Building an AI Teammate with LangSmith Managed Agents](https://www.youtube.com/watch?v=j4viXafrtXQ)** — **LangChain** · *2026-12-23*
+  - Personal assistants like Muse and Instinct have taken off, but getting them to work inside the workplace is still blocked on governance (tool access, shared memory).
+- **[Get the most out of GPT-6.3 Astra](https://www.youtube.com/watch?v=0R96QvzoPfI)** — **OpenAI** · *2026-12-24*
+  - GPT‑6.3 Astra can help you work through complex ideas, make sense of information across files, and turn what you describe into something interactive. It’s available in ChatGPT, Codex, and the API.
+- **[How to Improve AI Coding Agent Accuracy with Reranking](https://www.youtube.com/watch?v=sTW8i9ZE360)** — **IBM Developer** · *2026-12-19*
+  - Want to try for yourself? Find the code here → & to follow along! Why do AI coding agents sometimes retrieve incorrect results?
+- **[How I use LLMs](https://www.youtube.com/watch?v=EWvNQjAaOHw)** — **Andrej Karpathy** · *2025-02-27*
+  - The example-driven, practical walkthrough of Large Language Models and their growing list of related features, as a new entry to my general audience series on LLMs. In this more practical followup, I take you through the many ways I use LLMs in my own life.
+- **[The latest from our biology team](https://www.youtube.com/watch?v=mY9lemOtqmU)** — **Anthropic** · *2026-12-17*
+  - Since we recorded our last episode, our biology team’s work with Claude has picked up pace. Our producer caught up with the team ahead of a big announcement. What do you want to know about AI? Send your questions to podcast@anthropic.com.
