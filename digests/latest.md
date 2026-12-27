@@ -1,65 +1,67 @@
-# Generative AI Technical Briefing — 2026-12-26
+# Generative AI Technical Briefing — 2026-12-27
 
 ## Executive Summary
-- **Lead Technical Signal**: [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://huggingface.co/papers/2612.41291) (Hugging Face Daily Papers) heads today's Top 10 selection across 5 research papers, 3 engineering discussions, and 2 lab posts.
-- **Engineering & Community Focus**: Practitioners on Hacker News (518 pts) centered on [OpenAI Codex now refuses to compose original music via MIDI, notation, and code](https://github.com/openai/codex/issues/70477).
-- **Lab & Ecosystem Update**: [Bringing real-time security oversight to AI agents](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/) (Google DeepMind) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
+- **Lead Technical Signal**: [Omni-Agent: Harnessing Agents for Any Modality](https://huggingface.co/papers/2612.35524) (Hugging Face Daily Papers) heads today's Top 10 selection across 7 research papers, 1 engineering discussions, and 2 lab posts.
+- **Engineering & Community Focus**: Practitioners on Hacker News (784 pts) centered on [Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap).
+- **Lab & Ecosystem Update**: [Quoting Sholto Douglas, Anthropic](https://simonwillison.net/2026/Dec/26/sholto-douglas/) (Simon Willison (AI)) highlights production deployment and model ecosystem shifts alongside 3 audio briefings and 8 recorded technical talks.
 
 ## Top 10 Ranked Briefing
 
-### 1. [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://huggingface.co/papers/2612.41291)
-**Research** (Hugging Face Daily Papers) · 117 pts · *2026-12-23*
-- Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested.
+### 1. [Omni-Agent: Harnessing Agents for Any Modality](https://huggingface.co/papers/2612.35524)
+**Research** (Hugging Face Daily Papers) · 65 pts · *2026-12-20*
+- The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations.
 
-### 2. [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://huggingface.co/papers/2612.41450)
-**Research** (Hugging Face Daily Papers) · 101 pts · *2026-12-23*
-- Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process.
+### 2. [WorldVerse: Any Views To Compose, One World To Traverse](https://huggingface.co/papers/2612.39578)
+**Research** (Hugging Face Daily Papers) · 37 pts · *2026-12-22*
+- Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes.
 
-### 3. [Organizational AGI: From Autonomous Agents to Self-Evolving Organizations](https://huggingface.co/papers/2612.31967)
-**Research** (Hugging Face Daily Papers) · 79 pts · *2026-12-23*
-- Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member.
+### 3. [RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents](https://huggingface.co/papers/2612.41368)
+**Research** (Hugging Face Daily Papers) · 34 pts · *2026-12-23*
+- Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering.
 
-### 4. [ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM](https://huggingface.co/papers/2612.32186)
-**Research** (Hugging Face Daily Papers) · 72 pts · *2026-12-18*
-- Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving.
+### 4. [LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence](https://huggingface.co/papers/2612.38897)
+**Research** (Hugging Face Daily Papers) · 32 pts · *2026-12-22*
+- High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate.
 
-### 5. [OpenAI Codex now refuses to compose original music via MIDI, notation, and code](https://github.com/openai/codex/issues/70477)
-**Engineering** (Hacker News) · `github.com` · [518 pts on HN](https://news.ycombinator.com/item?id=51042083) · *2026-12-24*
+### 5. [Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap)
+**Engineering** (Hacker News) · `epoch.ai` · [784 pts on HN](https://news.ycombinator.com/item?id=51062875) · *2026-12-26*
 
-### 6. [Google got Gemini back to the frontier](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/)
-**Engineering** (Hacker News) · `blog.google` · [490 pts on HN](https://news.ycombinator.com/item?id=51012173) · *2026-12-22*
+### 6. [Quoting Sholto Douglas, Anthropic](https://simonwillison.net/2026/Dec/26/sholto-douglas/)
+**Lab Post** (Simon Willison (AI)) · `simonwillison.net` · *2026-12-26T05:10*
+- 5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet.
 
-### 7. [Gemini Live 1 and Gemini Live Duplex 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/)
-**Engineering** (Hacker News) · `blog.google` · [362 pts on HN](https://news.ycombinator.com/item?id=50925298) · *2026-12-16*
+### 7. [Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)
+**Lab Post** (Hugging Face Blog) · *Mon, 21 Dec 2026*
 
-### 8. [Bringing real-time security oversight to AI agents](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/)
-**Lab Post** (Google DeepMind) · `deepmind.google` · *Tue, 22 Dec 2026*
-- An early assessment of Google DeepMind’s built-in security oversight agent.
+### 8. [PixRenderer: VAE-Free Streaming Generative Reference Rendering](https://huggingface.co/papers/2612.41443)
+**Research** (Hugging Face Daily Papers) · 32 pts · *2026-12-23*
+- Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video.
 
-### 9. [Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1](https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/)
-**Lab Post** (Google DeepMind) · `deepmind.google` · *Wed, 16 Dec 2026*
+### 9. [Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training](https://huggingface.co/papers/2612.38888)
+**Research** (Hugging Face Daily Papers) · 24 pts · *2026-12-22*
+- Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. While post-training rarely teaches models new facts about the world, it might induce forgetting of factual knowledge acquired during pretraining.
 
-### 10. [Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate](https://huggingface.co/papers/2612.39353)
-**Research** (Hugging Face Daily Papers) · 47 pts · *2026-12-22*
-- We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate.
+### 10. [MoRA-World: A World Robots Can Practice In](https://huggingface.co/papers/2612.40964)
+**Research** (Hugging Face Daily Papers) · 20 pts · *2026-12-23*
+- Robot learning depends on environments in which to collect data, train policies, and evaluate their performance. On real robots, hardware costs and repeated scene resets make it difficult to run many trials in parallel.
 
 ---
 
 ## Researcher Threads on X
 
-- **[Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails](https://twitter.com/_sholtodouglas/status/2136543791209455758)** — *X.com (@_sholtodouglas)* (235 pts) · *2026-12-25* · [HN Discussion](https://news.ycombinator.com/item?id=51053188)
-- **[Andrej Karpathy has deleted his post announcing he joined Anthropic](https://twitter.com/alexmichael/status/2135050860703129608)** — *X.com (@alexmichael)* (55 pts) · *2026-12-22* · [HN Discussion](https://news.ycombinator.com/item?id=51007925)
-- **[Stanford researcher says Claude Opus cut protein sequences from training data without telling the team](https://news.google.com/rss/articles/CBMihwFBVV95cUxNbjZmc2NZMHdGWGhxdDlHakg3NXRGLWNKRW8xTGNtRFJ3R0lKeVc0UW8zSzAtal8tU1RVTVZmU09qVlB6S3FrZVN5MkV4ekxDakNZVGtMdG85eGdRWjU1Zy1oSk1DVVk0MnFaZEJaY0c0bjUtMldORklCdGlQTUJMMjY0YVdRWWM?oc=5)** — *X Pulse (CASRAI)* · *Fri, 25 Dec 2026*
-- **[Anthropic’s Claude Opus Accused Of Silently Removing Scientific Training Data Over Alleged Biosafety Concerns, Stanford Researcher Warns](https://news.google.com/rss/articles/CBMi7AFBVV95cUxNSDI3aF95WkFRUUs3TTVITHh2QjFSOUdURFQtVU40TEhBS0JTcVRicTJoZWFSSXNzd3RseVVVV3AtMWRCZllkOFVVNjZOWWk1NU1MZTNzc2JweWhCakc3TEdPNnlWZHNZMFBPdDZMT1V1VThkcV94YnlEMWNoXzF4NVdxT3ZYOGY0WDRCaFNMTW5JclYtMFgzNGcydktOd0ZmZ0RrSjFoTW9SRTRjNXpPWkw2clhQWFlxX0NfU2NTS1ppMWc3bTB5akNJWjBPZWFfT1JybXNXTXVPZXpoMmkzSjBucFEzRWFLMkVrbtIB8gFBVV95cUxPbzJXOGx6QXhVOVJCalQyX0w5QTJGb0J2OUladFJOZFl4WlZUc3U1dU4ydU14WUZ2eU14bnlOQXk3X3Rlblo5ckVLNUt6TkE5dFlxWkRMemxkWW01Tko0QWREbGMxX1doTVVFUHNOS05TOXpSUTN2N2dKb1l4WVR1T2FsLU1qVFBaU0czVm5URTNZVEZUWl9Ga3B5ZWF5NklhNV82eWNJbENRWm5XTUt3aFhUVERwUHV0THdvb3RCRmV3T211Tkc2alp1blJJMDE1Ym0yd2JCOUlYLUxfTFRiV1lEbmJYZUJTQjBlZmpsdEFTdw?oc=5)** — *X Pulse (Wccftech)* · *Fri, 25 Dec 2026*
+- **[Anthropic filed patent applications for 8 of Claude's 270 biological conjectures](https://twitter.com/choblin29/status/2135375741286338975)** — *X.com (@choblin29)* (41 pts) · *2026-12-24* · [HN Discussion](https://news.ycombinator.com/item?id=51034514)
+- **[SpaceX is training a 3.6T looped model on 220k GB300s](https://twitter.com/elonmusk/status/2136508265571721228)** — *X.com (@elonmusk)* (38 pts) · *2026-12-26* · [HN Discussion](https://news.ycombinator.com/item?id=51056117)
+- **[OpenAI reportedly tests new Sol model with selected partners](https://news.google.com/rss/articles/CBMilwFBVV95cUxQS2JCSGR0b2tQeDNweXhPTm9iUlFjRDdKaTFBLUNKNmJjUWg3NkJtSGpFRzVSUGE3Q2s2eHY4ejBNaWUtanZuM1NoRGdnREhoOU93ZnZsTG9GNUYzMmJvUXl1WWRrMk1YREx4c1E2RlU3SDcxanlYV0FXbjVGaldaM3Y2YnhrMGlyOFFwM1VWSW1uOVlvd1dB?oc=5)** — *X Pulse (TestingCatalog AI News)* · *Sun, 27 Dec 2026*
+- **[Amazon’s Leo Satellites Have Some Catching Up To Do – DTH](https://news.google.com/rss/articles/CBMinAFBVV95cUxNYU5kVG10SG5pRE53UVBtVnFxQ3ZuVjc2cElVRXQ2X3dOSF8zeHpuS1ZsS0YwNUg2MGhOS0hWV2R6MVVjQ2FfZ3RvNlBXQkFaM095VzY5TThDeVhNQmp4RmZ1LWlLX0FSWmRCZWVVU3k1S2JnYkgzczJGVk5ES242LUtRRXBzem1lWEk4TkRKd25MQTl2NXlnTFNGNnbSAaIBQVVfeXFMUEk0RHBlZzBmZXl5VXNpanVtaUFSQ3Y4SmdvUlNjTVZjUURzclJqWDJBelhFcHYwV1JRNHE2ekFmbV9FaXlsaFh2bWs1ZS1OZC05cGVDZmhBYlowWm1ncVNocXpzMTFKdmhncXJaYjB3Y0Y5UnZkWjN3a09XeUZfRGNzWkRwRF9HM0pOaEZWRXJZSnAwVmdGeV84cXpnWVAyZ3J3?oc=5)** — *X Pulse (Daily Tech News Show)* · *Sat, 26 Dec 2026*
 
 ---
 
 ## Audio & Podcasts
 
+- **[Why Big AI Labs Need Licensed Podcast Data](https://rss.com/podcasts/ai-optic/3469229)** — **AI Optic: Anthropic & OpenAI News** (🎧 23m) · *Sat, 26 Dec 2026*
+  - Jaeden Schafer is launching PodcastStudio.com, a remote podcast recording platform that helps podcasters license their episodes as AI training data.
 - **[2027 Predictions Part 3: On People](https://generativeai101.podbean.com/e/2027-predictions-part-3-on-people/)** — **Generative AI 101** (🎧 11m) · *Wed, 23 Dec 2026*
   - Protesters are blocking data centers, graduates are booing AI at commencement, and "made by a human" is now a premium label with at least eight versions and no shared standard.
-- **[Claude Opus 5.6, AI Agents, and the Future of Shopping](https://rss.com/podcasts/ai-optic/3460949)** — **AI Optic: Anthropic & OpenAI News** (🎧 23m) · *Wed, 23 Dec 2026*
-  - In this episode, we explore Claude Opus 5.6’s strengths in complex planning and fragment matching, alongside AI developments at OpenAI, Google, NVIDIA, and Meta.
 - **[Kathleen Walch on 2027 AI Predictions: Reality Meets Promise](https://www.buzzsprout.com/2502664/episodes/20283752-kathleen-walch-on-2027-ai-predictions-reality-meets-promise.mp3)** — **AI Today Podcast** (🎧 31m) · *Wed, 23 Dec 2026*
   - In this episode of AI Today, host Kathleen Walch shares her predictions for 2027 and explores what organizations can expect as AI adoption matures.
 
@@ -67,12 +69,12 @@
 
 ## Tech Talks & Keynotes
 
+- **[How mobile AI coding changed in 2026: 5 big shifts (iOS & Android)](https://www.youtube.com/watch?v=5wCuS-UCZ18)** — **Google Cloud Tech** · *2026-12-26*
+  - Firebase AI Logic → Hybrid AI with Firebase AI Logic → ML Kit GenAI APIs → Shipping AI inside a mobile app used to force an ugly tradeoff: expose API keys in your app binary, maintain a custom proxy backend just to call an LLM, or wire up completely separate.
+- **[CPU crunch - Anthropic is even feeling it](https://www.youtube.com/shorts/T4v1HNh3sy8)** — **The Pragmatic Engineer** · *2026-12-26*
+  - with Katelyn Lesse, Head of Platform, Anthropic See the full episode on The Pragmatic Engineer Podcast.
 - **[Humans aren't out of the loop yet: 4 AI predictions for 2027](https://www.youtube.com/watch?v=HZSI0NxhhFY)** — **IBM Technology** · *2026-12-25*
   - Visit Mixture of Experts podcast page to get more AI content → What will we trust AI to do in 2027 that we don't today?
-- **[“The best competition is with yourself”](https://www.youtube.com/shorts/Gzwiwv1SBNw)** — **The Pragmatic Engineer** · *2026-12-25*
-  - with Maude Lemaire, Principal Engineer at GitHub, Author of Refactoring at Scale See the full episode on The Pragmatic Engineer Podcast.
-- **[Same model, 3x better: Inside Google Antigravity's first year](https://www.youtube.com/watch?v=dQ6nggaS1fc)** — **Google Cloud Tech** · *2026-12-24*
-  - Try Google Antigravity → Gemini 4 Neon launch blog → The biggest surprise in AI coding this year wasn't just a smarter model, it was what happens when you change the harness around it.
 - **[How to Improve AI Coding Agent Accuracy with Reranking](https://www.youtube.com/watch?v=sTW8i9ZE360)** — **IBM Developer** · *2026-12-19*
   - Want to try for yourself? Find the code here → & to follow along! Why do AI coding agents sometimes retrieve incorrect results?
 - **[What Should You Study as AI Moves Fast? Advice from Afshine & Shervine Amidi at Stanford](https://www.youtube.com/watch?v=2h8Fy23XQv0)** — **Stanford Online (CS25)** · *2026-12-21*
