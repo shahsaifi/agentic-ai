@@ -504,6 +504,69 @@ body {
   max-width: 66ch;
   min-width: 0;
 }
+.guide-article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 22px 0;
+  border-radius: 8px;
+  cursor: zoom-in;
+  transition: box-shadow 140ms ease, transform 140ms ease;
+}
+.guide-article img:hover {
+  box-shadow: 0 6px 20px rgba(18, 18, 17, 0.12);
+}
+.diagram-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(16px, env(safe-area-inset-top, 16px))
+    max(16px, env(safe-area-inset-right, 16px))
+    max(16px, env(safe-area-inset-bottom, 16px))
+    max(16px, env(safe-area-inset-left, 16px));
+  background: rgba(18, 18, 17, 0.86);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  cursor: zoom-out;
+}
+.diagram-lightbox.open {
+  display: flex;
+}
+.diagram-lightbox img {
+  display: block;
+  max-width: min(96vw, 1380px);
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  cursor: zoom-out;
+}
+.diagram-lightbox-close {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top, 14px));
+  right: max(14px, env(safe-area-inset-right, 14px));
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(18, 18, 17, 0.72);
+  color: #FDFCF9;
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.diagram-lightbox-close:hover {
+  background: rgba(18, 18, 17, 0.94);
+}
 .reading-progress {
   position: fixed;
   top: 0;
@@ -1540,9 +1603,64 @@ EDITORIAL_CSS_AND_JS = (
       }
     }
 
+    function initDiagramLightbox() {
+      const imgs = document.querySelectorAll('.guide-article img');
+      if (!imgs.length) return;
+      const overlay = document.createElement('div');
+      overlay.className = 'diagram-lightbox';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Zoomed diagram');
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'diagram-lightbox-close';
+      closeBtn.setAttribute('aria-label', 'Close zoomed diagram');
+      closeBtn.textContent = '\u00d7';
+
+      const zoomed = document.createElement('img');
+      overlay.appendChild(closeBtn);
+      overlay.appendChild(zoomed);
+      document.body.appendChild(overlay);
+
+      const close = () => {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      const open = (img) => {
+        zoomed.src = img.currentSrc || img.src;
+        zoomed.alt = img.alt || 'Zoomed diagram';
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      overlay.addEventListener('click', close);
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        close();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+
+      imgs.forEach((img) => {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('title', 'Click to zoom diagram');
+        img.addEventListener('click', () => open(img));
+        img.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open(img);
+          }
+        });
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       updateControls();
       updateReadingProgress();
+      initDiagramLightbox();
     });
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>

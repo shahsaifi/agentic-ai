@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Local AI Stack on Mac mini (Apple M6, 32GB) — The GenAI Briefing</title>
+  <meta name="description" content="Run open-source MLX models (Qwen4-35B-A3B and GLM-4.7-Flash) locally on an Apple M6 32GB Mac mini with oMLX, Pi coding agent, Hermes Agent, and Telegram.">
+  <link rel="canonical" href="https://jabi.io/guide-mac-mini-omlx-pi-hermes-telegram.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The GenAI Briefing">
+  <meta property="og:title" content="Local AI Stack on Mac mini (Apple M6, 32GB) — The GenAI Briefing">
+  <meta property="og:url" content="https://jabi.io/guide-mac-mini-omlx-pi-hermes-telegram.html">
+  <meta property="og:description" content="Run open-source MLX models (Qwen4-35B-A3B and GLM-4.7-Flash) locally on an Apple M6 32GB Mac mini with oMLX, Pi coding agent, Hermes Agent, and Telegram.">
+  <meta property="og:image" content="https://jabi.io/assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Local AI Stack on Mac mini (Apple M6, 32GB) — The GenAI Briefing">
+  <meta name="twitter:description" content="Run open-source MLX models (Qwen4-35B-A3B and GLM-4.7-Flash) locally on an Apple M6 32GB Mac mini with oMLX, Pi coding agent, Hermes Agent, and Telegram.">
+  <meta name="twitter:image" content="https://jabi.io/assets/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Local AI Stack on Mac mini (Apple M6, 32GB): oMLX, Open-Source MLX Models, Pi Agent, Hermes, and Telegram","description":"Run open-source MLX models (Qwen4-35B-A3B and GLM-4.7-Flash) locally on an Apple M6 32GB Mac mini with oMLX, Pi coding agent, Hermes Agent, and Telegram.","url":"https://jabi.io/guide-mac-mini-omlx-pi-hermes-telegram.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"The GenAI Briefing Editorial Team","url":"https://jabi.io/about.html"},"publisher":{"@type":"Organization","@id":"https://jabi.io/#organization","name":"The GenAI Briefing","url":"https://jabi.io/","logo":"https://jabi.io/assets/logo.png"},"image":"https://jabi.io/assets/logo.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://jabi.io/guide-mac-mini-omlx-pi-hermes-telegram.html"},"keywords":"oMLX Mac mini, Apple M6 32GB local LLM, Qwen4-35B-A3B MLX, GLM-4.7-Flash MLX, oMLX TurboQuant KV cache, oMLX PLE SSD offload, Pi coding agent oMLX, Hermes Agent local LLM, Hermes Telegram bot, local AI agent stack macOS, Docker sandbox AI agent, Apple Silicon MLX serving"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jabi.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://jabi.io/guides.html"},{"@type":"ListItem","position":3,"name":"Local AI Stack on Mac mini (Apple M6, 32GB): oMLX, Open-Source MLX Models, Pi Agent, Hermes, and Telegram","item":"https://jabi.io/guide-mac-mini-omlx-pi-hermes-telegram.html"}]}]}</script>
+  <meta name="google-adsense-account" content="ca-pub-4585099070726775">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4585099070726775" crossorigin="anonymous"></script>
+  
+  <meta name="theme-color" id="meta-theme-color" content="#F6F4EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing (jabi.io)" href="https://jabi.io/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="The GenAI Briefing — Weekly Synthesis (jabi.io)" href="https://jabi.io/weekly-feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=4f29b72c">
+  <script>
+    const THEME_COLORS = {
+      sage: '#F6F4EF',
+      sepia: '#F2E9D8',
+      dark: '#111214'
+    };
+
+    function applyThemeColorMeta(theme) {
+      const meta = document.getElementById('meta-theme-color');
+      if (meta && THEME_COLORS[theme]) {
+        meta.setAttribute('content', THEME_COLORS[theme]);
+      }
+    }
+
+    (function() {
+      const savedTheme = localStorage.getItem('genai_theme') || 'sage';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      applyThemeColorMeta(savedTheme);
+      const savedSize = localStorage.getItem('genai_fontsize');
+      if (savedSize) {
+        document.documentElement.style.setProperty('--base-size', savedSize + 'px');
+      }
+    })();
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('genai_theme', theme);
+      applyThemeColorMeta(theme);
+      updateControls();
+    }
+
+    function adjustFontSize(delta) {
+      const current = parseFloat(localStorage.getItem('genai_fontsize') || '16.5');
+      const next = Math.min(20, Math.max(14.5, current + delta));
+      localStorage.setItem('genai_fontsize', next);
+      document.documentElement.style.setProperty('--base-size', next + 'px');
+    }
+
+    function updateControls() {
+      const theme = document.documentElement.getAttribute('data-theme') || 'sage';
+      applyThemeColorMeta(theme);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === theme);
+      });
+    }
+
+    function filterBriefing(cat) {
+      document.querySelectorAll('[data-filter-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter-pill') === cat);
+      });
+      document.querySelectorAll('.briefing-item').forEach(item => {
+        const itemCat = item.getAttribute('data-category') || '';
+        item.style.display = (cat === 'all' || itemCat === cat) ? '' : 'none';
+      });
+    }
+
+    function filterGuides(track) {
+      document.querySelectorAll('[data-track-pill]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-track-pill') === track);
+      });
+      document.querySelectorAll('.guide-card[data-track]').forEach(card => {
+        const cardTrack = card.getAttribute('data-track') || '';
+        card.style.display = (track === 'all' || cardTrack === track) ? '' : 'none';
+      });
+    }
+
+    function copyCodeBlock(btn) {
+      const wrap = btn.closest('.code-block-wrap');
+      const codeEl = wrap ? wrap.querySelector('pre code, pre') : null;
+      const text = codeEl ? (codeEl.innerText || codeEl.textContent || '') : '';
+      if (!text) return;
+      const done = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress');
+      if (!bar) return;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    function handleSubscribe(event) {
+      const form = event.target;
+      const action = (form.getAttribute('action') || '').trim();
+      const input = form.querySelector('input[type="email"]');
+      const email = input ? input.value.trim() : '';
+      if (!action || action === '#' || !email.includes('@')) {
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function copyShareUrl(btn) {
+      const url = btn.getAttribute('data-copy-url') || window.location.href;
+      const done = () => {
+        const orig = btn.getAttribute('data-orig-label') || btn.textContent;
+        btn.setAttribute('data-orig-label', orig);
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function initDiagramLightbox() {
+      const imgs = document.querySelectorAll('.guide-article img');
+      if (!imgs.length) return;
+      const overlay = document.createElement('div');
+      overlay.className = 'diagram-lightbox';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Zoomed diagram');
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'diagram-lightbox-close';
+      closeBtn.setAttribute('aria-label', 'Close zoomed diagram');
+      closeBtn.textContent = '×';
+
+      const zoomed = document.createElement('img');
+      overlay.appendChild(closeBtn);
+      overlay.appendChild(zoomed);
+      document.body.appendChild(overlay);
+
+      const close = () => {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      const open = (img) => {
+        zoomed.src = img.currentSrc || img.src;
+        zoomed.alt = img.alt || 'Zoomed diagram';
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      overlay.addEventListener('click', close);
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        close();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+
+      imgs.forEach((img) => {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('title', 'Click to zoom diagram');
+        img.addEventListener('click', () => open(img));
+        img.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open(img);
+          }
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateControls();
+      updateReadingProgress();
+      initDiagramLightbox();
+    });
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  </script>
+
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <div class="page-wrap">
+    
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>THE GENERATIVE AI TECHNICAL BRIEFING · ISSUE 2026-12-27</div>
+        <div class="controls">
+          <span>PALETTE:</span>
+          <button class="ctrl-btn" data-theme-btn="sage" onclick="setTheme('sage')">Paper</button>
+          <button class="ctrl-btn" data-theme-btn="sepia" onclick="setTheme('sepia')">Sepia</button>
+          <button class="ctrl-btn" data-theme-btn="dark" onclick="setTheme('dark')">Ink</button>
+          <span>·</span>
+          <button class="ctrl-btn" onclick="adjustFontSize(-0.5)">A-</button>
+          <button class="ctrl-btn" onclick="adjustFontSize(0.5)">A+</button>
+        </div>
+      </div>
+      <div class="masthead-title-row">
+        <div class="masthead-title"><a href="/" style="display:inline-flex;align-items:center;gap:12px;"><img src="assets/apple-touch-icon.png" alt="jabi.io logo" width="42" height="42" style="border-radius:4px;border:1px solid var(--border);flex-shrink:0;"><span>The GenAI Briefing</span></a></div>
+        <p class="masthead-sub">Curated research papers, frontier lab engineering, tech talks, researcher threads &amp; audio briefings.</p>
+      </div>
+      <nav class="masthead-nav">
+        <div class="nav-links">
+          <a href="/" class="">Front Page</a>
+          <a href="2026-12-27.html" class="">Latest Issue (2026-12-27)</a>
+          <a href="guides.html" class="active">Guides</a>
+          <a href="weekly.html" class="">Weekly</a>
+          <a href="tech-talks.html" class="">Tech Talks Index</a>
+          <a href="podcasts.html" class="">Podcasts Index</a>
+          <a href="/#archive">Archive</a>
+          <a href="#subscribe">Subscribe</a>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);">
+          JABI.IO · DAILY EDITION
+        </div>
+      </nav>
+    </header>
+    
+    <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-bottom:16px;">
+      <a href="guides.html" style="color:var(--accent);text-decoration:none;">← ALL ENGINEERING GUIDES</a>
+      <span> · Inference &amp; Serving · LOCAL INFERENCE · 14 min read · 2,491 WORDS · UPDATED 2026-12-27</span>
+    </div>
+    <article class="guide-article">
+      <h1>Local AI Stack on Mac mini (Apple M6, 32GB): oMLX, Open-Source MLX Models, Pi Agent, Hermes, and Telegram</h1>
+      <div class="editorial-byline">By The GenAI Briefing Editorial Team · Published 2026-12-27 · Updated 2026-12-27</div>
+      <p class="guide-subtitle">Complete architecture and configuration guide for running Qwen4-35B-A3B and GLM-4.7-Flash locally via oMLX on a 32GB Apple M6 Mac mini—powering both the Pi terminal coding agent and an always-on, Docker-sandboxed Hermes Telegram bot.</p>
+      <nav class="guide-toc" aria-label="Table of contents"><div class="guide-toc-title">In This Guide</div><ol><li><a href="#architecture-overview-and-mac-mini-hardware-spec">Architecture Overview and Mac mini Hardware Spec</a></li><li><a href="#the-28-74-gib-paradox-32-gb-unified-memory-budget">The 28.74 GiB Paradox: 32 GB Unified Memory Budget</a></li><li><a href="#layer-1-configuring-omlx-on-apple-silicon">Layer 1: Configuring oMLX on Apple Silicon</a></li><li><a href="#layer-2-wiring-the-pi-coding-agent-to-omlx">Layer 2: Wiring the Pi Coding Agent to oMLX</a></li><li><a href="#layer-3-hermes-agent-security-model-and-telegram-gateway">Layer 3: Hermes Agent, Security Model, and Telegram Gateway</a></li><li><a href="#four-practical-examples-on-this-stack">Four Practical Examples on This Stack</a></li><li><a href="#operational-checklist-and-troubleshooting">Operational Checklist and Troubleshooting</a></li></ol></nav>
+      <p>Most local-LLM setups force an awkward compromise: either run a small model that fits easily in RAM but struggles on multi-file coding, or dedicate your workstation to a single chat window while still paying $200+/month in cloud API bills for everything else.</p>
+<p>This guide documents a different pattern: turning a single <strong>32 GB Apple M6 Mac mini</strong> into a shared, always-on inference appliance (<code>oMLX</code>) that simultaneously drives an interactive terminal coding agent (<code>Pi</code>) and a 24/7, phone-reachable personal assistant (<code>Hermes</code> over Telegram with local Whisper voice transcription)—running a <strong>28.74 GiB multimodal MoE model at 64K context</strong> without triggering macOS swap or sending a single byte of code or audio to third-party APIs.</p>
+<h2 id="architecture-overview-and-mac-mini-hardware-spec">Architecture Overview and Mac mini Hardware Spec</h2>
+<p>At runtime, traffic from both your terminal and your phone converges on a single loopback inference endpoint (<code>http://127.0.0.1:8443/v1</code>), so both agents share one resident model and a warm NVMe KV prefix cache:</p>
+<p><img alt="Local AI Stack Architecture on Mac mini (Apple M6, 32GB): Pi Coding Agent and Hermes Telegram Gateway sharing oMLX v0.8.8 on 127.0.0.1:8443" src="assets/mac-mini-omlx-architecture.svg" /></p>
+<p><em>Figure 1: Shared loopback MLX architecture on a 32 GB Apple M6 Mac mini. Click diagram to zoom.</em></p>
+<p>This stack runs on a <strong>Mac mini (<code>Mac18,5</code>)</strong> with the following verified hardware and software baseline:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Specification</th>
+<th style="text-align: left;">Role in Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Machine</strong></td>
+<td style="text-align: left;">Mac mini (<code>Mac18,5</code>), macOS 27.3.1</td>
+<td style="text-align: left;">Always-on local AI host</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SoC / CPU</strong></td>
+<td style="text-align: left;">Apple M6 — 12-core CPU (2 Super, 4 Performance, 6 Efficiency)</td>
+<td style="text-align: left;">Prefill scheduling, Docker sandbox, gateway supervision</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GPU</strong></td>
+<td style="text-align: left;">12-core Apple M6 GPU (Metal 4)</td>
+<td style="text-align: left;">MLX tensor execution and token decode</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unified Memory</strong></td>
+<td style="text-align: left;">32 GB (27.0 GB custom oMLX ceiling)</td>
+<td style="text-align: left;">Model weights + TurboQuant KV cache + macOS headroom</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Storage</strong></td>
+<td style="text-align: left;">512 GB NVMe SSD (~460 GiB APFS volume)</td>
+<td style="text-align: left;">MLX model weights (~44.5 GiB) + 20 GB persistent SSD KV cache</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Inference Server</strong></td>
+<td style="text-align: left;"><code>oMLX</code> v0.8.8 (<code>http://127.0.0.1:8443/v1</code>)</td>
+<td style="text-align: left;">Shared OpenAI-compatible MLX engine for all clients</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Coding Agent</strong></td>
+<td style="text-align: left;"><code>Pi</code> v1.10.0 (<code>~/.pi/agent/</code>)</td>
+<td style="text-align: left;">Terminal coding, file editing, multimodal debugging</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Personal Agent</strong></td>
+<td style="text-align: left;"><code>Hermes Agent</code> v1.0.8 (<code>~/.hermes/</code>)</td>
+<td style="text-align: left;">Always-on assistant, memory, cron jobs, Docker sandbox, Telegram gateway</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Local Appliance vs. Cloud Subscriptions: Honest Trade-offs</h3>
+<p>Before replicating this stack, weigh where a 32 GB Mac mini wins decisively and where cloud frontier APIs still hold an edge:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">Local Mac mini Stack (oMLX + Pi + Hermes)</th>
+<th style="text-align: left;">Cloud Frontier APIs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Marginal Cost</strong></td>
+<td style="text-align: left;">$0 per token (flat wall power); run cron jobs and pre-commit hooks freely</td>
+<td style="text-align: left;"><var>100–</var>300+/month under heavy agentic coding and 24/7 loops</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Privacy &amp; Data Residency</strong></td>
+<td style="text-align: left;">100% on-device: private repos, voice notes, and internal CSVs never leave the machine</td>
+<td style="text-align: left;">Prompts, files, and audio traverse third-party servers</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Concurrency &amp; Latency</strong></td>
+<td style="text-align: left;">Smooth for 1–2 concurrent local streams (<code>max_concurrent_requests: 2</code> + MTP), but cold 64K prefills are slower than H200 clusters and model swaps pause briefly</td>
+<td style="text-align: left;">Instant massive-context prefill and high multi-user parallelism</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Autonomy &amp; Reliability</strong></td>
+<td style="text-align: left;">Zero rate limits, zero unexpected billing spikes, works offline for Pi</td>
+<td style="text-align: left;">Subject to API rate limits, outages, and per-token runaway loops</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-28-74-gib-paradox-32-gb-unified-memory-budget">The 28.74 GiB Paradox: 32 GB Unified Memory Budget</h2>
+<p>At first glance, running a <strong>28.74 GiB</strong> model at <strong>65,536 context</strong> alongside macOS, Docker, Pi, and Hermes inside <strong>32 GB</strong> of unified memory should immediately hit swap. The reason it stays green is a four-part memory architecture inside oMLX:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Budget Slice</th>
+<th style="text-align: left;">Allocation / Mechanism</th>
+<th style="text-align: left;">Why It Matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>macOS + Docker + Agents</strong></td>
+<td style="text-align: left;">~5.0 GB reserved headroom</td>
+<td style="text-align: left;">Enforced via <code>memory_guard_custom_ceiling_gb: 27.0</code> so Metal never starves the OS or Docker daemon</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Model Weights (<code>qwen4-35b-a3b</code>)</strong></td>
+<td style="text-align: left;">&lt; 27.0 GB wired (28.74 GiB on disk)</td>
+<td style="text-align: left;"><code>qwen4_ple_ssd_offload: true</code> streams Per-Layer Embedding (PLE) tables from NVMe instead of pinning them in wired RAM</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>64K KV Cache</strong></td>
+<td style="text-align: left;">~50% smaller via 8-bit TurboQuant</td>
+<td style="text-align: left;"><code>turboquant_skip_last: true</code> leaves the final attention layer unquantized to protect strict JSON tool-call accuracy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cross-Agent Prefix Reuse</strong></td>
+<td style="text-align: left;">20 GB persistent NVMe store (<code>~/.omlx/kv-cache</code>)</td>
+<td style="text-align: left;">Switching between Pi and Hermes reloads KV blocks from SSD instead of re-prefilling thousands of system tokens</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because <code>single_model_mode: true</code> guarantees only one model occupies wired memory at a time, you can pair a flagship multimodal MoE model with a lightweight fast-swap secondary model:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Model ID</th>
+<th style="text-align: left;">Format &amp; Disk Size</th>
+<th style="text-align: left;">Context Window</th>
+<th style="text-align: left;">KV Cache</th>
+<th style="text-align: left;">Strengths &amp; Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>qwen4-35b-a3b</code></strong> (default)</td>
+<td style="text-align: left;"><code>Qwen4-35B-A3B (oQ3e-MTP)</code> MLX, <strong>28.74 GiB</strong></td>
+<td style="text-align: left;">65,536 tokens (32,768 max output)</td>
+<td style="text-align: left;">8-bit TurboQuant (<code>skip_last: true</code>)</td>
+<td style="text-align: left;">Multimodal (<code>text</code> + <code>image</code>), 35B MoE / 3B active, MTP speculative decode; primary model for both Pi and Hermes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>glm-4.7-flash</code></strong> (secondary)</td>
+<td style="text-align: left;"><code>GLM-4.7-Flash (4-bit MLX)</code>, <strong>15.71 GiB</strong></td>
+<td style="text-align: left;">32,768 tokens</td>
+<td style="text-align: left;">4-bit TurboQuant (<code>skip_last: true</code>)</td>
+<td style="text-align: left;">Fast text-only reasoning and quick edits with ~13 GB lighter RAM footprint</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="layer-1-configuring-omlx-on-apple-silicon">Layer 1: Configuring oMLX on Apple Silicon</h2>
+<p>Install oMLX (macOS app <code>/Applications/oMLX.app</code> plus CLI <code>~/.local/bin/omlx</code>) and verify the version:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">omlx --version
+# 0.8.8
+</code></pre></div>
+<h3>Core Server, Memory, Scheduler, and SSD Cache (<code>~/.omlx/settings.json</code>)</h3>
+<blockquote>
+<p><strong>Why these settings matter:</strong> <code>single_model_mode: true</code> and <code>memory_guard_custom_ceiling_gb: 27.0</code> protect macOS from swap; <code>gpu_keep_warm_interval: 0.5</code> keeps Metal clocks hot between rapid agent tool calls; and <code>max_concurrent_requests: 2</code> with <code>decode_fairness: true</code> lets Hermes cron jobs run alongside an active Pi terminal session.</p>
+</blockquote>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-json">{
+  &quot;version&quot;: &quot;1.0&quot;,
+  &quot;server&quot;: {
+    &quot;host&quot;: &quot;127.0.0.1&quot;,
+    &quot;port&quot;: 8443,
+    &quot;auto_start_on_launch&quot;: true,
+    &quot;sse_keepalive_mode&quot;: &quot;chunk&quot;,
+    &quot;burst_decode_mode&quot;: &quot;aggressive&quot;,
+    &quot;preserve_mid_system_cache&quot;: true,
+    &quot;gpu_keep_warm_interval&quot;: 0.5,
+    &quot;gpu_keep_warm_idle_window&quot;: 300.0
+  },
+  &quot;model&quot;: {
+    &quot;model_dir&quot;: &quot;/Users/&lt;you&gt;/.omlx/models&quot;,
+    &quot;single_model_mode&quot;: true
+  },
+  &quot;memory&quot;: {
+    &quot;memory_guard_tier&quot;: &quot;custom&quot;,
+    &quot;memory_guard_custom_ceiling_gb&quot;: 27.0,
+    &quot;soft_threshold&quot;: 0.85,
+    &quot;hard_threshold&quot;: 0.95
+  },
+  &quot;scheduler&quot;: {
+    &quot;max_concurrent_requests&quot;: 2,
+    &quot;chunked_prefill&quot;: true,
+    &quot;prefill_priority&quot;: &quot;context&quot;,
+    &quot;concurrent_priority&quot;: &quot;balanced&quot;,
+    &quot;decode_fairness&quot;: true
+  },
+  &quot;cache&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;hot_cache_only&quot;: false,
+    &quot;gdn_ssd_split_enabled&quot;: true,
+    &quot;gdn_sidecar_precision&quot;: &quot;fp32&quot;,
+    &quot;ssd_cache_dir&quot;: &quot;/Users/&lt;you&gt;/.omlx/kv-cache&quot;,
+    &quot;ssd_cache_max_size&quot;: &quot;20GB&quot;,
+    &quot;initial_cache_blocks&quot;: 256
+  },
+  &quot;auth&quot;: {
+    &quot;api_key&quot;: &quot;sk-omlx-local&quot;,
+    &quot;skip_api_key_verification&quot;: true,
+    &quot;allow_unauthenticated_inference&quot;: true
+  },
+  &quot;sampling&quot;: {
+    &quot;max_context_window&quot;: 65536,
+    &quot;max_tokens&quot;: 32768
+  }
+}
+</code></pre></div>
+<h3>Per-Model Tuning (<code>~/.omlx/model_settings.json</code>)</h3>
+<blockquote>
+<p><strong>Why these settings matter:</strong> <code>qwen4_ple_ssd_offload: true</code> makes the 28.74 GiB MoE fit cleanly in 32 GB RAM, <code>mtp_enabled: true</code> speeds up decode via Multi-Token Prediction, <code>loopcd_enabled: true</code> halts repetitive reasoning loops, and <code>ttl_seconds: 1800</code> reclaims RAM after 30 minutes of idle time.</p>
+</blockquote>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-json">{
+  &quot;version&quot;: 4,
+  &quot;models&quot;: {
+    &quot;qwen4-35b-a3b&quot;: {
+      &quot;display_name&quot;: &quot;Qwen4-35B-A3B (oQ3e-MTP)&quot;,
+      &quot;is_default&quot;: true,
+      &quot;max_context_window&quot;: 65536,
+      &quot;temperature&quot;: 0.7,
+      &quot;top_p&quot;: 0.95,
+      &quot;top_k&quot;: 20,
+      &quot;presence_penalty&quot;: 0.5,
+      &quot;ttl_seconds&quot;: 1800,
+      &quot;qwen4_ple_ssd_offload&quot;: true,
+      &quot;preserve_thinking&quot;: true,
+      &quot;cache_reasoning_output&quot;: true,
+      &quot;turboquant_kv_enabled&quot;: true,
+      &quot;turboquant_kv_scheme&quot;: &quot;turboquant&quot;,
+      &quot;turboquant_kv_bits&quot;: 8.0,
+      &quot;turboquant_skip_last&quot;: true,
+      &quot;mtp_enabled&quot;: true,
+      &quot;loopcd_enabled&quot;: true,
+      &quot;skip_vision_encoder&quot;: false
+    },
+    &quot;glm-4.7-flash&quot;: {
+      &quot;max_context_window&quot;: 32768,
+      &quot;temperature&quot;: 0.7,
+      &quot;top_p&quot;: 1.0,
+      &quot;min_p&quot;: 0.01,
+      &quot;ttl_seconds&quot;: 1800,
+      &quot;preserve_thinking&quot;: true,
+      &quot;cache_reasoning_output&quot;: true,
+      &quot;turboquant_kv_enabled&quot;: true,
+      &quot;turboquant_kv_scheme&quot;: &quot;turboquant&quot;,
+      &quot;turboquant_kv_bits&quot;: 4.0,
+      &quot;turboquant_skip_last&quot;: true,
+      &quot;mtp_enabled&quot;: false
+    }
+  }
+}
+</code></pre></div>
+<p>Verify oMLX is serving both models before wiring up agents:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">curl -s http://127.0.0.1:8443/v1/models | python3 -m json.tool
+</code></pre></div>
+<h2 id="layer-2-wiring-the-pi-coding-agent-to-omlx">Layer 2: Wiring the Pi Coding Agent to oMLX</h2>
+<p>Pi (<code>v1.10.0</code>) acts as the interactive terminal coding agent in your local repositories. Register oMLX as a custom <code>openai-completions</code> provider in <code>~/.pi/agent/models.json</code>.</p>
+<blockquote>
+<p><strong>Why these settings matter:</strong> <code>chatTemplateKwargs</code> maps Pi's <code>/thinking</code> levels (<code>off</code>, <code>low</code>, <code>high</code>, <code>xhigh</code>) cleanly onto oMLX's chat template, and matching <code>glm-4.7-flash</code>'s <code>contextWindow</code> to <code>32768</code> ensures Pi triggers compaction before oMLX's 32K context ceiling.</p>
+</blockquote>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://pi.dev/schemas/models.schema.json&quot;,
+  &quot;providers&quot;: {
+    &quot;omlx&quot;: {
+      &quot;name&quot;: &quot;oMLX (Apple Silicon)&quot;,
+      &quot;baseUrl&quot;: &quot;http://127.0.0.1:8443/v1&quot;,
+      &quot;apiKey&quot;: &quot;sk-omlx-local&quot;,
+      &quot;authHeader&quot;: true,
+      &quot;api&quot;: &quot;openai-completions&quot;,
+      &quot;models&quot;: [
+        {
+          &quot;id&quot;: &quot;qwen4-35b-a3b&quot;,
+          &quot;name&quot;: &quot;Qwen4 35B-A3B (oQ3e-MTP MLX)&quot;,
+          &quot;reasoning&quot;: true,
+          &quot;thinkingLevelMap&quot;: {
+            &quot;off&quot;: &quot;off&quot;,
+            &quot;low&quot;: &quot;low&quot;,
+            &quot;high&quot;: &quot;high&quot;,
+            &quot;xhigh&quot;: &quot;xhigh&quot;
+          },
+          &quot;input&quot;: [&quot;text&quot;, &quot;image&quot;],
+          &quot;cost&quot;: { &quot;input&quot;: 0, &quot;output&quot;: 0, &quot;cacheRead&quot;: 0, &quot;cacheWrite&quot;: 0 },
+          &quot;contextWindow&quot;: 65536,
+          &quot;maxTokens&quot;: 32768,
+          &quot;compat&quot;: {
+            &quot;supportsStore&quot;: false,
+            &quot;supportsUsageInStreaming&quot;: true,
+            &quot;supportsStrictMode&quot;: false,
+            &quot;maxTokensField&quot;: &quot;max_tokens&quot;,
+            &quot;thinkingFormat&quot;: &quot;chat-template&quot;,
+            &quot;chatTemplateKwargs&quot;: {
+              &quot;enable_thinking&quot;: { &quot;$var&quot;: &quot;thinking.enabled&quot; },
+              &quot;reasoning_effort&quot;: { &quot;$var&quot;: &quot;thinking.effort&quot; }
+            }
+          }
+        },
+        {
+          &quot;id&quot;: &quot;glm-4.7-flash&quot;,
+          &quot;name&quot;: &quot;GLM-4.7-Flash (4-bit MLX)&quot;,
+          &quot;reasoning&quot;: true,
+          &quot;thinkingLevelMap&quot;: {
+            &quot;off&quot;: &quot;off&quot;,
+            &quot;medium&quot;: &quot;medium&quot;
+          },
+          &quot;input&quot;: [&quot;text&quot;],
+          &quot;cost&quot;: { &quot;input&quot;: 0, &quot;output&quot;: 0, &quot;cacheRead&quot;: 0, &quot;cacheWrite&quot;: 0 },
+          &quot;contextWindow&quot;: 32768,
+          &quot;maxTokens&quot;: 16384,
+          &quot;compat&quot;: {
+            &quot;supportsStore&quot;: false,
+            &quot;supportsUsageInStreaming&quot;: true,
+            &quot;supportsStrictMode&quot;: false,
+            &quot;maxTokensField&quot;: &quot;max_tokens&quot;,
+            &quot;thinkingFormat&quot;: &quot;qwen-chat-template&quot;
+          }
+        }
+      ]
+    }
+  }
+}
+</code></pre></div>
+<p>Then configure defaults, per-model compaction budgets, and generous local HTTP timeouts in <code>~/.pi/agent/settings.json</code>:</p>
+<blockquote>
+<p><strong>Why these settings matter:</strong> <code>httpIdleTimeoutMs: 600000</code> (10 minutes) stops Pi from aborting long local prefills or <code>high</code>/<code>xhigh</code> reasoning traces, while <code>notices.cacheMisses: true</code> flags prefix-cache invalidations immediately so sessions stay fast.</p>
+</blockquote>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://pi.dev/schemas/settings.schema.json&quot;,
+  &quot;defaultProvider&quot;: &quot;omlx&quot;,
+  &quot;defaultModel&quot;: &quot;qwen4-35b-a3b&quot;,
+  &quot;defaultThinkingLevel&quot;: &quot;low&quot;,
+  &quot;modelThinkingLevels&quot;: {
+    &quot;omlx/qwen4-35b-a3b&quot;: &quot;low&quot;,
+    &quot;omlx/glm-4.7-flash&quot;: &quot;medium&quot;
+  },
+  &quot;enabledModels&quot;: [
+    &quot;omlx/qwen4-35b-a3b:low&quot;,
+    &quot;omlx/glm-4.7-flash:medium&quot;
+  ],
+  &quot;defaultTools&quot;: [&quot;+grep&quot;, &quot;+find&quot;, &quot;+ls&quot;],
+  &quot;compaction&quot;: {
+    &quot;enabled&quot;: true,
+    &quot;reserveTokens&quot;: 10240,
+    &quot;keepRecentTokens&quot;: 10240,
+    &quot;modelOverrides&quot;: {
+      &quot;omlx/qwen4-35b-a3b&quot;: { &quot;reserveTokens&quot;: 10240, &quot;keepRecentTokens&quot;: 12288 },
+      &quot;omlx/glm-4.7-flash&quot;: { &quot;reserveTokens&quot;: 8192, &quot;keepRecentTokens&quot;: 8192 }
+    }
+  },
+  &quot;cacheWarming&quot;: &quot;off&quot;,
+  &quot;httpIdleTimeoutMs&quot;: 600000,
+  &quot;notices&quot;: { &quot;cacheMisses&quot;: true }
+}
+</code></pre></div>
+<h2 id="layer-3-hermes-agent-security-model-and-telegram-gateway">Layer 3: Hermes Agent, Security Model, and Telegram Gateway</h2>
+<p>While Pi lives in your terminal for focused coding, <strong>Hermes Agent (<code>v1.0.8</code>)</strong> runs continuously on the Mac mini as a persistent assistant with long-term memory, skills, cron scheduling, local speech-to-text (Whisper + Silero VAD), and a Telegram bot gateway.</p>
+<h3>Threat Model and Blast Radius</h3>
+<p>Connecting a remote messaging app (Telegram) to a shell-capable agent on your primary machine requires explicit boundaries. Three independent guardrails confine the blast radius:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Attack Surface</th>
+<th style="text-align: left;">Threat</th>
+<th style="text-align: left;">Guardrail in This Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Telegram Bot Handle</strong></td>
+<td style="text-align: left;">Strangers discovering the bot handle and issuing prompts</td>
+<td style="text-align: left;"><code>TELEGRAM_ALLOWED_USERS</code> numeric ID allowlist silently drops all unauthorized traffic</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Prompt Injection / Destructive Shell Command</strong></td>
+<td style="text-align: left;">Agent tricked into deleting host files or reading SSH keys</td>
+<td style="text-align: left;"><code>terminal.backend: "docker"</code> + <code>docker_mount_cwd_to_workspace: false</code> confines all shell execution strictly to <code>~/hermes-sandbox:/workspace</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Local Network (LAN)</strong></td>
+<td style="text-align: left;">Unauthenticated inference endpoint probed from another device on Wi-Fi</td>
+<td style="text-align: left;">oMLX binds strictly to <code>127.0.0.1:8443</code> (loopback-only; unreachable over LAN)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Model, Sandbox, Memory, and Voice Config (<code>~/.hermes/config.yaml</code>)</h3>
+<blockquote>
+<p><strong>Why these settings matter:</strong> <code>docker_mount_cwd_to_workspace: false</code> ensures the host filesystem is never accidentally exposed, <code>stt.enabled: true</code> transcribes Telegram voice notes locally with Whisper + Silero VAD, and <code>cron.catch_up_missed: true</code> recovers scheduled jobs after reboots.</p>
+</blockquote>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-yaml">model:
+  default: &quot;qwen4-35b-a3b&quot;
+  provider: &quot;custom&quot;
+  api_key: &quot;sk-omlx-local&quot;
+  base_url: &quot;http://127.0.0.1:8443/v1&quot;
+  context_length: 65536
+
+terminal:
+  backend: &quot;docker&quot;
+  cwd: &quot;/workspace&quot;
+  docker_image: &quot;nousresearch/hermes-sandbox:desktop&quot;
+  timeout: 180
+  home_mode: &quot;profile&quot;
+  docker_mount_cwd_to_workspace: false
+  docker_run_as_host_user: true
+  docker_volumes:
+    - &quot;/Users/&lt;you&gt;/hermes-sandbox:/workspace&quot;
+  lifetime_seconds: 300
+
+memory:
+  memory_enabled: true
+
+cron:
+  catch_up_missed: true
+
+stt:
+  enabled: true
+
+webapp:
+  enabled: true
+</code></pre></div>
+<h3>Telegram Credentials and Access Control (<code>~/.hermes/.env</code>)</h3>
+<p>Create a bot with <code>@BotFather</code>, retrieve your numeric Telegram user ID, and store credentials in <code>~/.hermes/.env</code> (never commit this file to git):</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-ini">TELEGRAM_BOT_TOKEN=&lt;YOUR_TELEGRAM_BOT_TOKEN&gt;
+TELEGRAM_ALLOWED_USERS=&lt;YOUR_NUMERIC_TELEGRAM_USER_ID&gt;
+TELEGRAM_HOME_CHANNEL=&lt;YOUR_TELEGRAM_CHAT_ID&gt;
+</code></pre></div>
+<p>Start the supervised Hermes gateway and confirm Telegram is connected:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">hermes gateway run --external-supervisor
+
+# Verify live gateway health and Telegram connection state
+cat ~/.hermes/gateway_state.json | python3 -m json.tool
+# Look for: &quot;gateway_state&quot;: &quot;running&quot; and &quot;platforms&quot;: {&quot;telegram&quot;: {&quot;state&quot;: &quot;connected&quot;}}
+</code></pre></div>
+<h2 id="four-practical-examples-on-this-stack">Four Practical Examples on This Stack</h2>
+<h3>Example 1: Multimodal UI Debugging and Patching in Pi</h3>
+<p>Because <code>qwen4-35b-a3b</code> keeps <code>skip_vision_encoder: false</code> in oMLX and <code>"input": ["text", "image"]</code> in Pi, you can pass a broken mobile screenshot directly into a terminal coding session:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">pi --model omlx/qwen4-35b-a3b --thinking high \
+  &quot;Inspect mobile-bug.png and docs/assets/style.css. Explain why the navigation bar wraps on 390px viewports, patch the CSS, and run .venv/bin/pytest -q.&quot;
+</code></pre></div>
+<p>Pi reads both the image and the stylesheet, edits the CSS, and runs your test suite locally while oMLX reuses the SSD KV cache across every tool turn.</p>
+<h3>Example 2: Fast Pre-Commit Diff Reviews with <code>glm-4.7-flash</code></h3>
+<p>For fast, text-only checks where you do not need vision or a 35B MoE, run Pi headlessly in <code>--print --no-session</code> mode against <code>glm-4.7-flash</code>:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-bash">pi --print --no-session --model omlx/glm-4.7-flash --tools bash,read \
+  &quot;Run git diff --staged and check for hardcoded API keys, missing rel=noopener links, and untested edge cases. Output a concise pass/fail checklist.&quot;
+</code></pre></div>
+<p>Sample terminal output:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-text">[PASS] Secrets scan: no API keys, bot tokens, or private IPs in staged diff.
+[PASS] HTML hardening: all target=&quot;_blank&quot; anchors include rel=&quot;noopener noreferrer&quot;.
+[FAIL] Tests: new lightbox helper in markdown_store.py lacks a unit test for ESC dismissal.
+Result: 2/3 passed — add a regression test before pushing.
+</code></pre></div>
+<p>Because <code>single_model_mode</code> is active, oMLX cleanly swaps <code>qwen4-35b-a3b</code> out of unified memory and loads <code>glm-4.7-flash</code> without hitting memory pressure.</p>
+<h3>Example 3: Remote Voice-Note Coding via Telegram + Docker Sandbox</h3>
+<p>While away from your desk, send a Telegram voice message to your Hermes bot:</p>
+<blockquote>
+<p>"Inspect <code>benchmarks.csv</code> in <code>/workspace</code>, write a Python script to compute p50 and p95 latency by quantization level, and send me the summary table."</p>
+</blockquote>
+<p>Hermes transcribes the audio locally via Whisper + Silero VAD, sends the prompt to <code>qwen4-35b-a3b</code> on <code>127.0.0.1:8443</code>, executes the script inside <code>nousresearch/hermes-sandbox:desktop</code>, and replies in Telegram:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-text">Quantization Latency Summary (/workspace/benchmarks.csv)
+- oQ3e-MTP (8-bit KV):  p50 = 41.2 tok/s | p95 = 38.6 tok/s
+- 4-bit MLX (4-bit KV): p50 = 58.9 tok/s | p95 = 54.1 tok/s
+Executed in Docker sandbox (/workspace/summarize_bench.py, exit 0)
+</code></pre></div>
+<p>No audio, CSV rows, or generated code ever leave your Mac mini.</p>
+<h3>Example 4: Scheduled Morning Briefings via Hermes Cron</h3>
+<p>Use Hermes's built-in cron scheduler with <code>cron.catch_up_missed: true</code> and <code>TELEGRAM_HOME_CHANNEL</code> to push an automated briefing to your phone every morning:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-text">In Telegram to your Hermes bot:
+&quot;Create a daily cron job at 08:30 that checks disk space on /workspace, summarizes any new markdown files added in the last 24 hours, and sends a 5-bullet briefing to my home channel.&quot;
+</code></pre></div>
+<p>Sample 08:30 Telegram delivery:</p>
+<div class="code-block-wrap"><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)" aria-label="Copy code">Copy</button><pre><code class="language-text">Morning Workspace Briefing (08:30)
+- Disk: 209 GiB free on APFS volume; oMLX KV cache at 6.4 / 20.0 GB.
+- New files (24h): 2 markdown drafts added under /workspace/notes/.
+- Gateway: Telegram connected; 0 missed cron jobs overnight.
+- Docker sandbox: clean (0 dangling containers).
+- Action item: review draft-eval-harness.md before standup.
+</code></pre></div>
+<p>Even if you are actively coding in Pi at 08:30, oMLX's <code>max_concurrent_requests: 2</code> and <code>decode_fairness: true</code> keep both streams responsive.</p>
+<h2 id="operational-checklist-and-troubleshooting">Operational Checklist and Troubleshooting</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Likely Cause</th>
+<th style="text-align: left;">Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Memory pressure turns yellow during 64K sessions</td>
+<td style="text-align: left;">PLE offload disabled or ceiling raised too high</td>
+<td style="text-align: left;">Confirm <code>qwen4_ple_ssd_offload: true</code>, <code>single_model_mode: true</code>, and <code>memory_guard_custom_ceiling_gb: 27.0</code> in <code>~/.omlx/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Pi times out on large repository prefills</td>
+<td style="text-align: left;">Default HTTP idle timeout too short</td>
+<td style="text-align: left;">Keep <code>"httpIdleTimeoutMs": 600000</code> in <code>~/.pi/agent/settings.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Slow repeat turns in Pi or Hermes</td>
+<td style="text-align: left;">KV prefix cache invalidated or SSD cache full</td>
+<td style="text-align: left;">Watch Pi's <code>cacheMisses</code> notices and verify <code>~/.omlx/kv-cache</code> stays within the 20 GB cap</td>
+</tr>
+<tr>
+<td style="text-align: left;">Telegram bot stops responding after reboot</td>
+<td style="text-align: left;">Hermes gateway supervisor not running</td>
+<td style="text-align: left;">Check <code>~/.hermes/gateway_state.json</code> and <code>~/.hermes/logs/gateway.error.log</code>; restart <code>hermes gateway run --external-supervisor</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hermes shell tool cannot see host repo files</td>
+<td style="text-align: left;">Docker sandbox isolation working as intended</td>
+<td style="text-align: left;">Place shared files inside <code>~/hermes-sandbox</code> (mapped to <code>/workspace</code>) rather than disabling <code>docker_mount_cwd_to_workspace: false</code></td>
+</tr>
+</tbody>
+</table></div>
+      <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=Local%20AI%20Stack%20on%20Mac%20mini%20%28Apple%20M6%2C%2032GB%29%3A%20oMLX%2C%20Open-Source%20MLX%20Models%2C%20Pi%20Agent%2C%20Hermes%2C%20and%20Telegram&amp;url=https%3A%2F%2Fjabi.io%2Fguide-mac-mini-omlx-pi-hermes-telegram.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-mac-mini-omlx-pi-hermes-telegram.html&amp;t=Local%20AI%20Stack%20on%20Mac%20mini%20%28Apple%20M6%2C%2032GB%29%3A%20oMLX%2C%20Open-Source%20MLX%20Models%2C%20Pi%20Agent%2C%20Hermes%2C%20and%20Telegram" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-mac-mini-omlx-pi-hermes-telegram.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-mac-mini-omlx-pi-hermes-telegram.html" onclick="copyShareUrl(this)">Copy Link</button></div>
+    </article>
+
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-muse-glimmer-llama-cpp-pi-agent.html">← 16. How to Run Muse-Glimmer-1.5-30B with llama.cpp</a></div><div><a href="guides.html">All 17 Guides</a></div><div><span style="color:var(--ink-muted);">End of Series →</span></div></nav>
+
+    
+
+    <section aria-label="Related Engineering Guides">
+      <div class="section-head">
+        <h2>Related Engineering Guides</h2>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 17 GUIDES →</a></span>
+      </div>
+      <ul class="related-guides-list">
+        <li class="related-guide-item"><div class="guide-kicker"><span>16 · Inference &amp; Serving</span><span class="muted">· 10 min read</span></div><div class="related-guide-title"><a href="guide-muse-glimmer-llama-cpp-pi-agent.html">How to Run Muse-Glimmer-1.5-30B with llama.cpp: Pi Coding Agent Setup, DFlash Speculative Decoding, and Use Cases</a></div><p class="related-guide-sub">Step-by-step local setup for Meta&#x27;s meta-models/Muse-Glimmer-1.5-30B GGUF with llama.cpp, DFlash speculative decoding, and vision mmproj—wired into the Pi coding agent with four real-world workflows.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>15 · Inference &amp; Serving</span><span class="muted">· 11 min read</span></div><div class="related-guide-title"><a href="guide-llama-cpp-apple-silicon-agents.html">How to Run llama.cpp on a Mac mini M6 (32GB): Local LLMs with the Pi Coding Agent</a></div><p class="related-guide-sub">A step-by-step Apple Silicon setup for running Qwen4-35B-A3B on 32GB of unified memory: install llama.cpp and the Pi coding agent, choose and download a quantized GGUF, serve it in router mode, and wire it into Pi&#x27;s config.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>09 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-vllm-sglang-serving.html">Production LLM Serving Engines: vLLM, SGLang, Continuous Batching, and Disaggregated Prefill</a></div><p class="related-guide-sub">Systems architecture for high-throughput open-weight serving—PagedAttention vs. RadixAttention, chunked prefill, parallelism topologies, and KV-aware autoscaling.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>07 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-prompt-caching-prefix-reuse.html">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a></div><p class="related-guide-sub">How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.</p></li>
+      </ul>
+    </section>
+
+    
+    <section id="subscribe" class="subscribe-box" aria-label="Subscribe to The GenAI Briefing">
+      <div class="subscribe-kicker">DAILY EMAIL DIGEST · JABI.IO</div>
+      <h3>Receive The GenAI Briefing by Email</h3>
+      <p class="subscribe-copy">The daily Top 10 research papers, frontier lab engineering posts, researcher threads, and tech talks—delivered every morning via Brevo. Free, zero spam, one-click unsubscribe.</p>
+      <form class="subscribe-form" action="https://f7049371.sibforms.com/serve/MUIFAMGa4ScNHHYfzkJwB-_UxsMW6jIdR5WVQJ9y88SpNwuV6yfzUzpXKCdMe8QQq23kmpFD4uWvZVdkTadNt_aLfhZQiMjl2aP2t_Aa5dwLa1usCLt_YFgEoCDAsBfqJTTRhKsN5uxNzZu9r4oLRVGmKHU0zNbjQan2XrSpZiNm8_DbWQ2dzGCpQ608_iJOXXJUm4bWEoDpWK37EQ==" method="post" target="_blank" rel="noopener noreferrer" onsubmit="return handleSubscribe(event)">
+        <input type="email" name="EMAIL" class="subscribe-input" placeholder="you@company.com" required aria-label="Email address">
+        <input type="text" name="email_address_check" value="" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <button type="submit" class="subscribe-btn">Subscribe →</button>
+      </form>
+      <div class="subscribe-meta">
+        <a href="feed.xml">RSS Feed (feed.xml) ↗</a>
+        <span>·</span>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </section>
+    
+
+    <footer class="footer">
+      <div>THE GENAI BRIEFING · JABI.IO · ENGINEERING GUIDES</div>
+      <div><a href="/">Front Page</a> · <a href="tech-talks.html">Tech Talks Index</a> · <a href="podcasts.html">Podcasts Index</a> · <a href="2026-12-27.html">Latest Issue</a> · <a href="feed.xml">RSS Feed</a> · <a href="guides.html">Guides</a> · <a href="weekly.html">Weekly</a> · <a href="about.html">About</a> · <a href="faq.html">FAQ</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></div>
+    </footer>
+  </div>
+</body>
+</html>

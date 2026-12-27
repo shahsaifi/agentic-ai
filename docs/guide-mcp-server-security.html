@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=9bb9a329">
+  <link rel="stylesheet" href="assets/style.css?v=4f29b72c">
   <script>
     const THEME_COLORS = {
       sage: '#F6F4EF',
@@ -184,9 +184,64 @@
       }
     }
 
+    function initDiagramLightbox() {
+      const imgs = document.querySelectorAll('.guide-article img');
+      if (!imgs.length) return;
+      const overlay = document.createElement('div');
+      overlay.className = 'diagram-lightbox';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Zoomed diagram');
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'diagram-lightbox-close';
+      closeBtn.setAttribute('aria-label', 'Close zoomed diagram');
+      closeBtn.textContent = '×';
+
+      const zoomed = document.createElement('img');
+      overlay.appendChild(closeBtn);
+      overlay.appendChild(zoomed);
+      document.body.appendChild(overlay);
+
+      const close = () => {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      const open = (img) => {
+        zoomed.src = img.currentSrc || img.src;
+        zoomed.alt = img.alt || 'Zoomed diagram';
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      overlay.addEventListener('click', close);
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        close();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
+      });
+
+      imgs.forEach((img) => {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        img.setAttribute('title', 'Click to zoom diagram');
+        img.addEventListener('click', () => open(img));
+        img.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open(img);
+          }
+        });
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       updateControls();
       updateReadingProgress();
+      initDiagramLightbox();
     });
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
   </script>
@@ -333,14 +388,14 @@
       <div class="share-bar" role="region" aria-label="Share or cite this article"><span class="share-label">Share &amp; Cite</span><a class="share-link" href="https://x.com/intent/tweet?text=MCP%20Server%20Security%20%26%20Sandboxing%3A%20Scoped%20Credentials%2C%20Egress%20Controls%2C%20and%20Tool%20Allowlists&amp;url=https%3A%2F%2Fjabi.io%2Fguide-mcp-server-security.html" target="_blank" rel="noopener noreferrer">Share on X</a><a class="share-link" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fjabi.io%2Fguide-mcp-server-security.html&amp;t=MCP%20Server%20Security%20%26%20Sandboxing%3A%20Scoped%20Credentials%2C%20Egress%20Controls%2C%20and%20Tool%20Allowlists" target="_blank" rel="noopener noreferrer">Submit to HN</a><a class="share-link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjabi.io%2Fguide-mcp-server-security.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a><button type="button" class="share-copy-btn" data-copy-url="https://jabi.io/guide-mcp-server-security.html" onclick="copyShareUrl(this)">Copy Link</button></div>
     </article>
 
-    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-cascaded-model-routing.html">← 05. Cascaded Model Routing &amp; Cost Optimization</a></div><div><a href="guides.html">All 16 Guides</a></div><div><a href="guide-prompt-caching-prefix-reuse.html">07. Prompt Caching &amp; KV Prefix Reuse →</a></div></nav>
+    <nav class="weekly-nav" aria-label="Guide series navigation"><div><a href="guide-cascaded-model-routing.html">← 05. Cascaded Model Routing &amp; Cost Optimization</a></div><div><a href="guides.html">All 17 Guides</a></div><div><a href="guide-prompt-caching-prefix-reuse.html">07. Prompt Caching &amp; KV Prefix Reuse →</a></div></nav>
 
     
 
     <section aria-label="Related Engineering Guides">
       <div class="section-head">
         <h2>Related Engineering Guides</h2>
-        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 16 GUIDES →</a></span>
+        <span><a href="guides.html" style="color:var(--accent);text-decoration:none;">ALL 17 GUIDES →</a></span>
       </div>
       <ul class="related-guides-list">
         <li class="related-guide-item"><div class="guide-kicker"><span>10 · Agents &amp; Security</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-multi-agent-orchestration.html">Multi-Agent Orchestration &amp; Handoff Patterns: Supervisor Graphs, Shared State, and Failure Isolation</a></div><p class="related-guide-sub">How to design bounded multi-agent topologies with explicit state schemas, deterministic handoff contracts, and circuit breakers that prevent cascading tool failures.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>01 · Agents &amp; Security</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-agent-harness-engineering.html">Agent Harness Engineering: Tool Loops, Sandboxing, and Deterministic Verification</a></div><p class="related-guide-sub">Why production reliability in autonomous coding and research agents depends on the runtime harness around the weights rather than prompt phrasing alone.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>05 · Inference &amp; Serving</span><span class="muted">· 7 min read</span></div><div class="related-guide-title"><a href="guide-cascaded-model-routing.html">Cascaded Model Routing &amp; Cost Optimization: Frontier Accuracy at Small-Model Latency</a></div><p class="related-guide-sub">Architectural patterns for combining fast small models, calibrated uncertainty triggers, and frontier escalation to cut inference spend by 60–80%.</p></li><li class="related-guide-item"><div class="guide-kicker"><span>07 · Inference &amp; Serving</span><span class="muted">· 8 min read</span></div><div class="related-guide-title"><a href="guide-prompt-caching-prefix-reuse.html">Prompt Caching &amp; KV Prefix Reuse: Cache-Stable Agent Prompts for Lower Latency and Cost</a></div><p class="related-guide-sub">How prefix KV caching works across frontier APIs and self-hosted engines, why subtle prompt jitter destroys hit rates, and how to architect append-only agent contexts.</p></li>

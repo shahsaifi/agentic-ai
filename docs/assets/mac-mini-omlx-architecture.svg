@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 572" width="860" height="572" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Local AI Architecture on Mac mini (Apple M6, 32GB)</title>
+  <desc id="arch-desc">Color-coded architecture diagram showing Pi Coding Agent and Telegram via Hermes Agent Gateway sharing a single loopback oMLX v0.8.8 inference server on port 8443, backed by Qwen4-35B-A3B, GLM-4.7-Flash, and a 20GB NVMe SSD KV cache.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891B2"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9E2A2B"/>
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#121211" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="860" height="572" rx="12" fill="#FDFCF9"/>
+  <rect x="1" y="1" width="858" height="570" rx="11" fill="none" stroke="#DCD7CC" stroke-width="1.5"/>
+
+  <!-- Header Banner -->
+  <rect x="1" y="1" width="858" height="56" rx="11" fill="#F6F4EF"/>
+  <line x1="1" y1="57" x2="859" y2="57" stroke="#DCD7CC" stroke-width="1"/>
+  <text x="28" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.06em" fill="#121211">LOCAL AI STACK — MAC MINI (APPLE M6 · 12-CORE CPU/GPU · 32 GB UNIFIED MEMORY)</text>
+  <text x="28" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#6B6860">Shared loopback MLX inference serving both interactive terminal coding (Pi) and an always-on Telegram agent (Hermes)</text>
+
+  <!-- ==================== ROW 1: CLIENTS ==================== -->
+
+  <!-- Pi Coding Agent Card (Blue) -->
+  <g filter="url(#card-shadow)">
+    <rect x="36" y="76" width="366" height="94" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  </g>
+  <rect x="52" y="88" width="114" height="19" rx="4" fill="#1D4ED8"/>
+  <text x="109" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#FFFFFF">TERMINAL CLIENT</text>
+  <text x="52" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="700" fill="#1E3A8A">Pi Coding Agent (v1.10.0)</text>
+  <text x="52" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11.5" fill="#1E40AF">Interactive repo edits · grep / find / ls · vision input</text>
+  <text x="52" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#3B82F6">~/.pi/agent/models.json · 10 min HTTP idle timeout</text>
+
+  <!-- Telegram Client Card (Teal) -->
+  <g filter="url(#card-shadow)">
+    <rect x="458" y="76" width="366" height="94" rx="10" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+  </g>
+  <rect x="474" y="88" width="114" height="19" rx="4" fill="#0E7490"/>
+  <text x="531" y="101" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#FFFFFF">REMOTE CHANNEL</text>
+  <text x="474" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="700" fill="#164E63">Telegram (Phone &amp; Desktop)</text>
+  <text x="474" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11.5" fill="#155E75">Text tasks, voice notes &amp; proactive cron digests</text>
+  <text x="474" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#0891B2">Strict allowlist via TELEGRAM_ALLOWED_USERS</text>
+
+  <!-- Arrow: Telegram -> Hermes -->
+  <line x1="641" y1="170" x2="641" y2="199" stroke="#0891B2" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <rect x="651" y="176" width="118" height="17" rx="4" fill="#FDFCF9" stroke="#CFFAFE" stroke-width="1"/>
+  <text x="710" y="188" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#0E7490">Bot API long-poll</text>
+
+  <!-- ==================== ROW 2: HERMES GATEWAY ==================== -->
+
+  <g filter="url(#card-shadow)">
+    <rect x="458" y="204" width="366" height="122" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+  </g>
+  <rect x="474" y="216" width="118" height="19" rx="4" fill="#6D28D9"/>
+  <text x="533" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#FFFFFF">ALWAYS-ON AGENT</text>
+  <text x="474" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="15" font-weight="700" fill="#4C1D95">Hermes Agent Gateway (v1.0.8)</text>
+
+  <!-- Hermes Sub-box 1: Docker Sandbox -->
+  <rect x="474" y="264" width="176" height="48" rx="6" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="484" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#5B21B6">Docker Sandbox</text>
+  <text x="484" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" fill="#6D28D9">~/hermes-sandbox:/workspace</text>
+
+  <!-- Hermes Sub-box 2: STT / Memory / Cron -->
+  <rect x="656" y="264" width="152" height="48" rx="6" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="665" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11.5" font-weight="700" fill="#5B21B6">STT · Memory · Cron</text>
+  <text x="665" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8" fill="#6D28D9">Local Whisper + Digests</text>
+
+  <!-- ==================== CONNECTOR BUS TO oMLX ==================== -->
+
+  <!-- Left path from Pi Agent -->
+  <path d="M 219 170 L 219 354 L 274 354" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect x="116" y="242" width="194" height="20" rx="4" fill="#FDFCF9" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="213" y="255" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#1D4ED8">OpenAI completions + streaming</text>
+
+  <!-- Right path from Hermes -->
+  <path d="M 641 326 L 641 354 L 586 354" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow-violet)"/>
+  <rect x="652" y="331" width="142" height="19" rx="4" fill="#FDFCF9" stroke="#DDD6FE" stroke-width="1"/>
+  <text x="723" y="344" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" fill="#6D28D9">custom provider · 64K</text>
+
+  <!-- Loopback API Pill + LOCALHOST ONLY tag -->
+  <rect x="280" y="339" width="300" height="30" rx="15" fill="#FEF2F2" stroke="#9E2A2B" stroke-width="1.5"/>
+  <rect x="290" y="345" width="96" height="18" rx="9" fill="#9E2A2B"/>
+  <text x="338" y="357" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.2" font-weight="700" letter-spacing="0.04em" fill="#FFFFFF">LOCALHOST ONLY</text>
+  <text x="480" y="358" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#9E2A2B">http://127.0.0.1:8443/v1</text>
+
+  <!-- Arrow from Loopback Pill down into oMLX -->
+  <line x1="430" y1="369" x2="430" y2="391" stroke="#9E2A2B" stroke-width="2" marker-end="url(#arrow-crimson)"/>
+
+  <!-- ==================== ROW 3: oMLX INFERENCE ENGINE ==================== -->
+
+  <g filter="url(#card-shadow)">
+    <rect x="36" y="396" width="788" height="156" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+  </g>
+  <!-- oMLX Header Strip -->
+  <path d="M 46 396 L 814 396 Q 824 396 824 406 L 824 434 L 36 434 L 36 406 Q 36 396 46 396 Z" fill="#FEF3C7"/>
+  <line x1="36" y1="434" x2="824" y2="434" stroke="#F59E0B" stroke-width="1"/>
+
+  <rect x="52" y="405" width="154" height="20" rx="4" fill="#B45309"/>
+  <text x="129" y="418" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="#FFFFFF">LOCAL INFERENCE ENGINE</text>
+  <text x="218" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#78350F">oMLX v0.8.8 · Single-Model Mode · 27.0 GB Guard · Max 2 Concurrent</text>
+
+  <!-- Inner Card 1: Primary Model (Emerald) -->
+  <rect x="52" y="446" width="244" height="92" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+  <rect x="64" y="455" width="60" height="16" rx="3" fill="#059669"/>
+  <text x="94" y="466" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">DEFAULT</text>
+  <text x="132" y="467" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#064E3B">qwen4-35b-a3b</text>
+  <text x="64" y="486" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#065F46">oQ3e-MTP · 28.74 GiB · 64K ctx</text>
+  <text x="64" y="503" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#065F46">PLE SSD Offload · 8-bit TurboQuant</text>
+  <text x="64" y="520" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#047857">Multimodal (Text + Image) · MTP</text>
+
+  <!-- Inner Card 2: Secondary Model (Slate) -->
+  <rect x="308" y="446" width="244" height="92" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.4"/>
+  <rect x="320" y="455" width="72" height="16" rx="3" fill="#475569"/>
+  <text x="356" y="466" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">FAST SWAP</text>
+  <text x="400" y="467" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0F172A">glm-4.7-flash</text>
+  <text x="320" y="486" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#334155">4-bit MLX · 15.71 GiB · 32K–64K</text>
+  <text x="320" y="503" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#334155">4-bit TurboQuant KV Cache</text>
+  <text x="320" y="520" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#475569">Text-only reasoning &amp; quick edits</text>
+
+  <!-- Inner Card 3: Persistent SSD KV Cache (Rose) -->
+  <rect x="564" y="446" width="244" height="92" rx="8" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.4"/>
+  <rect x="576" y="455" width="74" height="16" rx="3" fill="#BE123C"/>
+  <text x="613" y="466" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">NVME CACHE</text>
+  <text x="658" y="467" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#881337">20 GB KV Store</text>
+  <text x="576" y="486" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9F1239">~/.omlx/kv-cache · GDN Split</text>
+  <text x="576" y="503" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#9F1239">Preserves prefixes across Pi &amp;</text>
+  <text x="576" y="520" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#BE123C">Hermes · Decode Fairness ON</text>
+</svg>
